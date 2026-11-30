@@ -1,0 +1,94 @@
+# Instrumentindex: het voorfilter voor de duiding (transitiekaart, toets.duiding D-INSTR: "instrumentenkaart na voorfilter").
+#
+# Koppelt de instrumentenkaart aan de transitiekaart en de lens. Voorwaarden en bronnen staan per instrument in
+# instrumentenkaart.yaml in deze map (peildatum 2026-10-01); dit bestand is alleen de index.
+# Werking: Jev deelt elk signaal in. Code legt daarna per ontwikkeling de link met de instrumenten hieronder:
+#   genoemd in de bron (bronfeit), past volgens de kaart (afgeleide relatie), mogelijk gat (hypothese).
+# Herkomst: voorstel van een agent (review_status: concept). Een instrumentspecialist beoordeelt het.
+
+index: instrumentindex
+versie: "1.0-concept"
+peildatum: 2026-10-07
+review_status: concept
+transitiekaart: ../../transitiekaart.yaml
+instrumentenkaart: instrumentenkaart.yaml
+
+innovatiefase_naar_instrument:   # fase van de innovatie (signaal) > fase en activiteit op de instrumentenkaart
+  onderzoek: {fase: verkennen, activiteit: [onderzoek]}
+  ontwikkeling: {fase: ontwikkelen, activiteit: [ontwikkeling, testen]}
+  pilot: {fase: opschalen, activiteit: [pilot]}
+  demonstratie: {fase: opschalen, activiteit: [demonstratie]}
+  opschaling: {fase: opschalen, activiteit: [pilot, demonstratie]}
+  markt: {fase: markt, activiteit: [markt]}   # geen instrument op de kaart: witte vlek WV-02
+
+# Voorfilter voor de briefing (V3): een instrument gaat alleen mee als het past bij de technologie en de fase van de
+# ontwikkeling. Fase van de ontwikkeling (X-curve, transitiekaart fasen) > fase op de instrumentenkaart, via de TRL in
+# fasen.koppeling_voorstel. Een fase die hier niet staat (afbouw), of een onbekende fase of technologie, filtert niet.
+# Herkomst: voorstel; een instrumentspecialist beoordeelt het.
+xcurvefase_naar_instrumentfase:
+  experimenteren: [verkennen, ontwikkelen]   # TRL 1 tot 4: onderzoek, lab, eerste pilot
+  versnellen: [opschalen]                    # TRL 5 tot 7: pilot, demonstratie, eerste toelating
+  emergentie: [opschalen, markt]             # TRL 7 tot 8: eerste commerciële productie
+  institutionaliseren: [markt]               # TRL 8 tot 9: regels, normen, inkoop en financiering ingericht
+  stabiliseren: [markt]
+voorfilter_reden:
+  technologie: "Het instrument is voor een andere technologie."
+  fase: "Het instrument is voor een andere fase."
+
+# Witte vlekken bij een ontwikkeling (blok witte_vlekken in de briefing): een vlek past als een van haar regels geldt.
+# Sleutels: fase (X-curve), instrumentfase (via xcurvefase_naar_instrumentfase), pad_onderdeel en pad_kant (transitiekaart,
+# paden) en knelpuntsoort (wat partijen volgens Jev nodig hebben, V2). De vlekken zelf staan in de transitiekaart.
+# Herkomst: voorstel; een instrumentspecialist beoordeelt het.
+witte_vlek_regels:
+  instrumentfase: {markt: [WV-02]}            # geen instrument voor marktontwikkeling
+  fase: {emergentie: [WV-05], institutionaliseren: [WV-05]}   # experimenten worden niet geborgd
+  pad_onderdeel: {consumptie: [WV-03], keten: [WV-06]}
+  pad_kant: {afbouw: [WV-04]}
+  knelpuntsoort: {KS-KETEN: [WV-02], KS-REGELS: [WV-08]}
+witte_vlek_reden:
+  instrumentfase: "fase van de instrumenten: {waarde}"
+  fase: "fase op de X-curve: {waarde}"
+  pad_onderdeel: "pad gericht op {waarde}"
+  pad_kant: "pad: {waarde}"
+  knelpuntsoort: "partijen noemen: {waarde}"
+
+knelpuntmechanisme_naar_instrumentsoort:   # mechanisme van een knelpunt (knelpuntenkaart) > instrumentsoort (transitiekaart) die het kan wegnemen
+  regulatory: [IS-VERGUNNING]
+  money: [IS-RISICO, IS-BORG, IS-SUBSIDIE]
+  physical: [IS-SUBSIDIE, IS-PROGRAMMA]
+  knowledge: [IS-SUBSIDIE, IS-PROGRAMMA]
+  people: [IS-PROGRAMMA, IS-ADVIES]
+  organization: [IS-PROGRAMMA, IS-NETWERK]
+  market: []   # witte vlek WV-02
+
+instrumenten:   # soort: instrumentsoorten van de transitiekaart; technologie: TF uit de lens; alle = generiek
+  - {id: RVO-WBSO, kort: WBSO, soort: IS-FISCAAL, loket: ja, status: onbekend, fase: [verkennen, ontwikkelen], activiteit: [onderzoek, ontwikkeling], technologie: alle, opgaven: alle, herkenning: [wbso]}
+  - {id: RVO-MIT-RD, kort: MIT R&D-samenwerking, soort: IS-SUBSIDIE, loket: ja, status: onbekend, fase: [ontwikkelen], activiteit: [onderzoek, ontwikkeling], technologie: alle, opgaven: alle, herkenning: [mit-regeling, mit r&d, mkb-innovatiestimulering]}
+  - {id: RVO-PPS-INNOVATIE, kort: PPS Innovatie, soort: IS-PROGRAMMA, loket: consortium, status: tijdelijk_gesloten, fase: [verkennen, ontwikkelen], activiteit: [onderzoek], technologie: alle, opgaven: alle, herkenning: [pps-toeslag, pps innovatie]}
+  - {id: RVO-INNOVATIEKREDIET, kort: Innovatiekrediet, soort: IS-BORG, loket: ja, status: open, fase: [ontwikkelen, opschalen], activiteit: [ontwikkeling, pilot, demonstratie], technologie: alle, opgaven: alle, herkenning: [innovatiekrediet, innovation credit]}
+  - {id: RVO-DEI-CIRC-BIO, kort: DEI+ circulair en biobased, soort: IS-SUBSIDIE, loket: ja, status: open, fase: [opschalen], activiteit: [pilot, demonstratie], technologie: [TF-09, TF-13], opgaven: [EC-03, KE-07, KE-01], herkenning: [dei+, demonstratie energie- en klimaatinnovatie]}
+  - {id: RVO-EKOO-BBC, kort: EKOO Biobased Circular, soort: IS-SUBSIDIE, loket: ja, status: tijdelijk_gesloten, fase: [ontwikkelen], activiteit: [onderzoek, ontwikkeling], technologie: [TF-13], opgaven: [EC-03, KE-07], herkenning: [ekoo]}
+  - {id: RVO-MOOI-BBC, kort: MOOI Biobased Circular, soort: IS-SUBSIDIE, loket: consortium, status: tijdelijk_gesloten, fase: [ontwikkelen, opschalen], activiteit: [onderzoek, ontwikkeling], technologie: [TF-13], opgaven: [EC-03, KE-07], herkenning: [mooi-regeling, mooi biobased]}
+  - {id: RVO-STCB, kort: STCB biopolyesters, soort: IS-SUBSIDIE, loket: ja, status: open, fase: [ontwikkelen], activiteit: [testen], technologie: [TF-13], opgaven: [EC-03, KE-07], herkenning: [stcb, biopolyester]}
+  - {id: NGF-CELLULAIRE-AGRICULTUUR, kort: NGF Cellulaire Agricultuur, soort: IS-PROGRAMMA, loket: nee, status: doorlopend, fase: [verkennen, ontwikkelen, opschalen], activiteit: [onderzoek, pilot], technologie: [TF-07, TF-08, TF-15], opgaven: [LV-01], herkenning: [cellulaire agricultuur, cellular agriculture netherlands]}
+  - {id: NGF-HOLOMICROBIOOM, kort: NGF Holomicrobioom, soort: IS-PROGRAMMA, loket: nee, status: doorlopend, fase: [verkennen, ontwikkelen, opschalen], activiteit: [onderzoek, testen], technologie: [TF-03, TF-04, TF-05], opgaven: [LV-01, LV-03, LV-04], herkenning: [holomicrobioom, holomicrobiome]}
+  - {id: NGF-REGENL, kort: NGF ReGeNL, soort: IS-PROGRAMMA, loket: nee, status: doorlopend, fase: [verkennen, ontwikkelen, opschalen], activiteit: [ontwikkeling], technologie: [TF-02, TF-03], opgaven: [LV-03, LV-06], herkenning: [regenl]}
+  - {id: NGF-CROPXR, kort: NGF CropXR, soort: IS-PROGRAMMA, loket: nee, status: doorlopend, fase: [verkennen, ontwikkelen, opschalen], activiteit: [onderzoek, ontwikkeling], technologie: [TF-01], opgaven: [LV-01, LV-06], herkenning: [cropxr]}
+  - {id: NGF-CPNL, kort: NGF Circular Plastics NL, soort: IS-PROGRAMMA, loket: nee, status: doorlopend, fase: [ontwikkelen, opschalen], activiteit: [onderzoek, ontwikkeling, pilot, demonstratie], technologie: [TF-13], opgaven: [EC-03], herkenning: [circular plastics nl, cpnl]}
+  - {id: NGF-BBC, kort: NGF BioBased Circular, soort: IS-PROGRAMMA, loket: nee, status: doorlopend, fase: [ontwikkelen, opschalen], activiteit: [onderzoek, ontwikkeling, demonstratie], technologie: [TF-13], opgaven: [EC-03, KE-07], herkenning: [biobased circular]}
+
+buiten_kaart:   # wel herkennen, niet beoordelen: staat niet op de instrumentenkaart
+  - {naam: EIC Accelerator (EU), soort: IS-SUBSIDIE, herkenning: [eic accelerator, european innovation council, eic]}
+  - {naam: Horizon Europe (EU), soort: IS-SUBSIDIE, herkenning: [horizon europe, horizon 2020]}
+  - {naam: Biotech Booster (NGF), soort: IS-PROGRAMMA, herkenning: [biotech booster]}
+  - {naam: Regionale ontwikkelingsmaatschappij, soort: IS-RISICO, herkenning: [bom, oost nl, innovation quarter]}
+  - {naam: Provincie, soort: IS-SUBSIDIE, herkenning: [provincie, province of]}
+
+regels:
+  - Genoemd in de bron (bronfeit) vraagt een passage die het instrument noemt.
+  - Sluit aan of schiet tekort alleen als de bron dat zegt. Anders onbekend.
+  - Past volgens de kaart (afgeleide relatie) als fase, activiteit en technologie overeenkomen. Een te onderzoeken relatie, geen instrumentfit of advies.
+  - Een NGF-project is geen loket. Noem het als context.
+  - Mogelijk gat (hypothese) alleen als de specialist een knelpunt heeft gekoppeld en er geen open instrument van de passende soort is.
+  - Een onbekende fase telt niet mee.
+  - Niets genoemd en niets op de kaart, dan blijft de cel leeg.

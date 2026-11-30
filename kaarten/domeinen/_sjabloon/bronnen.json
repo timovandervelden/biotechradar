@@ -1,0 +1,31 @@
+{
+  "_uitleg": [
+    "Sjabloon voor het bronregister van een nieuw domein. Kopieer naar kaarten/domeinen/<domein>/bronnen.json en noem het in kaarten/kaartenset.yaml onder instellingen.bronnen.",
+    "Code leest het via src/radar_app/source_register.py en own_intake.py. JSON kent geen commentaar; daarom staat de uitleg hier. De code leest dit veld niet.",
+    "categories: per categorie-id een naam voor de app. feeds: één object per bron.",
+    "type: rss, europepmc of tweedekamer. rss vraagt url; europepmc vraagt query; tweedekamer vraagt terms.",
+    "status: active, test, paused of gepland. Een feed met status gepland of enabled false wordt niet opgehaald.",
+    "geo: netherlands of international. tier: 1 is de sterkste bron."
+  ],
+  "version": "bronregister-v1",
+  "provenance": "<waar het register vandaan komt, met datum>",
+  "herkomst": "voorstel",
+  "categories": {
+    "<categorie-id>": "<naam van de categorie>"
+  },
+  "feeds": [
+    {
+      "id": "<feed-id>",
+      "name": "<naam van de bron>",
+      "category": "<categorie-id>",
+      "type": "rss",
+      "url": "<https://.../feed/>",
+      "language": "<nl of en>",
+      "geo": "<netherlands of international>",
+      "tier": 1,
+      "status": "test",
+      "enabled": false,
+      "herkomst": "voorstel"
+    }
+  ]
+}

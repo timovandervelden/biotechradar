@@ -1,0 +1,16 @@
+[Unit]
+Description=RVO Biotech Radar V5a nieuwe pipeline met eigen onderzoeksopslag
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/radar/projects/biotech-radar-v5a-new
+EnvironmentFile=-/home/radar/.config/biotech-radar-v5a-new-pipeline.env
+ExecStart=/home/radar/projects/biotech-radar-v5a-new/.venv/bin/python scripts/start_radar.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

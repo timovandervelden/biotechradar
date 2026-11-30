@@ -1,0 +1,46 @@
+{
+  "_uitleg": [
+    "Sjabloon voor de trefwoordregels van de scope. Kopieer naar kaarten/domeinen/<domein>/scope.json en noem het in kaarten/kaartenset.yaml onder instellingen.scope.",
+    "Code leest het via src/radar_app/scope_engine.py. Dit is geen AI-stap: trefwoorden en routes bepalen de uitkomst. De code leest dit veld niet.",
+    "categories: per categorie een lijst trefwoorden. Routes mogen eigen categorienamen gebruiken.",
+    "De code leest deze namen zelf: exclusions, hard_exclusions en source_exclusions sluiten uit; een uitsluiting via exclusions geldt alleen als self_sufficient, core_tech en food_anchor niet treffen. source_exclusions toetst alleen bron, uitgever en url.",
+    "routes: een route vuurt als iedere voorwaarde in when klopt (>=, <=, ==, > of < met een aantal treffers). De hoogste score wint.",
+    "status van een route: in_scope, needs_enrichment, borderline of out_of_scope.",
+    "thresholds: in_scope onder scope_in wordt needs_enrichment (vanaf enrich_floor) of borderline."
+  ],
+  "version": "0.1",
+  "domain": "<domein>",
+  "description": "<wat de scope van dit domein omvat>",
+  "provenance": {
+    "source": "<bron van de regels>",
+    "commit": "UNKNOWN",
+    "note": "<wanneer en door wie een term mag wijzigen>"
+  },
+  "herkomst": "voorstel",
+  "categories": {
+    "self_sufficient": ["<trefwoord dat alleen al in scope is>"],
+    "core_tech": ["<kerntechnologie>"],
+    "food_anchor": ["<toepassing die de kerntechnologie aan het domein bindt>"],
+    "market_signal": ["<investering, fabriek of overname>"],
+    "policy": ["<beleid of regelgeving>"],
+    "nl_relevance": ["<Nederlandse plaats, organisatie of overheid>"],
+    "exclusions": ["<trefwoord dat buiten scope valt als geen kernwoord treft>"],
+    "hard_exclusions": ["<trefwoord dat altijd buiten scope valt>"],
+    "source_exclusions": []
+  },
+  "routes": [
+    {
+      "name": "<route-naam>",
+      "when": {"nl_relevance": ">=1", "self_sufficient": ">=1"},
+      "score": 0.9,
+      "status": "in_scope"
+    },
+    {
+      "name": "<route-naam>",
+      "when": {"core_tech": ">=1", "food_anchor": "==0", "self_sufficient": "==0"},
+      "score": 0.4,
+      "status": "needs_enrichment"
+    }
+  ],
+  "thresholds": {"scope_in": 0.5, "enrich_floor": 0.4, "borderline_floor": 0.3}
+}

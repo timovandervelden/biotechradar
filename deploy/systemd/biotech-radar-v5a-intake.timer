@@ -1,0 +1,12 @@
+[Unit]
+Description=Dagelijkse inname van de Biotech Radar V5 om 06:00
+
+# Aanzetten: systemctl --user enable --now biotech-radar-v5a-intake.timer
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 Europe/Amsterdam
+Persistent=true
+Unit=biotech-radar-v5a-source-sync.service
+
+[Install]
+WantedBy=timers.target

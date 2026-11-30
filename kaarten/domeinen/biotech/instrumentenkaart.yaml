@@ -1,0 +1,1822 @@
+# Instrumentenkaart biotech (contextkaart-v1): 8 RVO-regelingen en 6 NGF-projecten. Concept van 1 oktober 2026, nog niet beoordeeld.
+kaart: instrumentenkaart
+schema_versie: contextkaart-v1
+kaartversie: "2.0-concept"
+peildatum: 2026-10-01
+status: concept
+eigenaar: {value_state: UNKNOWN, noot: "Eigenaar nog niet aangewezen."}
+bronnen:
+  - id: instrumentkaart-v1
+    titel: "RVO instrumentenkaart Biotech Radar V1 0309"
+    uitgever: "RVO"
+    datum: 2026-09-03
+    soort: "werkkaart"
+    url: {value_state: NOT_APPLICABLE, noot: "Interne kaart: docs/reference/instrumentenkaart.md."}
+  - id: snapshot-instrumentcontext-v1
+    titel: "Instrumentcontext-snapshot instrumentcontext-biotech-v1 (instrument-card-option2-v1)"
+    uitgever: "Biotech Radar-team"
+    datum: 2026-09-03
+    soort: "dataset"
+    url:
+      value_state: NOT_APPLICABLE
+      noot: "Bestand: prototypes/ontology-validation/fixtures/instrument-context-snapshot.json."
+    noot: "Het schema is geaudit op 9 september 2026. De inhoudelijke hercontrole van de bronnen staat nog open."
+  - id: veldaudit-dei-wbso
+    titel: "Onafhankelijke veldaudit 4.1 DEI+ en 4.2 WBSO"
+    uitgever: "Biotech Radar-team"
+    datum: 2026-09-03
+    soort: "audit"
+    url: {value_state: NOT_APPLICABLE, noot: "Bestand: docs/research/veldaudit-dei-wbso-2026-09-03.md."}
+    noot: "De audit dekt alleen DEI+ en WBSO en vond 8 onjuiste rijen."
+  - id: testkit-instrumentenregister
+    titel: "Instrumentenregister biotech, testkit versie 0.1"
+    uitgever: "Biotech Radar-team"
+    datum: 2026-08-27
+    soort: "register"
+    url: {value_state: NOT_APPLICABLE, noot: "Bestand: instrument-check-testkit/instrumenten.yaml."}
+    noot: "Het register levert faseband, interventietype, ordegrootte, jurisdictie, aanvraagbaar en status als momentopname."
+
+regels:
+  - id: R1
+    tekst: "Een instrumentkaart geeft context. Een koppeling is een te onderzoeken relatie, geen instrumentfit, advies of prioriteit."
+    herkomst: kaart
+  - id: R2
+    tekst: "Een beleidsdoel, oproep, fondsverzoek of wens om productie te stimuleren is geen concrete activiteit van een bedrijf."
+    herkomst: kaart
+  - id: R3
+    tekst: "Verbind een signaal en een instrument alleen als een passage de activiteit van een partij noemt en de kaart die activiteit beschrijft."
+    herkomst: kaart
+  - id: R4
+    tekst: "Vul een ontbrekende activiteit niet in met een veronderstelde R&D, pilot of project."
+    herkomst: kaart
+  - id: R5
+    tekst: "Een NGF-project is geen loket. Noem het alleen als context."
+    herkomst: kaart
+  - id: R6
+    tekst: "Status en sluitdatum gelden op de peildatum. Noem bij een instrument altijd de status met de datum."
+    herkomst: voorstel_agent
+
+instrumenten:
+  - id: RVO-DEI-CIRC-BIO
+    aliassen: [INST-DEI-CIRC-BIO, CXT-RVO-DEI-CIRC-BIO, dei_circulair_biobased]
+    naam: "DEI+: Circulaire economie en grootschalige biobased projecten"
+    soort: regeling
+    aanvraagbaar: ja
+    domein: [groen, wit]
+    programma: "Demonstratie Energie- en Klimaatinnovatie (DEI+)"
+    beheerder: "Ministerie van Economische Zaken en Klimaat, samen met het Ministerie van Infrastructuur en Waterstaat."
+    uitvoerder: "Rijksdienst voor Ondernemend Nederland (RVO)"
+    rvo_rol: "Ontvangt aanvragen, beoordeelt ze op volgorde van binnenkomst, beslist en beheert de projecten."
+    aanvraagroute: "Direct bij RVO, met eHerkenning niveau 3 en een machtiging voor RVO-diensten. Een projectideeformulier is beschikbaar."
+    doel: "Pilots en demonstraties ondersteunen die circulair grondstoffengebruik of biogebaseerde alternatieven toepassen en CO2-uitstoot verminderen."
+    steunvorm: [opschalingskapitaal]
+    activiteit: [pilot, demonstratie]
+    fase: [opschalen]
+    doelgroep:
+      - "Bedrijven in Nederland, Bonaire, Sint Eustatius of Saba."
+      - "Waterschappen, onder voorwaarden."
+    ordegrootte: ["0,5-5", "5-30"]
+    budget:
+      waarde: "Het callbudget is €60 miljoen. Een pilotproject krijgt hoogstens €25 miljoen subsidie, een demonstratieproject hoogstens €30 miljoen (peildatum 3 september 2026)."
+      value_state: CONFLICT
+      noot: "De waarde komt van de RVO-pagina (3 september 2026). Het deck noemt een callbudget van €80 miljoen. De testkit (27 augustus 2026) noemt hoogstens €15 miljoen per aanvrager."
+    regio: [NL]
+    thema: [circulair, biobased, co2_reductie]
+    samenwerking_verplicht: nee
+    cofinanciering: vereist
+    voorwaarden:
+      - id: C1
+        as: regio
+        regel: in
+        waarde: [NL]
+        tekst: "De aanvrager is een bedrijf in Nederland, Bonaire, Sint Eustatius of Saba."
+        gebruik: voorselectie
+        bron: [rvo-dei-circ-bio]
+      - id: C2
+        as: activiteit
+        regel: in
+        waarde: [pilot, demonstratie]
+        tekst: "Het project is een pilotproject of een demonstratieproject."
+        gebruik: voorselectie
+        bron: [rvo-dei-circ-bio]
+      - id: C3
+        as: thema
+        regel: tekst
+        tekst: "Het project past circulair grondstoffengebruik of een biogebaseerd alternatief toe."
+        gebruik: verificatie
+        toets:
+          vraag: "Past het project circulair grondstoffengebruik of een biogebaseerd alternatief toe?"
+          ja_als: "De bron noemt hergebruik, recycling, circulair ontwerp of een biogebaseerde grondstof in het project."
+          nee_als: "De bron beschrijft alleen een fossiele of niet-circulaire toepassing."
+        bron: [rvo-dei-circ-bio]
+      - id: C4
+        as: regio
+        regel: tekst
+        tekst: "De beoogde CO2-reductie ligt in Nederland. Bij winning en productie van grondstoffen of materialen mag die wereldwijd liggen."
+        gebruik: verificatie
+        toets:
+          vraag: "Ligt de CO2-reductie in Nederland, of bij winning of productie van grondstoffen?"
+          ja_als: "De bron noemt CO2-reductie in Nederland, of CO2-reductie bij winning of productie van grondstoffen of materialen."
+          nee_als: "De bron noemt alleen CO2-reductie buiten Nederland bij andere activiteiten."
+        bron: [rvo-dei-circ-bio]
+      - id: C5
+        as: timing
+        regel: "<="
+        waarde: 10
+        eenheid: "jaar"
+        tekst: "Het project leidt binnen tien jaar tot CO2-reductie."
+        gebruik: verificatie
+        toets:
+          vraag: "Leidt het project binnen tien jaar tot CO2-reductie?"
+          ja_als: "De bron noemt CO2-reductie door het project of de toepassing binnen tien jaar."
+          nee_als: "De bron noemt CO2-reductie pas na meer dan tien jaar."
+        bron: [rvo-dei-circ-bio]
+      - id: C6
+        as: looptijd
+        regel: "<="
+        waarde: 4
+        eenheid: "jaar"
+        tekst: "Het project duurt hoogstens vier jaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Duurt het project hoogstens vier jaar?"
+          ja_als: "De bron noemt een projectduur van vier jaar of korter."
+          nee_als: "De bron noemt een projectduur van meer dan vier jaar."
+        bron: [rvo-dei-circ-bio]
+      - id: C7
+        as: timing
+        regel: tekst
+        tekst: "Het project start niet vóór de aanvraag."
+        gebruik: verificatie
+        toets:
+          vraag: "Is het project nog niet gestart?"
+          ja_als: "De bron beschrijft het project als gepland of aangekondigd, zonder werk dat al is begonnen."
+          nee_als: "De bron meldt dat het project al loopt of klaar is."
+        bron: [rvo-dei-circ-bio]
+      - id: C8
+        as: timing
+        regel: "<="
+        waarde: 6
+        eenheid: "maanden na de beschikking"
+        tekst: "Het project start binnen zes maanden na de beschikking."
+        gebruik: verificatie
+        toets:
+          vraag: "Start het project binnen zes maanden na de subsidiebeschikking?"
+          ja_als: "De bron noemt een start binnen zes maanden na de toekenning van de subsidie."
+          nee_als: "De bron noemt een latere start."
+        bron: [rvo-dei-circ-bio]
+      - id: C9
+        as: overig
+        regel: tekst
+        tekst: "Het project is technisch haalbaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Is het project technisch haalbaar?"
+          ja_als: "De bron noemt eerdere resultaten die laten zien dat de techniek werkt, zoals een geslaagde proef."
+          nee_als: "De bron noemt technische problemen die nog niet zijn opgelost."
+        bron: [rvo-dei-circ-bio]
+      - id: C10
+        as: overig
+        regel: tekst
+        tekst: "Het project is economisch haalbaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Is het project economisch haalbaar?"
+          ja_als: "De bron noemt een businesscase, verwachte opbrengsten of toegezegde afnemers voor het project."
+          nee_als: "De bron noemt een ontbrekende businesscase."
+        bron: [rvo-dei-circ-bio]
+      - id: C11
+        as: overig
+        regel: tekst
+        tekst: "De aanvraag onderbouwt de kans op succes in de markt."
+        gebruik: verificatie
+        toets:
+          vraag: "Is er een markt of vraag voor het resultaat van het project?"
+          ja_als: "De bron noemt een concrete markt, afnemer of vraag naar het resultaat van het project."
+          nee_als: "De bron meldt dat er geen markt of afnemer is voor het resultaat."
+        bron: [rvo-dei-circ-bio]
+      - id: C12
+        as: samenwerking
+        regel: ">="
+        waarde: 1
+        eenheid: "onderneming met projectkosten"
+        tekst: "Minstens één onderneming in het project maakt kosten."
+        gebruik: verificatie
+        toets:
+          vraag: "Maakt minstens één bedrijf kosten in het project?"
+          ja_als: "De bron noemt een bedrijf dat in het project investeert of kosten maakt."
+          nee_als: "De bron noemt alleen overheden of kennisinstellingen als uitvoerder."
+        bron: [rvo-dei-circ-bio]
+      - id: C13
+        as: kosten
+        regel: tekst
+        tekst: "De financiering van het eigen aandeel is bij de aanvraag voldoende zeker."
+        gebruik: verificatie
+        toets:
+          vraag: "Is de financiering van het eigen aandeel rond?"
+          ja_als: "De bron noemt toegezegde financiering voor het project, zoals eigen middelen, een lening of investeerders."
+          nee_als: "De bron meldt dat de financiering nog wordt gezocht."
+        bron: [rvo-dei-circ-bio]
+      - id: C14
+        as: overig
+        regel: tekst
+        tekst: "De aanvrager voert het project uit voor eigen rekening en risico."
+        gebruik: verificatie
+        toets:
+          vraag: "Voert de aanvrager het project uit voor eigen rekening en risico?"
+          ja_als: "De bron noemt de aanvrager als eigenaar en investeerder van het project."
+          nee_als: "De bron meldt dat een ander het project betaalt of opdrachtgever is."
+        bron: [rvo-dei-circ-bio, rvo-dei-aanvragen]
+    uitsluitingen:
+      - "Provincies en gemeenten kunnen meedoen, maar krijgen geen subsidie."
+      - "Een onderneming in moeilijkheden krijgt geen subsidie."
+    status:
+      waarde: open
+      value_state: KNOWN
+      noot: "De regeling is formeel open. Er is meer subsidie aangevraagd dan er budget is."
+    status_geldig_op: 2026-09-03
+    open_tot: 2026-12-17
+    openstelling: "Openstelling 2026. RVO behandelt aanvragen op volgorde van binnenkomst."
+    bronnen:
+      - id: rvo-dei-circ-bio
+        soort: "RVO-pagina"
+        titel: "DEI+: Circulaire economie en grootschalige biobased projecten"
+        url: "https://www.rvo.nl/subsidies-financiering/dei/circulaire-economie-en-grootschalige-biobased-projecten"
+        datum: 2026-07-16
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-DEI-CIRC-BIO:passage-01"
+            tekst: "U voert een pilot- of demonstratieproject uit."
+          - id: "INST-DEI-CIRC-BIO:passage-02"
+            tekst: "Voor een pilotproject krijgt u maximaal € 25 miljoen subsidie."
+      - id: rvo-dei-aanvragen
+        soort: "RVO-subpagina"
+        titel: "Aanvraagpagina DEI+"
+        url: "https://www.rvo.nl/subsidies-financiering/dei/aanvragen"
+        datum: 2026-08-27
+        gecontroleerd_op: 2026-09-03
+      - id: rvo-dei-handleiding-2026
+        soort: "RVO-handleiding"
+        titel: "Handleiding DEI+ 2026"
+        url: "https://www.rvo.nl/sites/default/files/2026-06/Handleiding%20DEI%2B.pdf"
+        datum: {value_state: UNKNOWN, noot: "Publicatiedatum niet vastgelegd."}
+        gecontroleerd_op: 2026-09-03
+      - id: rvo-dei-biobased-circular
+        soort: "RVO-pagina"
+        titel: "DEI+: Biobased Circular"
+        url: "https://www.rvo.nl/subsidies-financiering/dei/biobased-circular"
+        datum: 2026-07-30
+        gecontroleerd_op: 2026-09-03
+    onbekendheden:
+      - "Niet gespecificeerd: de RVO-pagina en de handleiding noemen geen uniform TRL-bereik. De regeling kent de projecttypen pilot en demonstratie."
+      - "Varieert: het subsidiepercentage verschilt per projecttype en toepassing. De percentages staan in de Handleiding DEI+ 2026 en zijn nog niet uitgewerkt."
+      - "Niet uitgewerkt: de lijst met subsidiabele circulaire activiteiten en alle uitsluitingsvoorwaarden uit de handleiding."
+      - "De ordegrootte volgt de testkit. De RVO-pagina noemt maxima, maar geen ondergrens per project."
+      - "Afbakening: DEI+: Biobased Circular is een aparte regeling, gesloten op 3 september 2026. Zij geeft hoogstens €1 miljoen per pilot en €10 miljoen per demonstratie, en verwijst hogere aanvragen naar deze regeling. Niet samenvoegen (controlepunt 6 van de instrumentkaart)."
+      - "Besluit nodig: gaan de actuele RVO-bedragen voor op het deck (controlepunt 7 van de instrumentkaart)?"
+      - "Curatievraag: bevestig dat DEI+ zowel bij groen als bij wit hoort (controlepunten 2 en 4 van de instrumentkaart)."
+    vragen_aan_bedrijf:
+      - "Is de financiering van uw eigen aandeel rond, en uit welke bronnen komt die?"
+      - "Wanneer start het project, en heeft u de subsidie al aangevraagd?"
+      - "Hoeveel CO2-reductie verwacht u, waar en binnen welke termijn?"
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, budget, cofinanciering, uitsluitingen, status, open_tot, openstelling, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, ordegrootte, regio, samenwerking_verplicht, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractie gedeeltelijk gecontroleerd (veldaudit 3 september 2026). Subsidiepercentages, activiteitenlijst en enkele uitsluitingen zijn nog niet uitgewerkt."
+
+  - id: RVO-WBSO
+    aliassen: [INST-WBSO, CXT-RVO-WBSO, wbso]
+    naam: "WBSO: fiscale regeling voor research en development"
+    soort: regeling
+    aanvraagbaar: ja
+    domein: [alle]
+    programma:
+      value_state: NOT_APPLICABLE
+      noot: "WBSO valt niet onder een programma. WBSO staat voor Wet Bevordering Speur- en Ontwikkelingswerk."
+    beheerder: "Ministerie van Economische Zaken"
+    uitvoerder: "Rijksdienst voor Ondernemend Nederland (RVO)"
+    rvo_rol: "Beoordeelt de aanvraag, stelt zo nodig vragen, geeft de S&O-verklaring af en controleert de realisatie."
+    aanvraagroute: "Direct bij RVO, met eHerkenning niveau 3. De termijnen verschillen voor werkgevers en zelfstandigen."
+    doel: "Kosten van eigen speur- en ontwikkelingswerk en technisch-wetenschappelijk onderzoek verlagen."
+    steunvorm: [r_en_d_subsidie]
+    activiteit: [onderzoek, ontwikkeling]
+    fase: [verkennen, ontwikkelen]
+    doelgroep:
+      - "Ondernemers die onder de inkomstenbelasting of de vennootschapsbelasting vallen."
+      - "Werkgevers met eigen S&O-personeel."
+      - "Zelfstandigen die zelf S&O-werk doen."
+    ordegrootte:
+      value_state: NOT_APPLICABLE
+      noot: "WBSO kent geen vast projectbedrag. Het voordeel hangt af van de S&O-grondslag of een vaste aftrek. De testkit noemt <0,5 en 0,5-5."
+    budget:
+      waarde: "Geen vast bedrag. Werkgevers krijgen in 2026 36% over de S&O-grondslag tot €391.020, en 16% daarboven. Starters krijgen 50% in de eerste schijf (peildatum 3 september 2026)."
+      value_state: VARIES
+      noot: "Het voordeel verschilt per soort aanvrager. Zelfstandigen krijgen een S&O-aftrek van €15.979, starters €7.996 extra (peildatum 3 september 2026). De verrekening loopt via de loonheffing of de inkomstenbelasting."
+    regio: [NL]
+    thema: [generiek]
+    samenwerking_verplicht: nee
+    cofinanciering:
+      value_state: NOT_APPLICABLE
+      noot: "WBSO is een fiscale vermindering, geen subsidie met een eigen bijdrage."
+    voorwaarden:
+      - id: C1
+        as: regio
+        regel: in
+        waarde: [NL, EU]
+        tekst: "Het S&O-werk vindt plaats in een EU-lidstaat."
+        gebruik: voorselectie
+        bron: [rvo-wbso-voorwaarden]
+      - id: C2
+        as: activiteit
+        regel: in
+        waarde: [onderzoek, ontwikkeling]
+        tekst: "Het werk is eigen technische ontwikkeling of technisch-wetenschappelijk onderzoek."
+        gebruik: voorselectie
+        bron: [rvo-wbso, rvo-wbso-voorwaarden]
+      - id: C3
+        as: overig
+        regel: tekst
+        tekst: "Het werk is technisch nieuw voor de onderneming."
+        gebruik: verificatie
+        toets:
+          vraag: "Is het werk technisch nieuw voor het bedrijf?"
+          ja_als: "De bron noemt een nieuw product, proces of nieuwe programmatuur die het bedrijf zelf technisch ontwikkelt."
+          nee_als: "De bron noemt alleen gebruik of aankoop van bestaande techniek."
+        bron: [rvo-wbso]
+      - id: C4
+        as: overig
+        regel: tekst
+        tekst: "Het werk heeft een planmatige aanpak."
+        gebruik: verificatie
+        toets:
+          vraag: "Heeft het ontwikkelwerk een planmatige aanpak?"
+          ja_als: "De bron noemt een projectplan, fasen of mijlpalen voor het ontwikkelwerk."
+          nee_als: "De bron meldt dat het werk geen plan, fasen of mijlpalen heeft."
+        bron: [rvo-wbso]
+      - id: C5
+        as: timing
+        regel: tekst
+        tekst: "Alleen S&O-werk dat nog moet gebeuren telt mee."
+        gebruik: verificatie
+        toets:
+          vraag: "Gaat het om S&O-werk dat nog moet gebeuren?"
+          ja_als: "De bron beschrijft S&O-werk dat gepland is of nog moet starten, ook binnen een lopend project."
+          nee_als: "De bron beschrijft alleen afgerond werk."
+        bron: [rvo-wbso]
+      - id: C6
+        as: samenwerking
+        regel: tekst
+        tekst: "Alleen S&O-uren van de aanvrager en van eigen werknemers tellen mee."
+        gebruik: verificatie
+        toets:
+          vraag: "Doet het bedrijf het S&O-werk met eigen mensen?"
+          ja_als: "De bron meldt dat het bedrijf of eigen medewerkers het ontwikkelwerk uitvoeren."
+          nee_als: "De bron meldt dat het werk is uitbesteed aan anderen."
+        bron: [rvo-wbso-voorwaarden]
+      - id: C7
+        as: overig
+        regel: tekst
+        tekst: "De aanvrager houdt een S&O-administratie bij."
+        gebruik: verificatie
+        toets:
+          vraag: "Legt het bedrijf de uren en kosten van het S&O-werk vast?"
+          ja_als: "De bron meldt dat het bedrijf uren of kosten van het ontwikkelwerk vastlegt."
+          nee_als: "De bron meldt dat het bedrijf uren of kosten niet vastlegt."
+        bron: [rvo-wbso]
+      - id: C8
+        as: doelgroep
+        regel: tekst
+        tekst: "De aanvrager valt onder de inkomstenbelasting of de vennootschapsbelasting."
+        gebruik: verificatie
+        toets:
+          vraag: "Valt de aanvrager onder de Nederlandse inkomsten- of vennootschapsbelasting?"
+          ja_als: "De bron noemt de aanvrager als onderneming of ondernemer met een vestiging in Nederland."
+          nee_als: "De bron noemt alleen vestigingen buiten Nederland."
+        bron: [rvo-wbso-voorwaarden]
+      - id: C9
+        as: doelgroep
+        regel: tekst
+        tekst: "Een werkgever draagt loonheffing af voor het eigen S&O-personeel."
+        gebruik: verificatie
+        toets:
+          vraag: "Heeft de aanvrager eigen personeel in Nederland dat het S&O-werk doet?"
+          ja_als: "De bron noemt eigen medewerkers in Nederland die het ontwikkelwerk doen."
+          nee_als: "De bron noemt alleen medewerkers buiten Nederland of ingehuurde krachten."
+        bron: [rvo-wbso-voorwaarden]
+      - id: C10
+        as: doelgroep
+        regel: ">="
+        waarde: 1225
+        eenheid: "ondernemersuren"
+        tekst: "Een zelfstandige maakt minstens 1.225 ondernemersuren."
+        gebruik: verificatie
+        toets:
+          vraag: "Werkt de zelfstandige minstens 1.225 uur in de eigen onderneming?"
+          ja_als: "De bron meldt dat de zelfstandige minstens 1.225 uur in de eigen onderneming werkt."
+          nee_als: "De bron noemt minder uren."
+        bron: [rvo-wbso-voorwaarden]
+      - id: C11
+        as: doelgroep
+        regel: ">="
+        waarde: 500
+        eenheid: "S&O-uren"
+        tekst: "Een zelfstandige besteedt minstens 500 uur aan S&O-werk."
+        gebruik: verificatie
+        toets:
+          vraag: "Besteedt de zelfstandige minstens 500 uur aan S&O-werk?"
+          ja_als: "De bron meldt dat de zelfstandige minstens 500 uur aan ontwikkelwerk besteedt."
+          nee_als: "De bron noemt minder uren."
+        bron: [rvo-wbso-voorwaarden]
+    uitsluitingen:
+      - "De werkgeversroute staat niet open voor publieke kennisinstellingen."
+    status:
+      value_state: UNKNOWN
+      noot: "Op 3 september 2026 open voor aanvragen over 2026. De laatste aanvraagdatum voor 2026 was 30 september. Aanvragen voor 2027 is niet gecontroleerd."
+    status_geldig_op: 2026-10-01
+    open_tot: 2026-09-30
+    openstelling: "Per kalenderjaar. Een aanvraagperiode loopt tot en met 31 december."
+    bronnen:
+      - id: rvo-wbso
+        soort: "RVO-pagina"
+        titel: "WBSO: fiscale regeling voor research en development"
+        url: "https://www.rvo.nl/subsidies-financiering/wbso"
+        datum: 2026-07-22
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-WBSO:passage-01"
+            tekst: "U ontwikkelt zelf nieuwe programmatuur, een (tastbaar) product of productieproces."
+          - id: "INST-WBSO:passage-02"
+            tekst: "U kunt alléén WBSO aanvragen voor toekomstige S&O-werkzaamheden."
+      - id: rvo-wbso-voorwaarden
+        soort: "RVO-subpagina"
+        titel: "WBSO: voorwaarden"
+        url: "https://www.rvo.nl/subsidies-financiering/wbso/voorwaarden"
+        datum: 2026-08-11
+        gecontroleerd_op: 2026-09-03
+      - id: rvo-wbso-aanvraagproces
+        soort: "RVO-subpagina"
+        titel: "WBSO: aanvraagproces"
+        url: "https://www.rvo.nl/subsidies-financiering/wbso/aanvraagproces"
+        datum: 2026-07-08
+        gecontroleerd_op: 2026-09-03
+      - id: rvo-wbso-kalender
+        soort: "RVO-subpagina"
+        titel: "WBSO: kalender"
+        url: "https://www.rvo.nl/subsidies-financiering/wbso/kalender"
+        datum: {value_state: UNKNOWN, noot: "Datum van de pagina niet vastgelegd."}
+        gecontroleerd_op: 2026-09-03
+      - id: rvo-wbso-voordeel
+        soort: "RVO-subpagina"
+        titel: "WBSO: fiscaal voordeel"
+        url: "https://www.rvo.nl/subsidies-financiering/wbso/bereken-wbso-voordeel"
+        datum: 2026-01-07
+        gecontroleerd_op: 2026-09-03
+      - id: rvo-wbso-na-aanvraag
+        soort: "RVO-subpagina"
+        titel: "WBSO: na uw aanvraag"
+        url: "https://www.rvo.nl/subsidies-financiering/wbso/na-uw-aanvraag"
+        datum: {value_state: UNKNOWN, noot: "Datum van de pagina niet vastgelegd."}
+        gecontroleerd_op: 2026-09-03
+    onbekendheden:
+      - "Status niet gecontroleerd: na 30 september 2026 is de status niet opnieuw bekeken. De aanvraagtermijn voor 2026 is voorbij. Of aanvragen voor 2027 al kan, is niet nagegaan."
+      - "Niet gespecificeerd: de voorwaarden noemen geen TRL-bereik. De WBSO kent twee projecttypen: ontwikkelingsproject en technisch-wetenschappelijk onderzoek."
+      - "Varieert: een aanvraagperiode loopt tot en met 31 december, maar een S&O-project kan meerjarig zijn. Er is geen vaste looptijd."
+      - "Niet uitgewerkt: de forfaitaire kostenbedragen, de keuze tussen forfait en werkelijke kosten, en de criteria voor technisch-wetenschappelijk onderzoek."
+      - "Niet uitgewerkt: de termijnen per soort aanvrager en de periode waarover de urengrenzen voor zelfstandigen gelden."
+      - "Curatievraag: de testkit noemt domein 'alle'. De instrumentkaart koos WBSO voor groen en wit. Bevestig de keuze (controlepunten 2 en 4 van de instrumentkaart)."
+    vragen_aan_bedrijf:
+      - "Welk deel van het werk is technisch nieuw voor uw bedrijf?"
+      - "Doen uw eigen medewerkers het S&O-werk, en in welk land?"
+      - "Welk S&O-werk plant u nog, en vanaf wanneer?"
+    herkomst:
+      bron: [naam, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, budget, samenwerking_verplicht, uitsluitingen, status, open_tot, openstelling, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractie gedeeltelijk gecontroleerd (veldaudit 3 september 2026). De zelfstandigenroute, de termijnen per aanvrager en de kostenregels zijn niet volledig uitgewerkt."
+
+  - id: RVO-PPS-INNOVATIE
+    aliassen: [INST-PPS-INNOVATIE, CXT-RVO-PPS-INNOVATIE, pps_innovatie]
+    naam: "PPS Innovatie"
+    soort: regeling
+    aanvraagbaar: consortium
+    domein: [alle]
+    programma: "Publiek-private samenwerkingsprogramma's van de Topconsortia voor Kennis en Innovatie (TKI's)"
+    beheerder: "Ministerie van Economische Zaken"
+    uitvoerder: "RVO voor de programmasubsidie. De TKI's zetten de middelen in en communiceren met de deelnemers."
+    rvo_rol: "Beoordeelt en beheert de programmasubsidie aan de TKI's."
+    aanvraagroute: "Een TKI vraagt de programmasubsidie aan bij RVO. Bedrijven en onderzoeksorganisaties doen via een TKI mee aan een PPS-project."
+    doel: "Publiek-private samenwerking stimuleren voor maatschappelijk en economisch relevant onderzoek, en onderzoek voor de Kennis- en Innovatieagenda's versterken."
+    steunvorm: [r_en_d_subsidie]
+    activiteit: [onderzoek, samenwerking, kennis_en_netwerk]
+    fase: [verkennen, ontwikkelen]
+    doelgroep:
+      - "De twaalf TKI's, als directe aanvrager."
+      - "Bedrijven en onderzoeksorganisaties in publiek-private consortia, als projectdeelnemer."
+    ordegrootte: ["0,5-5"]
+    budget:
+      value_state: VARIES
+      noot: "Het bedrag van de programmasubsidie verschilt per TKI. Er is geen vast bedrag per bedrijf."
+    regio: [NL]
+    thema: [generiek]
+    samenwerking_verplicht: ja
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "De hoofdpagina noemt geen uniforme eis. De inzetvoorwaarden verschillen per activiteit en per TKI."
+    voorwaarden:
+      - id: C1
+        as: samenwerking
+        regel: tekst
+        tekst: "Het project is een publiek-private samenwerking."
+        gebruik: verificatie
+        toets:
+          vraag: "Werken bedrijven en onderzoeksorganisaties samen in het project?"
+          ja_als: "De bron noemt minstens één bedrijf en één kennisinstelling of onderzoeksorganisatie als partner."
+          nee_als: "De bron noemt alleen bedrijven of alleen kennisinstellingen."
+        bron: [rvo-pps-innovatie]
+      - id: C2
+        as: samenwerking
+        regel: tekst
+        tekst: "Bedrijven en onderzoeksorganisaties doen mee via een TKI."
+        gebruik: verificatie
+        toets:
+          vraag: "Loopt het project via een TKI?"
+          ja_als: "De bron noemt een TKI of een topsector als partner, opdrachtgever of financier van het project."
+          nee_als: "De bron meldt dat het project buiten een TKI of topsector loopt."
+        bron: [rvo-pps-innovatie]
+      - id: C3
+        as: overig
+        regel: tekst
+        tekst: "Het TKI organiseert de deelname transparant en redelijk."
+        gebruik: verificatie
+        toets:
+          vraag: "Organiseert het TKI de deelname met een open oproep of procedure?"
+          ja_als: "De bron noemt een openbare oproep, call of procedure van een TKI voor deelname."
+          nee_als: "De bron meldt dat deelname zonder open oproep of procedure is geregeld."
+        bron: [rvo-pps-innovatie, rvo-pps-voorwaarden]
+      - id: C4
+        as: overig
+        regel: tekst
+        tekst: "De aanmelding van het project volgt de regels van de programmasubsidie."
+        gebruik: verificatie
+        toets:
+          vraag: "Is het project aangemeld binnen een TKI-programma?"
+          ja_als: "De bron meldt dat het project is aangemeld of goedgekeurd binnen een TKI-programma."
+          nee_als: "De bron meldt dat het project niet bij een TKI-programma is aangemeld."
+        bron: [rvo-pps-innovatie, rvo-pps-voorwaarden]
+      - id: C5
+        as: overig
+        regel: tekst
+        tekst: "Het TKI zet de middelen in binnen de regels van de programmasubsidie."
+        gebruik: verificatie
+        toets:
+          vraag: "Financiert een TKI het project met middelen uit een PPS-programma?"
+          ja_als: "De bron meldt dat een TKI geld uit een PPS-programma inzet voor het project."
+          nee_als: "De bron meldt dat geen TKI het project financiert."
+        bron: [rvo-pps-innovatie, rvo-pps-voorwaarden]
+    uitsluitingen: []
+    status:
+      waarde: tijdelijk_gesloten
+      value_state: KNOWN
+      noot: "De regeling is gesloten voor nieuwe aanvragen van TKI's. RVO beheert de lopende programma's."
+    status_geldig_op: 2026-09-03
+    open_tot:
+      value_state: NOT_SPECIFIED
+      noot: "De RVO-pagina noemt geen datum voor een nieuwe openstelling."
+    openstelling:
+      value_state: NOT_SPECIFIED
+      noot: "De RVO-pagina noemt geen nieuwe openstelling voor aanvragen van TKI's."
+    bronnen:
+      - id: rvo-pps-innovatie
+        soort: "RVO-pagina"
+        titel: "PPS Innovatie"
+        url: "https://www.rvo.nl/subsidies-financiering/pps-innovatie"
+        datum: 2025-12-31
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-PPS-INNOVATIE:passage-01"
+            tekst: "Het bedrag van de PPS-programmasubsidie verschilt per TKI."
+          - id: "INST-PPS-INNOVATIE:passage-02"
+            tekst: "Het TKI communiceert met ons over het hele programma."
+      - id: rvo-pps-voorwaarden
+        soort: "RVO-subpagina"
+        titel: "PPS Innovatie: voorwaarden inzet programmasubsidie"
+        url: "https://www.rvo.nl/subsidies-financiering/pps-innovatie/voorwaarden-inzet-programmasubsidie"
+        datum: 2026-07-21
+        gecontroleerd_op: 2026-09-03
+    onbekendheden:
+      - "Niet gespecificeerd: de RVO-pagina noemt geen TKI-route voor biotech, geen open projectcalls, geen vast bedrag per bedrijf en geen cofinancieringseis."
+      - "Aanvraagbaar volgt de testkit (consortium). De RVO-pagina beschrijft deelname via een TKI, dus 'indirect' past mogelijk beter."
+      - "De ordegrootte 0,5-5 volgt de testkit, niet de RVO-pagina."
+      - "Niet gespecificeerd: de RVO-pagina noemt geen territoriale regel voor projecten en geen TRL-bereik."
+      - "Curatievraag: bevestig dat deze indirecte route in de eerste instrumenttest hoort (controlepunt 3 van de instrumentkaart)."
+    vragen_aan_bedrijf:
+      - "Doet u mee aan een programma van een TKI, en zo ja welk TKI?"
+      - "Welke kennisinstellingen werken mee in het project?"
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, samenwerking_verplicht, uitsluitingen, status, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, ordegrootte, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractiestatus niet geaudit. De veldaudit van 3 september 2026 dekte alleen DEI+ en WBSO. De snapshot noemt de extractie gedeeltelijk."
+
+  - id: RVO-MIT-RD
+    aliassen: [INST-MIT-RD, CXT-RVO-MIT-RD, mit_rd_samenwerking]
+    naam: "MIT: R&D-Samenwerkingsprojecten"
+    soort: regeling
+    aanvraagbaar: ja
+    domein: [alle]
+    programma: "Mkb-innovatiestimulering Regio en Topsectoren (MIT)"
+    beheerder: "Ministerie van Economische Zaken"
+    uitvoerder: "RVO voor het landelijke loket; regionale uitvoerders voor de regionale budgetten."
+    rvo_rol: "Voert de landelijke aanvraagroute en de loketwijzer uit."
+    aanvraagroute: "Via het landelijke of een regionaal loket; de loketwijzer van RVO wijst het loket aan. Voor RVO is eHerkenning niveau 2+ nodig."
+    doel: "Samenwerkende mkb-ondernemers producten, productieprocessen of diensten laten ontwikkelen of vernieuwen."
+    steunvorm: [r_en_d_subsidie]
+    activiteit: [onderzoek, ontwikkeling, samenwerking]
+    fase: [ontwikkelen]
+    doelgroep:
+      - "Samenwerkingsverbanden van minstens twee mkb-ondernemingen."
+    ordegrootte: ["<0,5"]
+    budget: "De subsidie is 35% van de subsidiabele kosten. Het landelijke callbudget is €3 miljoen. Kleine projecten krijgen €50.000 tot €200.000, grote projecten €200.000 tot €350.000 (peildatum 3 september 2026)."
+    regio: [NL]
+    thema: [generiek]
+    samenwerking_verplicht: ja
+    cofinanciering: vereist
+    voorwaarden:
+      - id: C1
+        as: regio
+        regel: in
+        waarde: [NL]
+        tekst: "Het project vindt plaats in Nederland."
+        gebruik: voorselectie
+        bron: [rvo-mit-rd]
+      - id: C2
+        as: activiteit
+        regel: in
+        waarde: [onderzoek, ontwikkeling]
+        tekst: "Het project bestaat uit industrieel onderzoek of experimentele ontwikkeling."
+        gebruik: voorselectie
+        bron: [rvo-mit-rd]
+      - id: C3
+        as: samenwerking
+        regel: ">="
+        waarde: 2
+        eenheid: "mkb-ondernemingen"
+        tekst: "Minstens twee mkb-ondernemingen werken samen."
+        gebruik: verificatie
+        toets:
+          vraag: "Werken minstens twee mkb-bedrijven samen in het project?"
+          ja_als: "De bron noemt twee of meer mkb-bedrijven als partner in het project."
+          nee_als: "De bron meldt dat één bedrijf het project alleen uitvoert, of noemt alleen grote bedrijven als partner."
+        bron: [rvo-mit-rd]
+      - id: C4
+        as: kosten
+        regel: "<="
+        waarde: 70
+        eenheid: "procent van de projectkosten"
+        tekst: "Eén deelnemer draagt hoogstens 70% van de projectkosten."
+        gebruik: verificatie
+        toets:
+          vraag: "Draagt iedere partner hoogstens 70% van de kosten?"
+          ja_als: "De bron noemt een kostenverdeling waarin geen partner meer dan 70% draagt."
+          nee_als: "De bron meldt dat één partner meer dan 70% van de kosten draagt."
+        bron: [rvo-mit-rd]
+      - id: C5
+        as: samenwerking
+        regel: tekst
+        tekst: "De deelnemers hebben een evenwichtige inbreng."
+        gebruik: verificatie
+        toets:
+          vraag: "Levert iedere partner een eigen bijdrage aan het project?"
+          ja_als: "De bron noemt per partner een eigen taak of bijdrage."
+          nee_als: "De bron meldt dat één partner het werk doet."
+        bron: [rvo-mit-rd]
+      - id: C6
+        as: kosten
+        regel: tekst
+        tekst: "Alleen kosten van mkb-ondernemingen zijn subsidiabel."
+        gebruik: verificatie
+        toets:
+          vraag: "Zijn de partners die kosten maken mkb-bedrijven?"
+          ja_als: "De bron noemt alleen mkb-bedrijven als partners die kosten maken."
+          nee_als: "De bron noemt ook grote bedrijven of kennisinstellingen met kosten."
+        bron: [rvo-mit-rd]
+      - id: C7
+        as: looptijd
+        regel: "<="
+        waarde: 24
+        eenheid: "maanden"
+        tekst: "Het project duurt hoogstens twee jaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Duurt het project hoogstens twee jaar?"
+          ja_als: "De bron noemt een looptijd van twee jaar of korter."
+          nee_als: "De bron noemt een langere looptijd."
+        bron: [rvo-mit-rd]
+    uitsluitingen: []
+    status:
+      value_state: UNKNOWN
+      noot: "Op 3 september 2026 open. De ronde van 2026 sloot op 15 of 17 september. Een nieuwe ronde is niet gecontroleerd."
+    status_geldig_op: 2026-10-01
+    open_tot:
+      waarde: 2026-09-15
+      value_state: CONFLICT
+      noot: "De pagina van de regeling noemt 15 september 2026. Het MIT-overzicht noemt 17 september 2026."
+    openstelling: "Tender met een vaste sluitdatum. De tender rangschikt aanvragen op vernieuwing, economische waarde, samenwerking en impact."
+    bronnen:
+      - id: rvo-mit-rd
+        soort: "RVO-pagina"
+        titel: "MIT: R&D-Samenwerkingsprojecten"
+        url: "https://www.rvo.nl/subsidies-financiering/mit/rd-samenwerkingsprojecten"
+        datum: 2026-06-09
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-MIT-RD:passage-01"
+            tekst: "Het project bestaat uit industrieel onderzoek en/of experimentele ontwikkeling."
+          - id: "INST-MIT-RD:passage-02"
+            tekst: "De subsidie bedraagt 35% van de subsidiabele kosten."
+      - id: rvo-mit-overzicht
+        soort: "RVO-pagina"
+        titel: "MIT-overzicht"
+        url: "https://www.rvo.nl/subsidies-financiering/mit"
+        gecontroleerd_op: 2026-09-03
+    onbekendheden:
+      - "Status niet gecontroleerd: na de sluitdatum is de status niet opnieuw bekeken. Controleer de sluitdatum en een nieuwe ronde vóór gebruik (controlepunt 8 van de instrumentkaart)."
+      - "Het bevoegde loket hangt af van de casus en de regio."
+      - "Niet gespecificeerd: de RVO-pagina noemt geen TRL-bereik."
+      - "Curatievraag: bevestig dat MIT bij de groene testset hoort (controlepunt 3 van de instrumentkaart)."
+    vragen_aan_bedrijf:
+      - "Met welke mkb-bedrijven werkt u samen, en hoe verdeelt u de kosten?"
+      - "Hoe lang duurt het project?"
+      - "Vraagt u aan bij het landelijke loket of bij een regionaal loket?"
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, budget, samenwerking_verplicht, cofinanciering, uitsluitingen, status, open_tot, openstelling, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, ordegrootte, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractiestatus niet geaudit. De veldaudit van 3 september 2026 dekte alleen DEI+ en WBSO."
+
+  - id: RVO-INNOVATIEKREDIET
+    aliassen: [INST-INNOVATIEKREDIET, CXT-RVO-INNOVATIEKREDIET, innovatiekrediet]
+    naam: "Innovatiekrediet"
+    soort: regeling
+    aanvraagbaar: ja
+    domein: [alle]
+    programma: "Innovatiekrediet"
+    beheerder: "Ministerie van Economische Zaken"
+    uitvoerder: "Rijksdienst voor Ondernemend Nederland (RVO)"
+    rvo_rol: "Doet de quickscan, beoordeelt inhoud en financiën, verstrekt het krediet en beheert het."
+    aanvraagroute: "Eerst een vrijwillige quickscan, daarna een aanvraag bij RVO met eHerkenning niveau 2+."
+    doel: "Technische of klinische ontwikkeling van een innovatief product, proces of dienst met hoog ontwikkelrisico en marktperspectief financieren."
+    steunvorm: [risicokapitaal]
+    activiteit: [ontwikkeling]
+    fase: [ontwikkelen, opschalen]
+    doelgroep:
+      - "Kleine, middelgrote en grote ondernemingen."
+    ordegrootte: ["0,5-5", "5-30"]
+    budget: "Hoogstens €5 miljoen krediet voor klinische en €10 miljoen voor technische projecten. Het totaalbudget voor 2026 is €50 miljoen (peildatum 3 september 2026). De onderneming betaalt het krediet terug, met een vaste opslag en rente."
+    regio: [NL]
+    thema: [generiek]
+    samenwerking_verplicht: nee
+    cofinanciering: vereist
+    voorwaarden:
+      - id: C1
+        as: activiteit
+        regel: in
+        waarde: [ontwikkeling]
+        tekst: "Het project is één technisch of klinisch ontwikkeltraject."
+        gebruik: voorselectie
+        bron: [rvo-innovatiekrediet]
+      - id: C2
+        as: overig
+        regel: tekst
+        tekst: "Het project heeft een hoog technisch of klinisch risico."
+        gebruik: verificatie
+        toets:
+          vraag: "Heeft het project een hoog technisch of klinisch risico?"
+          ja_als: "De bron noemt technische of klinische onzekerheid, zoals een onbewezen techniek of een klinische studie."
+          nee_als: "De bron beschrijft een bewezen techniek zonder ontwikkelrisico."
+        bron: [rvo-innovatiekrediet, rvo-innovatiekrediet-voorwaarden]
+      - id: C3
+        as: overig
+        regel: tekst
+        tekst: "Het product, proces of de dienst is nieuw voor Nederland."
+        gebruik: verificatie
+        toets:
+          vraag: "Is de innovatie nieuw voor Nederland?"
+          ja_als: "De bron noemt de innovatie als eerste of als nieuw in Nederland."
+          nee_als: "De bron meldt dat de innovatie in Nederland al bestaat."
+        bron: [rvo-innovatiekrediet, rvo-innovatiekrediet-voorwaarden]
+      - id: C4
+        as: overig
+        regel: tekst
+        tekst: "De innovatie heeft een goed marktperspectief."
+        gebruik: verificatie
+        toets:
+          vraag: "Heeft de innovatie een markt of afnemers?"
+          ja_als: "De bron noemt concrete afnemers, een markt of verwachte omzet voor de innovatie."
+          nee_als: "De bron meldt dat er geen markt of afnemers zijn."
+        bron: [rvo-innovatiekrediet, rvo-innovatiekrediet-voorwaarden]
+      - id: C5
+        as: timing
+        regel: "<="
+        waarde: 5
+        eenheid: "jaar"
+        tekst: "Het product, proces of de dienst is binnen vijf jaar klaar voor de markt."
+        gebruik: verificatie
+        toets:
+          vraag: "Is de innovatie binnen vijf jaar klaar voor de markt?"
+          ja_als: "De bron noemt een marktintroductie binnen vijf jaar."
+          nee_als: "De bron noemt een marktintroductie na meer dan vijf jaar."
+        bron: [rvo-innovatiekrediet]
+      - id: C6
+        as: kosten
+        regel: ">="
+        waarde: 55
+        eenheid: "procent van de projectkosten"
+        tekst: "Minstens 55% van de projectkosten komt uit andere middelen."
+        gebruik: verificatie
+        toets:
+          vraag: "Komt het grootste deel van de projectkosten uit andere financiering?"
+          ja_als: "De bron noemt eigen middelen, investeerders of andere financiering voor het project."
+          nee_als: "De bron meldt dat er geen andere financiering voor het project is."
+        bron: [rvo-innovatiekrediet]
+      - id: C7
+        as: kosten
+        regel: tekst
+        tekst: "Project en bedrijf zijn gefinancierd voor de hele looptijd."
+        gebruik: verificatie
+        toets:
+          vraag: "Is de financiering van project en bedrijf rond voor de hele looptijd?"
+          ja_als: "De bron noemt een afgeronde financieringsronde of toegezegde middelen voor de looptijd van het project."
+          nee_als: "De bron noemt een financieringstekort."
+        bron: [rvo-innovatiekrediet, rvo-innovatiekrediet-voorwaarden]
+      - id: C8
+        as: kosten
+        regel: tekst
+        tekst: "Het bedrijf heeft een financiële buffer."
+        gebruik: verificatie
+        toets:
+          vraag: "Heeft het bedrijf een financiële buffer naast de projectkosten?"
+          ja_als: "De bron noemt een reserve of extra financiering naast de projectkosten."
+          nee_als: "De bron meldt dat het bedrijf geen reserve of extra financiering heeft."
+        bron: [rvo-innovatiekrediet-voorwaarden]
+      - id: C9
+        as: bedrag
+        regel: ">="
+        waarde: 150000
+        eenheid: "euro projectkosten"
+        tekst: "De projectomvang is minstens €150.000 (peildatum 3 september 2026)."
+        gebruik: verificatie
+        toets:
+          vraag: "Zijn de projectkosten minstens €150.000?"
+          ja_als: "De bron noemt projectkosten of een investering van €150.000 of meer."
+          nee_als: "De bron noemt lagere projectkosten."
+        bron: [rvo-innovatiekrediet]
+    uitsluitingen: []
+    status: open
+    status_geldig_op: 2026-09-03
+    open_tot: 2026-12-31
+    openstelling: "Het hele kalenderjaar 2026 aanvraagbaar."
+    bronnen:
+      - id: rvo-innovatiekrediet
+        soort: "RVO-pagina"
+        titel: "Innovatiekrediet"
+        url: "https://www.rvo.nl/subsidies-financiering/innovatiekrediet"
+        datum: 2026-03-17
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-INNOVATIEKREDIET:passage-01"
+            tekst: "U toont aan dat binnen 5 jaar het product, proces of dienst gereed is om de markt op te gaan."
+          - id: "INST-INNOVATIEKREDIET:passage-02"
+            tekst: "U moet bijvoorbeeld het Innovatiekrediet terugbetalen."
+      - id: rvo-innovatiekrediet-voorwaarden
+        soort: "RVO-subpagina"
+        titel: "Innovatiekrediet: voorwaarden"
+        url: "https://www.rvo.nl/subsidies-financiering/innovatiekrediet/voorwaarden"
+        datum: 2026-07-30
+        gecontroleerd_op: 2026-09-03
+    onbekendheden:
+      - "Niet gespecificeerd: de RVO-pagina noemt geen territoriale regel, alleen nieuwheid voor Nederland. De regio NL volgt de testkit."
+      - "De minimale projectomvang is €150.000. Een krediet onder €0,5 miljoen is dus niet uitgesloten; de testkit noemt alleen 0,5-5 en 5-30."
+      - "Niet uitgewerkt: het maximale kredietpercentage. Samenwerking kan dat percentage verhogen."
+      - "Niet gespecificeerd: de RVO-pagina noemt geen TRL-bereik."
+      - "Curatievraag: de testkit noemt domein 'alle'. De instrumentkaart koos Innovatiekrediet voor groen en wit. Bevestig de keuze (controlepunten 2 en 4 van de instrumentkaart)."
+    vragen_aan_bedrijf:
+      - "Welk deel van de projectkosten financiert u zelf of met investeerders?"
+      - "Wanneer is het product klaar voor de markt?"
+      - "Wat maakt de innovatie nieuw voor Nederland?"
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, budget, samenwerking_verplicht, cofinanciering, uitsluitingen, status, open_tot, openstelling, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, ordegrootte, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractiestatus niet geaudit. De veldaudit van 3 september 2026 dekte alleen DEI+ en WBSO."
+
+  - id: NGF-HOLOMICROBIOOM
+    aliassen: [INST-NGF-HOLOMICROBIOOM, CXT-NGF-HOLOMICROBIOOM]
+    naam: "Holomicrobioom"
+    soort: ngf_project
+    aanvraagbaar: nee
+    domein: [groen]
+    programma: "Nationaal Groeifonds, ronde 3"
+    beheerder: "Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (LVVN)"
+    uitvoerder: "Een consortium van tien Nederlandse universiteiten en zes medische onderzoeksinstituten, met bedrijven en kennisinstituten als partner."
+    rvo_rol: {value_state: NOT_SPECIFIED, noot: "De projectpagina noemt geen rol van RVO."}
+    aanvraagroute:
+      value_state: NOT_SPECIFIED
+      noot: "Er is geen generiek loket. De projectpagina noemt geen route om deel te nemen."
+    doel: "Onderzoeksresultaten over microbiomen verbinden en een domeinoverstijgende databank en AI-simulatiemodellen ontwikkelen voor nieuwe toepassingen."
+    steunvorm: [kennis_netwerk_uitvoering]
+    activiteit: [onderzoek, testen, kennis_en_netwerk]
+    fase: [verkennen, ontwikkelen, opschalen]
+    doelgroep:
+      - "Universiteiten, medische onderzoeksinstituten, bedrijven en kennisinstituten in het consortium."
+    ordegrootte:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvrager en geen bedrag per aanvrager. Het projectbudget uit het NGF is groter dan €30 miljoen."
+    budget: "Het NGF kende €60 miljoen toe en €140 miljoen voorwaardelijk (peildatum 3 september 2026). Dit is projectbudget, geen bedrag per deelnemer."
+    regio: [NL]
+    thema: [microbioom, voedsel, landbouw, gezondheid]
+    samenwerking_verplicht:
+      value_state: NOT_SPECIFIED
+      noot: "Het project is een vast consortium. Voorwaarden voor nieuwe deelnemers staan niet op de projectpagina."
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "Cofinanciering bij vervolgonderzoek is een beoogd resultaat. Een eis voor deelname staat niet op de projectpagina."
+    voorwaarden: []
+    uitsluitingen: []
+    status:
+      waarde: doorlopend
+      value_state: KNOWN
+      noot: "Het project loopt van 2025 tot 2035. Het is geen loket."
+    status_geldig_op: 2026-09-03
+    open_tot:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvraagtermijn. Het project loopt tot 2035."
+    openstelling:
+      value_state: NOT_SPECIFIED
+      noot: "Een NGF-project is geen loket. De projectpagina noemt geen calls of andere openstelling."
+    bronnen:
+      - id: ngf-holomicrobioom
+        soort: "NGF-projectpagina"
+        titel: "NGF-projectpagina Holomicrobioom"
+        url: "https://www.nationaalgroeifonds.nl/overzicht-lopende-projecten/thema-sleuteltechnologieen-en-valorisatie/holomicrobioom"
+        datum:
+          value_state: NOT_SPECIFIED
+          noot: "De projectpagina toont geen publicatie- of wijzigingsdatum."
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-NGF-HOLOMICROBIOOM:passage-01"
+            tekst: "Het project werkt aan het bijeenbrengen en vergelijken van uiteenlopende onderzoeksresultaten."
+          - id: "INST-NGF-HOLOMICROBIOOM:passage-02"
+            tekst: "Aan Holomicrobioom is € 60 miljoen toegekend."
+    onbekendheden:
+      - "Niet gespecificeerd: de projectpagina noemt geen RVO-rol, aanvraagroute, externe doelgroep, callvoorwaarden, bedragen per deelnemer of cofinancieringseis."
+      - "Curatievraag: het project raakt ook gezondheid en de voedingsindustrie. Bevestig het domein groen."
+      - "Besluit nodig: bevestig dat dit NGF-project alleen als programmacontext verschijnt, nooit als loket (controlepunt 9 van de instrumentkaart)."
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, doel, doelgroep, budget, voorwaarden, uitsluitingen, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, status, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Context, geen loket. Inhoud nog niet opnieuw gecontroleerd tegen de projectpagina."
+
+  - id: NGF-CELLULAIRE-AGRICULTUUR
+    aliassen: [INST-NGF-CELLULAIRE-AGRICULTUUR, CXT-NGF-CELLULAIRE-AGRICULTUUR]
+    naam: "Cellulaire Agricultuur"
+    soort: ngf_project
+    aanvraagbaar: nee
+    domein: [groen]
+    programma: "Nationaal Groeifonds, ronde 2"
+    beheerder: "Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (LVVN)"
+    uitvoerder: "Cellulaire Agricultuur Nederland Stichting, met kennisinstellingen, brancheverenigingen, bedrijven en netwerkorganisaties."
+    rvo_rol: {value_state: NOT_SPECIFIED, noot: "De projectpagina noemt geen rol van RVO."}
+    aanvraagroute:
+      value_state: NOT_SPECIFIED
+      noot: "Er is geen RVO-loket. De projectpagina noemt geen route naar activiteiten of faciliteiten."
+    doel: "Het Nederlandse ecosysteem voor cellulaire agricultuur versterken via onderwijs, onderzoek en opschalingsfaciliteiten."
+    steunvorm: [kennis_netwerk_uitvoering]
+    activiteit: [onderzoek, pilot, kennis_en_netwerk]
+    fase: [verkennen, ontwikkelen, opschalen]
+    doelgroep:
+      - "Opleidingen, kennisinstellingen en bedrijven in cellulaire agricultuur."
+    ordegrootte:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvrager en geen bedrag per aanvrager. Het projectbudget uit het NGF is groter dan €30 miljoen."
+    budget: "Het NGF kende €60 miljoen toe, zonder voorwaardelijke toekenning of reservering (peildatum 3 september 2026)."
+    regio: [NL]
+    thema: [eiwit, cellulaire_agricultuur, kweekvlees, precisiefermentatie]
+    samenwerking_verplicht:
+      value_state: NOT_SPECIFIED
+      noot: "Het project is een vast consortium. Voorwaarden voor nieuwe deelnemers staan niet op de projectpagina."
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "De projectpagina noemt geen cofinancieringseis voor deelnemers."
+    voorwaarden: []
+    uitsluitingen: []
+    status:
+      waarde: doorlopend
+      value_state: KNOWN
+      noot: "Het project loopt van 2023 tot 2031. Het is geen loket."
+    status_geldig_op: 2026-09-03
+    open_tot:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvraagtermijn. Het project loopt tot 2031."
+    openstelling:
+      value_state: NOT_SPECIFIED
+      noot: "Een NGF-project is geen loket. De projectpagina noemt geen calls of andere openstelling."
+    bronnen:
+      - id: ngf-cellulaire-agricultuur
+        soort: "NGF-projectpagina"
+        titel: "NGF-projectpagina Cellulaire Agricultuur"
+        url: "https://www.nationaalgroeifonds.nl/overzicht-lopende-projecten/thema-landbouw-voedsel-en-land-en-watergebruik/cellulaire-agricultuur"
+        datum:
+          value_state: NOT_SPECIFIED
+          noot: "De projectpagina toont geen publicatie- of wijzigingsdatum."
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-NGF-CELLULAIRE-AGRICULTUUR:passage-01"
+            tekst: "Het project CA heeft als doel om het Nederlandse cellulaire agricultuur (CA) ecosysteem een flinke impuls te geven."
+          - id: "INST-NGF-CELLULAIRE-AGRICULTUUR:passage-02"
+            tekst: "Aan Cellulaire Agricultuur is € 60 miljoen toegekend."
+    onbekendheden:
+      - "Niet gespecificeerd: de projectpagina noemt geen RVO-rol, aanvraagroute, open faciliteiten of calls, externe doelgroep, bedragen per deelnemer of cofinancieringseis."
+      - "Niet bekend: of externe bedrijven de opschalingsfaciliteiten voor kweekvlees en precisiefermentatie kunnen gebruiken."
+      - "Besluit nodig: bevestig dat dit NGF-project alleen als programmacontext verschijnt, nooit als loket (controlepunt 9 van de instrumentkaart)."
+    transitie: [BM-01]
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, doel, doelgroep, budget, voorwaarden, uitsluitingen, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, status, onbekendheden, transitie]
+    review:
+      status: concept
+      opmerking: "Context, geen loket. Inhoud nog niet opnieuw gecontroleerd tegen de projectpagina."
+
+  - id: NGF-REGENL
+    aliassen: [INST-NGF-REGENL, CXT-NGF-REGENL, Re-Ge-NL]
+    naam: "ReGeNL"
+    soort: ngf_project
+    aanvraagbaar: nee
+    domein: [groen]
+    programma: "Nationaal Groeifonds, ronde 3"
+    beheerder: "Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (LVVN)"
+    uitvoerder: "Een samenwerking van 54 kennisinstellingen, boerennetwerken, bedrijven en financiële instellingen."
+    rvo_rol: {value_state: NOT_SPECIFIED, noot: "De projectpagina noemt geen rol van RVO."}
+    aanvraagroute:
+      value_state: NOT_SPECIFIED
+      noot: "Er is geen RVO-loket. De projectpagina noemt geen route voor deelname of werving."
+    doel: "De overgang van het huidige landbouwsysteem naar regeneratieve landbouwpraktijken en rendabele boerenbedrijfsmodellen mogelijk maken."
+    steunvorm: [kennis_netwerk_uitvoering]
+    activiteit: [ontwikkeling, samenwerking, kennis_en_netwerk]
+    fase: [verkennen, ontwikkelen, opschalen]
+    doelgroep:
+      - "Boeren; het project wil 1.000 boeren en vijf gebieden bereiken."
+      - "Kennisinstellingen, ketenpartijen, financiers en dienstverleners in het project."
+    ordegrootte:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvrager en geen bedrag per aanvrager. Het projectbudget uit het NGF is groter dan €30 miljoen."
+    budget: "Het NGF kende €129 miljoen toe, zonder voorwaardelijke toekenning of reservering (peildatum 3 september 2026)."
+    regio: [NL]
+    thema: [regeneratieve_landbouw, landbouw]
+    samenwerking_verplicht:
+      value_state: NOT_SPECIFIED
+      noot: "Het project werkt als consortium samen met boeren. Voorwaarden voor deelname staan niet op de projectpagina."
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "De projectpagina noemt geen cofinancieringseis voor deelnemers."
+    voorwaarden: []
+    uitsluitingen: []
+    status:
+      waarde: doorlopend
+      value_state: KNOWN
+      noot: "Het project loopt van 2024 tot 2030. Het is geen loket."
+    status_geldig_op: 2026-09-03
+    open_tot:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvraagtermijn. Het project loopt tot 2030."
+    openstelling:
+      value_state: NOT_SPECIFIED
+      noot: "Een NGF-project is geen loket. De projectpagina noemt geen calls of andere openstelling."
+    bronnen:
+      - id: ngf-regenl
+        soort: "NGF-projectpagina"
+        titel: "NGF-projectpagina ReGeNL"
+        url: "https://www.nationaalgroeifonds.nl/overzicht-lopende-projecten/thema-landbouw-voedsel-en-land-en-watergebruik/re-ge-nl"
+        datum:
+          value_state: NOT_SPECIFIED
+          noot: "De projectpagina toont geen publicatie- of wijzigingsdatum."
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-NGF-REGENL:passage-01"
+            tekst: "Het project werkt met duizend boeren samen."
+          - id: "INST-NGF-REGENL:passage-02"
+            tekst: "Aan ReGeNL is € 129 miljoen toegekend."
+    onbekendheden:
+      - "Niet gespecificeerd: de projectpagina noemt geen RVO-rol, aanvraagroute, actuele instroom van boeren en partners, bedragen per deelnemer of cofinancieringseis."
+      - "Het deck gebruikt de naam Re-Ge-NL; de officiële naam is ReGeNL."
+      - "Besluit nodig: bevestig dat dit NGF-project alleen als programmacontext verschijnt, nooit als loket (controlepunt 9 van de instrumentkaart)."
+    transitie: [PR-02]
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, doel, doelgroep, budget, voorwaarden, uitsluitingen, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, status, onbekendheden, transitie]
+    review:
+      status: concept
+      opmerking: "Context, geen loket. Inhoud nog niet opnieuw gecontroleerd tegen de projectpagina."
+
+  - id: NGF-CROPXR
+    aliassen: [INST-NGF-CROPXR, CXT-NGF-CROPXR]
+    naam: "CropXR - weerbare gewassen voor duurzame landbouw"
+    soort: ngf_project
+    aanvraagbaar: nee
+    domein: [groen]
+    programma: "Nationaal Groeifonds, ronde 2"
+    beheerder: "Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (LVVN)"
+    uitvoerder: "Het CropXR-projectbureau, met kennisinstellingen, bedrijven en netwerkorganisaties."
+    rvo_rol: {value_state: NOT_SPECIFIED, noot: "De projectpagina noemt geen rol van RVO."}
+    aanvraagroute:
+      value_state: NOT_SPECIFIED
+      noot: "Er is geen RVO-loket. De projectpagina noemt geen route om deel te nemen aan onderzoek of programma's."
+    doel: "Nieuwe veredelingsmethoden ontwikkelen voor weerbare, duurzame en klimaatadaptieve gewassen met plantenbiologie, data en AI."
+    steunvorm: [kennis_netwerk_uitvoering]
+    activiteit: [onderzoek, ontwikkeling]
+    fase: [verkennen, ontwikkelen, opschalen]
+    doelgroep:
+      - "Kennisinstellingen, veredelings- en biotechbedrijven en netwerkorganisaties in het project."
+    ordegrootte:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvrager en geen bedrag per aanvrager. Het projectbudget uit het NGF is groter dan €30 miljoen, inclusief de voorwaardelijke toekenning."
+    budget: "Het NGF kende €20,8 miljoen toe en €21,5 miljoen voorwaardelijk (peildatum 3 september 2026)."
+    regio: [NL]
+    thema: [gewassen, veredeling, klimaatadaptatie]
+    samenwerking_verplicht:
+      value_state: NOT_SPECIFIED
+      noot: "Het project is een vast consortium van kennisinstellingen, bedrijven en netwerkorganisaties. Deelnameregels staan niet op de projectpagina."
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "De projectpagina noemt geen cofinancieringseis voor deelnemers."
+    voorwaarden: []
+    uitsluitingen: []
+    status:
+      waarde: doorlopend
+      value_state: KNOWN
+      noot: "Het project loopt van 2023 tot 2033. Het is geen loket."
+    status_geldig_op: 2026-09-03
+    open_tot:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvraagtermijn. Het project loopt tot 2033."
+    openstelling:
+      value_state: NOT_SPECIFIED
+      noot: "Een NGF-project is geen loket. De projectpagina noemt geen calls of andere openstelling."
+    bronnen:
+      - id: ngf-cropxr
+        soort: "NGF-projectpagina"
+        titel: "NGF-projectpagina CropXR"
+        url: "https://www.nationaalgroeifonds.nl/overzicht-lopende-projecten/thema-landbouw-voedsel-en-land-en-watergebruik/cropxr"
+        datum:
+          value_state: NOT_SPECIFIED
+          noot: "De projectpagina toont geen publicatie- of wijzigingsdatum."
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-NGF-CROPXR:passage-01"
+            tekst: "CropXR werkt aan nieuwe veredelings-/kweekmethoden."
+          - id: "INST-NGF-CROPXR:passage-02"
+            tekst: "Aan CropXR is € 20,8 miljoen toegekend."
+    onbekendheden:
+      - "Niet gespecificeerd: de projectpagina noemt geen RVO-rol, aanvraagroute, open calls, bedragen per deelnemer of cofinancieringseis."
+      - "Besluit nodig: bevestig dat dit NGF-project alleen als programmacontext verschijnt, nooit als loket (controlepunt 9 van de instrumentkaart)."
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, doel, doelgroep, budget, voorwaarden, uitsluitingen, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, status, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Context, geen loket. Inhoud nog niet opnieuw gecontroleerd tegen de projectpagina."
+
+  - id: RVO-EKOO-BBC
+    aliassen: [INST-EKOO-BBC, CXT-RVO-EKOO-BBC, ekoo_biobased]
+    naam: "EKOO: Biobased Circular"
+    soort: regeling
+    aanvraagbaar: ja
+    domein: [wit]
+    programma: "Energie & Klimaat Onderzoek en Ontwikkeling (EKOO), thema Biobased Circular"
+    beheerder: "Ministerie van Economische Zaken en Klimaat"
+    uitvoerder: "Rijksdienst voor Ondernemend Nederland (RVO)"
+    rvo_rol: "Voert de regeling uit en beoordeelt de tender."
+    aanvraagroute: "Direct bij RVO tijdens een ronde. Op 3 september 2026 was de ronde gesloten en liep alleen het beheer van aanvragen."
+    doel: "Onderzoek en ontwikkeling ondersteunen voor biopolyesters uit biogebaseerde koolhydraatrijke grondstoffen."
+    steunvorm: [r_en_d_subsidie]
+    activiteit: [onderzoek, ontwikkeling]
+    fase: [ontwikkelen]
+    doelgroep:
+      - "Samenwerkingsverbanden van bedrijven en onderzoeksorganisaties, met minstens één onderneming."
+    ordegrootte: ["<0,5"]
+    budget:
+      waarde: "Hoogstens €500.000 per project. Het callbudget is €3 miljoen (peildatum 3 september 2026)."
+      value_state: CONFLICT
+      noot: "De waarde komt van de RVO-pagina (3 september 2026). Het deck noemt €5,54 miljoen, zonder datum."
+    regio: [NL]
+    thema: [biobased, circulair, kunststoffen]
+    samenwerking_verplicht: ja
+    cofinanciering:
+      waarde: vereist
+      value_state: VARIES
+      noot: "Een eigen aandeel is vereist. Het maximale subsidiepercentage varieert van 40% voor grote bedrijven tot 80% voor niet-economisch onderzoek."
+    voorwaarden:
+      - id: C1
+        as: activiteit
+        regel: in
+        waarde: [onderzoek, ontwikkeling]
+        tekst: "Het project is industrieel onderzoek of experimentele ontwikkeling."
+        gebruik: voorselectie
+        bron: [rvo-ekoo-bbc]
+      - id: C2
+        as: thema
+        regel: tekst
+        tekst: "Het project gaat over biopolyesters uit biogebaseerde, koolhydraatrijke grondstoffen."
+        gebruik: verificatie
+        toets:
+          vraag: "Gaat het project over een biogebaseerd polyester uit koolhydraatrijke grondstoffen?"
+          ja_als: "De bron noemt een polyester of een bouwsteen daarvan uit suikers, zetmeel of andere koolhydraatrijke biomassa."
+          nee_als: "De bron noemt een ander materiaal of een fossiele grondstof."
+        bron: [rvo-ekoo-bbc]
+      - id: C3
+        as: thema
+        regel: tekst
+        tekst: "De aanvraag noemt expliciet om welk polyester het gaat."
+        gebruik: verificatie
+        toets:
+          vraag: "Is duidelijk welk polyester of welke bouwsteen het project ontwikkelt?"
+          ja_als: "De bron noemt een concreet polyester of een concrete bouwsteen daarvan."
+          nee_als: "De bron noemt een ander materiaal dan een biobased polyester."
+        bron: [rvo-ekoo-bbc]
+      - id: C4
+        as: samenwerking
+        regel: tekst
+        tekst: "Het project is een samenwerkingsverband."
+        gebruik: verificatie
+        toets:
+          vraag: "Werken meerdere organisaties samen in het project?"
+          ja_als: "De bron noemt twee of meer organisaties die samen het project uitvoeren."
+          nee_als: "De bron meldt dat één organisatie het project alleen uitvoert."
+        bron: [rvo-ekoo-bbc]
+      - id: C5
+        as: samenwerking
+        regel: ">="
+        waarde: 1
+        eenheid: "onderneming"
+        tekst: "In het samenwerkingsverband zit minstens één onderneming."
+        gebruik: verificatie
+        toets:
+          vraag: "Zit er minstens één bedrijf in het samenwerkingsverband?"
+          ja_als: "De bron noemt minstens één bedrijf als partner in het project."
+          nee_als: "De bron noemt alleen kennisinstellingen als partner."
+        bron: [rvo-ekoo-bbc]
+      - id: C6
+        as: looptijd
+        regel: "<="
+        waarde: 4
+        eenheid: "jaar"
+        tekst: "Het project duurt hoogstens vier jaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Duurt het project hoogstens vier jaar?"
+          ja_als: "De bron noemt een projectduur van vier jaar of korter."
+          nee_als: "De bron noemt een projectduur van meer dan vier jaar."
+        bron: [rvo-ekoo-bbc]
+      - id: C7
+        as: timing
+        regel: "<="
+        waarde: 10
+        eenheid: "jaar"
+        tekst: "De eerste markttoepassing volgt binnen tien jaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Volgt de eerste markttoepassing binnen tien jaar?"
+          ja_als: "De bron noemt een eerste toepassing in de markt binnen tien jaar."
+          nee_als: "De bron noemt een latere toepassing."
+        bron: [rvo-ekoo-bbc]
+      - id: C8
+        as: kosten
+        regel: tekst
+        tekst: "De financiering van het eigen aandeel is rond."
+        gebruik: verificatie
+        toets:
+          vraag: "Is de financiering van het eigen aandeel rond?"
+          ja_als: "De bron noemt toegezegde financiering voor het project, zoals eigen middelen, een lening of investeerders."
+          nee_als: "De bron meldt dat de financiering nog wordt gezocht."
+        bron: [rvo-ekoo-bbc]
+      - id: C9
+        as: timing
+        regel: tekst
+        tekst: "Het project start niet vóór de aanvraag."
+        gebruik: verificatie
+        toets:
+          vraag: "Is het project nog niet gestart?"
+          ja_als: "De bron beschrijft het project als gepland of aangekondigd, zonder werk dat al is begonnen."
+          nee_als: "De bron meldt dat het project al loopt of klaar is."
+        bron: [rvo-ekoo-bbc]
+    uitsluitingen:
+      - "De regeling ondersteunt geen fundamenteel onderzoek."
+      - "De regeling ondersteunt geen pilot- of demonstratieproject."
+    status: tijdelijk_gesloten
+    status_geldig_op: 2026-09-03
+    open_tot: 2026-08-20
+    openstelling: "Tender per ronde."
+    bronnen:
+      - id: rvo-ekoo-bbc
+        soort: "RVO-pagina"
+        titel: "EKOO: Biobased Circular"
+        url: "https://www.rvo.nl/subsidies-financiering/ekoo/biobased-circular"
+        datum: 2026-08-20
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-EKOO-BBC:passage-01"
+            tekst: "U krijgt subsidie voor de kosten van een onderzoeksproject (industrieel onderzoek)."
+          - id: "INST-EKOO-BBC:passage-02"
+            tekst: "Deze regeling is een tender."
+    onbekendheden:
+      - "Niet gespecificeerd: de RVO-pagina noemt geen uniform TRL-bereik. Bij enkele thema's noemt zij industriële validatie."
+      - "Niet gespecificeerd: de RVO-pagina noemt geen territoriale regel voor de uitvoering, wel een Nederlandse markttoepassing. De regio NL volgt de testkit."
+      - "Het maximum is precies €0,5 miljoen. Dat ligt op de grens van de ordegroottes <0,5 en 0,5-5."
+      - "Niet gespecificeerd: de RVO-pagina noemt geen nieuwe ronde."
+      - "Besluit nodig: het deck noemt EKOO open, met €5,54 miljoen. Bevestig dat de RVO-pagina voorgaat (controlepunt 7 van de instrumentkaart)."
+    vragen_aan_bedrijf:
+      - "Welk polyester of welke bouwsteen ontwikkelt u, en uit welke grondstof?"
+      - "Met welke partners voert u het onderzoek uit?"
+      - "Wanneer verwacht u de eerste toepassing in de markt?"
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, budget, samenwerking_verplicht, cofinanciering, uitsluitingen, status, open_tot, openstelling, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, ordegrootte, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractiestatus niet geaudit. De veldaudit van 3 september 2026 dekte alleen DEI+ en WBSO."
+
+  - id: RVO-MOOI-BBC
+    aliassen: [INST-MOOI-BBC, CXT-RVO-MOOI-BBC, mooi_biobased]
+    naam: "MOOI: Biobased circular"
+    soort: regeling
+    aanvraagbaar: consortium
+    domein: [wit]
+    programma: "Missiegedreven Onderzoek, Ontwikkeling en Innovatie (MOOI); invulling van het NGF-programma BioBased Circular"
+    beheerder: "Ministerie van Economische Zaken en Klimaat"
+    uitvoerder: "Rijksdienst voor Ondernemend Nederland (RVO)"
+    rvo_rol: "Voert de regeling uit, beoordeelt de tender en beheert lopende projecten."
+    aanvraagroute: "De ronde van 2024 is gesloten. RVO beheert alleen nog lopende aanvragen en projecten."
+    doel: "De productieketen verduurzamen voor biogebaseerde polyester- en poly(ester)amidebouwstenen en toepassingen op basis van koolhydraten."
+    steunvorm: [opschalingskapitaal, r_en_d_subsidie]
+    activiteit: [onderzoek, ontwikkeling, samenwerking]
+    fase: [ontwikkelen, opschalen]
+    doelgroep:
+      - "Multidisciplinaire consortia met minstens drie niet-verbonden ondernemingen."
+      - "Kennis- en ketenpartijen in het consortium."
+    ordegrootte: ["0,5-5"]
+    budget:
+      waarde: "Hoogstens €4 miljoen per project. Het totaalbudget is €10 miljoen (peildatum 3 september 2026)."
+      value_state: CONFLICT
+      noot: "De waarde komt van de RVO-pagina (3 september 2026). De testkit (27 augustus 2026) noemt hoogstens €5,54 miljoen per aanvrager."
+    regio: [NL]
+    thema: [biobased, circulair, kunststoffen]
+    samenwerking_verplicht: ja
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "De pagina noemt geen uniform percentage. Subsidie en kostenaandelen hangen af van deelnemer en activiteit."
+    voorwaarden:
+      - id: C1
+        as: samenwerking
+        regel: ">="
+        waarde: 3
+        eenheid: "niet-verbonden ondernemingen"
+        tekst: "Minstens drie niet-verbonden ondernemingen werken samen."
+        gebruik: verificatie
+        toets:
+          vraag: "Werken minstens drie bedrijven samen die niet tot dezelfde groep horen?"
+          ja_als: "De bron noemt drie of meer zelfstandige bedrijven als partner in het project."
+          nee_als: "De bron noemt minder dan drie bedrijven, bedrijven uit één groep."
+        bron: [rvo-mooi-bbc]
+      - id: C2
+        as: samenwerking
+        regel: tekst
+        tekst: "Het consortium werkt multidisciplinair."
+        gebruik: verificatie
+        toets:
+          vraag: "Brengt het consortium verschillende vakgebieden of ketenschakels samen?"
+          ja_als: "De bron noemt partners uit verschillende vakgebieden of uit verschillende schakels van de keten."
+          nee_als: "De bron noemt partners uit één vakgebied of één schakel."
+        bron: [rvo-mooi-bbc]
+      - id: C3
+        as: thema
+        regel: ">="
+        waarde: 2
+        eenheid: "thema's"
+        tekst: "Het project past in minstens twee thema's van de regeling."
+        gebruik: verificatie
+        noot: "De thema's zelf staan niet in de kaart. De toets gebruikt de ondersteunde activiteiten als benadering."
+        toets:
+          vraag: "Werkt het project aan minstens twee onderdelen van de keten?"
+          ja_als: "De bron noemt werk aan minstens twee onderdelen: biogrondstof, bouwsteen, biopolymeer, productontwerp of toepassing."
+          nee_als: "De bron noemt werk aan één onderdeel."
+        bron: [rvo-mooi-bbc]
+      - id: C4
+        as: overig
+        regel: tekst
+        tekst: "Het project heeft SMART-mijlpalen."
+        gebruik: verificatie
+        toets:
+          vraag: "Heeft het project concrete, meetbare mijlpalen?"
+          ja_als: "De bron noemt mijlpalen met een concreet resultaat en een datum."
+          nee_als: "De bron meldt dat het project geen mijlpalen heeft."
+        bron: [rvo-mooi-bbc]
+      - id: C5
+        as: kosten
+        regel: "<="
+        waarde: 50
+        eenheid: "procent van de subsidiabele kosten"
+        tekst: "Onderzoeksorganisaties dragen hoogstens 50% van de subsidiabele kosten."
+        gebruik: verificatie
+        toets:
+          vraag: "Dragen bedrijven minstens de helft van de projectkosten?"
+          ja_als: "De bron meldt dat bedrijven de helft of meer van de projectkosten dragen."
+          nee_als: "De bron meldt dat kennisinstellingen het grootste deel van de kosten dragen."
+        bron: [rvo-mooi-bbc]
+      - id: C6
+        as: timing
+        regel: "<="
+        waarde: 10
+        eenheid: "jaar"
+        tekst: "De eerste industriële toepassing volgt binnen tien jaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Volgt de eerste industriële toepassing binnen tien jaar?"
+          ja_als: "De bron noemt een eerste industriële toepassing binnen tien jaar."
+          nee_als: "De bron noemt een latere toepassing."
+        bron: [rvo-mooi-bbc]
+      - id: C7
+        as: bedrag
+        regel: ">="
+        waarde: 2000000
+        eenheid: "euro subsidiabele projectkosten"
+        tekst: "De subsidiabele projectkosten zijn minstens €2 miljoen (peildatum 3 september 2026)."
+        gebruik: verificatie
+        toets:
+          vraag: "Zijn de projectkosten minstens €2 miljoen?"
+          ja_als: "De bron noemt projectkosten of een projectbudget van €2 miljoen of meer."
+          nee_als: "De bron noemt een lager bedrag."
+        bron: [rvo-mooi-bbc]
+      - id: C8
+        as: bedrag
+        regel: ">="
+        waarde: 25000
+        eenheid: "euro subsidie per deelnemer"
+        tekst: "Iedere deelnemer krijgt minstens €25.000 subsidie (peildatum 3 september 2026)."
+        gebruik: verificatie
+        toets:
+          vraag: "Krijgt iedere partner minstens €25.000 subsidie?"
+          ja_als: "De bron noemt per partner een subsidie van €25.000 of meer."
+          nee_als: "De bron noemt een partner met minder subsidie."
+        bron: [rvo-mooi-bbc]
+      - id: C9
+        as: fase
+        regel: ">="
+        waarde: 5
+        eenheid: "TRL"
+        tekst: "Bij het thema nieuwe generatie bouwstenen en biopolymeren leidt het project tot een conceptuele productietechnologie op TRL5."
+        gebruik: verificatie
+        value_state: VARIES
+        noot: "TRL5 geldt voor dit thema. Of het ook voor andere thema's geldt, is niet bekend."
+        toets:
+          vraag: "Bereikt de productietechnologie van het project TRL5?"
+          ja_als: "De bron meldt dat de productietechnologie TRL5 of hoger bereikt."
+          nee_als: "De bron noemt een lager TRL."
+        bron: [rvo-mooi-bbc]
+    uitsluitingen: []
+    status:
+      waarde: tijdelijk_gesloten
+      value_state: CONFLICT
+      noot: "De RVO-pagina (3 september 2026) noemt gesloten; de aanvraagperiode eindigde op 5 september 2024. De testkit (27 augustus 2026) noemt open."
+    status_geldig_op: 2026-09-03
+    open_tot: 2024-09-05
+    openstelling: "Tender per ronde."
+    bronnen:
+      - id: rvo-mooi-bbc
+        soort: "RVO-pagina"
+        titel: "MOOI: Biobased circular"
+        url: "https://www.rvo.nl/subsidies-financiering/mooi/biobased-circular"
+        datum: 2026-03-16
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-MOOI-BBC:passage-01"
+            tekst: "U ontwikkelt een innovatie samen met andere partijen in een consortium."
+          - id: "INST-MOOI-BBC:passage-02"
+            tekst: "Uw project moet leiden tot een conceptuele productietechnologie die is goedgekeurd op TRL5-niveau."
+    onbekendheden:
+      - "Niet bekend: wanneer de volgende openstelling is."
+      - "Niet gespecificeerd: de RVO-pagina noemt geen uniform subsidiepercentage en geen cofinancieringseis."
+      - "Niet bekend: of TRL5 ook buiten het thema nieuwe generatie bouwstenen en biopolymeren geldt."
+      - "Niet uitgewerkt: de thema's van de regeling. Voorwaarde C3 gebruikt de ondersteunde activiteiten als benadering."
+    vragen_aan_bedrijf:
+      - "Met welke bedrijven en kennispartijen vormt u het consortium?"
+      - "Aan welke onderdelen werkt u: grondstof, bouwsteen, polymeer, ontwerp of toepassing?"
+      - "Hoe hoog zijn de projectkosten, en welk deel dragen de bedrijven?"
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, budget, samenwerking_verplicht, uitsluitingen, status, open_tot, openstelling, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, ordegrootte, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractiestatus niet geaudit. De veldaudit van 3 september 2026 dekte alleen DEI+ en WBSO."
+
+  - id: RVO-STCB
+    aliassen: [INST-STCB, CXT-RVO-STCB, stcb]
+    naam: "Subsidie Testen circulaire biopolyesters (STCB)"
+    soort: regeling
+    aanvraagbaar: ja
+    domein: [wit]
+    programma: "Uitvoeringsregeling uit het NGF-programma BioBased Circular"
+    beheerder: "Ministerie van Economische Zaken en Klimaat"
+    uitvoerder: "Rijksdienst voor Ondernemend Nederland (RVO)"
+    rvo_rol: "Voert de regeling uit, behandelt aanvragen op volgorde van binnenkomst en beheert de projecten."
+    aanvraagroute: "Direct bij RVO, met eHerkenning niveau 2+."
+    doel: "Ondernemers in de circulaire polyesterwaardeketen biogebaseerde polyesters of bouwstenen in hun eigen bedrijf laten testen."
+    steunvorm: [r_en_d_subsidie]
+    activiteit: [testen]
+    fase: [ontwikkelen]
+    doelgroep:
+      - "Mkb en grote ondernemingen in de polyesterwaardeketen."
+      - "Onder meer producenten van grondstoffen, monomeren en polymeren, verwerkers, merkeigenaren, eindproducenten en afvalverwerkers."
+    ordegrootte: ["<0,5"]
+    budget:
+      waarde: "Hoogstens €25.000 per project, met 50% subsidie. Het totaalbudget is €4 miljoen (peildatum 3 september 2026)."
+      value_state: CONFLICT
+      noot: "De waarde komt van de RVO-pagina (3 september 2026). De testkit (27 augustus 2026) noemt hoogstens €0,5 miljoen per aanvrager."
+    regio: [NL]
+    thema: [biobased, circulair, kunststoffen]
+    samenwerking_verplicht: nee
+    cofinanciering: vereist
+    voorwaarden:
+      - id: C1
+        as: regio
+        regel: tekst
+        tekst: "De onderneming zit in Europees of Caribisch Nederland, of het project draagt bij aan de circulaire economie in Nederland."
+        gebruik: verificatie
+        toets:
+          vraag: "Heeft het project een band met Nederland?"
+          ja_als: "De bron noemt een vestiging in Nederland, of een bijdrage van het project aan de Nederlandse circulaire economie."
+          nee_als: "De bron noemt alleen buitenlandse vestigingen zonder bijdrage aan Nederland."
+        bron: [rvo-stcb]
+      - id: C2
+        as: activiteit
+        regel: in
+        waarde: [testen]
+        tekst: "Het project gaat over testen en evalueren."
+        gebruik: voorselectie
+        bron: [rvo-stcb]
+      - id: C3
+        as: thema
+        regel: tekst
+        tekst: "Het project gaat alleen over de afgebakende biopolyesters."
+        gebruik: verificatie
+        toets:
+          vraag: "Test het project een biogebaseerd polyester of een bouwsteen daarvan?"
+          ja_als: "De bron noemt een biogebaseerd polyester, een bouwsteen daarvan, of een materiaal of product daaruit."
+          nee_als: "De bron noemt een ander materiaal, zoals een fossiel polymeer."
+        bron: [rvo-stcb]
+      - id: C4
+        as: looptijd
+        regel: "<="
+        waarde: 12
+        eenheid: "maanden"
+        tekst: "Het project duurt hoogstens één jaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Duurt het project hoogstens één jaar?"
+          ja_als: "De bron noemt een looptijd van één jaar of korter."
+          nee_als: "De bron noemt een langere looptijd."
+        bron: [rvo-stcb]
+      - id: C5
+        as: overig
+        regel: tekst
+        tekst: "Minder dan de helft van het werk is bureauonderzoek."
+        gebruik: verificatie
+        toets:
+          vraag: "Is het project vooral praktisch testen, en niet vooral bureauonderzoek?"
+          ja_als: "De bron noemt vooral proeven of tests in de praktijk of in het eigen bedrijf."
+          nee_als: "De bron noemt vooral literatuur- of bureauonderzoek."
+        bron: [rvo-stcb]
+      - id: C6
+        as: overig
+        regel: "<="
+        waarde: 2
+        eenheid: "projecten per kalenderjaar"
+        tekst: "Een aanvrager doet hoogstens twee verschillende projecten per kalenderjaar."
+        gebruik: verificatie
+        toets:
+          vraag: "Blijft het bedrijf binnen twee STCB-projecten per kalenderjaar?"
+          ja_als: "De bron noemt hoogstens twee testprojecten van het bedrijf met deze subsidie in één kalenderjaar."
+          nee_als: "De bron noemt meer dan twee van deze projecten in één kalenderjaar."
+        bron: [rvo-stcb]
+    uitsluitingen:
+      - "Geen dubbele steun voor hetzelfde project."
+    status:
+      waarde: open
+      value_state: KNOWN
+      noot: "De regeling is formeel open. Op 17 juli 2026 was 0% van het budget direct beschikbaar."
+    status_geldig_op: 2026-09-03
+    open_tot: 2026-10-22
+    openstelling: "RVO behandelt aanvragen op volgorde van binnenkomst."
+    bronnen:
+      - id: rvo-stcb
+        soort: "RVO-pagina"
+        titel: "Subsidie Testen circulaire biopolyesters (STCB)"
+        url: "https://www.rvo.nl/subsidies-financiering/stcb"
+        datum: 2026-07-17
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-STCB:passage-01"
+            tekst: "Uw project heeft te maken met testen en evalueren."
+          - id: "INST-STCB:passage-02"
+            tekst: "Maximaal € 25.000. U krijgt 50% subsidie."
+    onbekendheden:
+      - "Niet bekend: hoeveel budget er na 17 juli 2026 over is. Formeel open betekent niet dat er budget beschikbaar is."
+      - "Niet uitgewerkt: welke biopolyesters de regeling afbakent."
+      - "Niet gespecificeerd: de RVO-pagina noemt geen TRL-bereik."
+    vragen_aan_bedrijf:
+      - "Welk biogebaseerd polyester of welke bouwsteen wilt u testen?"
+      - "Welk deel van het project is praktisch testen, en welk deel bureauonderzoek?"
+      - "Heeft u dit kalenderjaar al eerder een STCB-project gedaan?"
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, rvo_rol, aanvraagroute, doel, doelgroep, budget, samenwerking_verplicht, cofinanciering, uitsluitingen, status, open_tot, openstelling, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, ordegrootte, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, voorwaarden, onbekendheden, vragen_aan_bedrijf]
+    review:
+      status: concept
+      opmerking: "Extractiestatus niet geaudit. De veldaudit van 3 september 2026 dekte alleen DEI+ en WBSO."
+
+  - id: NGF-CPNL
+    aliassen: [INST-NGF-CPNL, CXT-NGF-CPNL]
+    naam: "Circular Plastics NL (CPNL)"
+    soort: ngf_project
+    aanvraagbaar: nee
+    domein: [wit]
+    programma: "Nationaal Groeifonds, ronde 2"
+    beheerder: "Ministerie van Economische Zaken en Klimaat"
+    uitvoerder: "Een samenwerking met het Nationaal Platform Plastics Recycling en aangesloten sector-, kennis- en innovatiepartijen."
+    rvo_rol:
+      value_state: NOT_SPECIFIED
+      noot: "De projectpagina noemt geen RVO-rol voor het project. RVO voert wel een aparte subsidie Circular Plastics NL uit."
+    aanvraagroute: "Er is geen generiek projectloket. De aparte RVO-subsidie CPNL was op 3 september 2026 open; die regeling staat niet als eigen kaart in deze set."
+    doel: "Materiaal- en procesinnovaties en circulaire waardeketens ontwikkelen om richting 100% circulariteit van plastics in 2050 te bewegen."
+    steunvorm: [kennis_netwerk_uitvoering]
+    activiteit: [onderzoek, ontwikkeling, pilot, demonstratie, kennis_en_netwerk]
+    fase: [ontwikkelen, opschalen]
+    doelgroep:
+      waarde:
+        - "Bedrijven en organisaties in ontwerp, productie, gebruik, sortering en recycling van plastics."
+        - "Kennisinstellingen."
+      value_state: VARIES
+      noot: "Formele deelname verschilt per programmalijn en per call."
+    ordegrootte:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvrager en geen bedrag per aanvrager. Het projectbudget uit het NGF is groter dan €30 miljoen."
+    budget: "Het NGF kende €167 miljoen toe en €53 miljoen voorwaardelijk (peildatum 3 september 2026)."
+    regio: [NL]
+    thema: [circulair, kunststoffen, recycling]
+    samenwerking_verplicht:
+      value_state: NOT_SPECIFIED
+      noot: "Het project is een consortium in de waardeketen. Deelnameregels staan niet op de projectpagina."
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "Geen eis op projectniveau. Calls en regelingen binnen het project kunnen een eigen bijdrage eisen."
+    voorwaarden: []
+    uitsluitingen: []
+    status:
+      waarde: doorlopend
+      value_state: KNOWN
+      noot: "Het project loopt van 2023 tot 2030. Het is geen loket."
+    status_geldig_op: 2026-09-03
+    open_tot:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvraagtermijn. Het project loopt tot 2030."
+    openstelling:
+      value_state: NOT_SPECIFIED
+      noot: "Een NGF-project is geen loket. De projectpagina noemt geen calls of andere openstelling."
+    bronnen:
+      - id: ngf-cpnl
+        soort: "NGF-projectpagina"
+        titel: "NGF-projectpagina Circular Plastics NL"
+        url: "https://www.nationaalgroeifonds.nl/overzicht-lopende-projecten/thema-energie-en-duurzame-ontwikkeling/duurzame-materialennl"
+        datum:
+          value_state: NOT_SPECIFIED
+          noot: "De projectpagina toont geen publicatie- of wijzigingsdatum."
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-NGF-CPNL:passage-01"
+            tekst: "CPNL ontwikkelt verschillende programma’s om materiaal- en procesinnovaties voor circulaire plastics te realiseren."
+          - id: "INST-NGF-CPNL:passage-02"
+            tekst: "Aan Circular Plastics NL is € 167 miljoen toegekend."
+      - id: rvo-cpnl
+        soort: "RVO-pagina"
+        titel: "RVO-subsidie Circular Plastics NL (CPNL)"
+        url: "https://www.rvo.nl/subsidies-financiering/cpnl"
+        datum: {value_state: UNKNOWN, noot: "Datum van de RVO-pagina niet vastgelegd."}
+        gecontroleerd_op: 2026-09-03
+    onbekendheden:
+      - "Niet gespecificeerd: de projectpagina noemt geen RVO-rol voor het project, geen algemene deelnamevoorwaarden en geen cofinancieringseis."
+      - "Besluit nodig: komt de aparte RVO-subsidie CPNL als eigen regeling in de set? Niet samenvoegen met deze kaart (controlepunt 5 van de instrumentkaart)."
+      - "Besluit nodig: bevestig dat dit NGF-project alleen als programmacontext verschijnt, nooit als loket (controlepunt 9 van de instrumentkaart)."
+    herkomst:
+      bron: [naam, programma, beheerder, uitvoerder, aanvraagroute, doel, doelgroep, budget, voorwaarden, uitsluitingen, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, status, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Context, geen loket. Inhoud nog niet opnieuw gecontroleerd tegen de projectpagina."
+
+  - id: NGF-BBC
+    aliassen: [INST-NGF-BBC, CXT-NGF-BBC]
+    naam: "BioBased Circular (BBC) - de natuurlijke materialenkringloop"
+    soort: ngf_project
+    aanvraagbaar: nee
+    domein: [wit]
+    programma: "Nationaal Groeifonds, ronde 3"
+    beheerder: "Ministerie van Economische Zaken en Klimaat"
+    uitvoerder:
+      value_state: NOT_SPECIFIED
+      noot: "De projectpagina noemt geen formele uitvoerder. Initiatiefnemers waren Stichting Groene Chemie Nieuwe Economie en TKI Agri & Food."
+    rvo_rol:
+      value_state: NOT_SPECIFIED
+      noot: "De projectpagina noemt geen RVO-rol voor het programma. RVO voert wel aparte regelingen uit, zoals EKOO, MOOI en STCB."
+    aanvraagroute: "Er is geen generiek projectloket. Deelname en financiering lopen via programmalijnen en aparte calls of regelingen."
+    doel: "In Nederland vijf gesloten waardeketens voor kunststoffen uit koolhydraatrijke biogrondstoffen opzetten en demonstreren en een nieuwe biogebaseerde bedrijfstak ontwikkelen."
+    steunvorm: [kennis_netwerk_uitvoering]
+    activiteit: [onderzoek, ontwikkeling, demonstratie, samenwerking, kennis_en_netwerk]
+    fase: [ontwikkelen, opschalen]
+    doelgroep:
+      - "Mkb, agrarische sector, chemische industrie, logistieke bedrijven en recyclers."
+      - "Kennis- en ketenpartners."
+    ordegrootte:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvrager en geen bedrag per aanvrager. Het projectbudget uit het NGF is groter dan €30 miljoen."
+    budget:
+      waarde: "Het NGF kende €102 miljoen toe, zonder voorwaardelijke toekenning en zonder reservering (peildatum 3 september 2026)."
+      value_state: CONFLICT
+      noot: "De waarde komt van de NGF-pagina (3 september 2026); die noemt bij reservering 'n.v.t.'. Het deck noemt een reservering van €236 miljoen."
+    regio: [NL]
+    thema: [biobased, circulair, kunststoffen]
+    samenwerking_verplicht:
+      value_state: VARIES
+      noot: "Het programma werkt over meerdere sectoren en negen programmalijnen. Deelnameregels staan niet op de projectpagina."
+    cofinanciering:
+      value_state: NOT_SPECIFIED
+      noot: "Geen uniforme eis voor het programma. Onderliggende regelingen hebben eigen eisen."
+    voorwaarden: []
+    uitsluitingen: []
+    status:
+      waarde: doorlopend
+      value_state: KNOWN
+      noot: "Het project loopt van 2024 tot 2032. Het is geen loket."
+    status_geldig_op: 2026-09-03
+    open_tot:
+      value_state: NOT_APPLICABLE
+      noot: "Een NGF-project heeft geen aanvraagtermijn. Het project loopt tot 2032."
+    openstelling:
+      value_state: NOT_SPECIFIED
+      noot: "Een NGF-project is geen loket. De projectpagina noemt geen calls of andere openstelling."
+    bronnen:
+      - id: ngf-bbc
+        soort: "NGF-projectpagina"
+        titel: "NGF-projectpagina BioBased Circular"
+        url: "https://www.nationaalgroeifonds.nl/overzicht-lopende-projecten/thema-sleuteltechnologieen-en-valorisatie/biobased-circular"
+        datum:
+          value_state: NOT_SPECIFIED
+          noot: "De projectpagina toont geen publicatie- of wijzigingsdatum."
+        gecontroleerd_op: 2026-09-03
+        passages:
+          - id: "INST-NGF-BBC:passage-01"
+            tekst: "BBC richt zich op het opzetten en demonstreren van 5 circulaire (gesloten) waardeketens in Nederland."
+          - id: "INST-NGF-BBC:passage-02"
+            tekst: "Aan Biobased Circular is € 102 miljoen toegekend."
+    onbekendheden:
+      - "Niet gespecificeerd: de projectpagina noemt geen formele uitvoerder, RVO-rol, generieke aanvraagroute, bedragen per deelnemer of cofinancieringseis."
+      - "TRL6 is een beoogd resultaat voor vijf nieuwe biogrondstofroutes in 2032. Als toelatingseis is TRL6 niet vastgesteld."
+      - "Afbakening: EKOO Biobased Circular, MOOI Biobased circular en STCB zijn aparte regelingen met eigen voorwaarden en status. Beoordeel ze apart."
+      - "Besluit nodig: gaat de NGF-pagina voor op het deck (controlepunt 7 van de instrumentkaart)?"
+      - "Besluit nodig: bevestig dat dit NGF-project alleen als programmacontext verschijnt, nooit als loket (controlepunt 9 van de instrumentkaart)."
+    herkomst:
+      bron: [naam, programma, beheerder, doel, aanvraagroute, doelgroep, budget, voorwaarden, uitsluitingen, bronnen]
+      kaart: [aanvraagbaar, domein, steunvorm, fase, regio, status_geldig_op]
+      voorstel_agent: [activiteit, thema, status, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Context, geen loket. Inhoud nog niet opnieuw gecontroleerd tegen de projectpagina."

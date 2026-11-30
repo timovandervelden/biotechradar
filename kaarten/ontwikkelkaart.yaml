@@ -1,0 +1,360 @@
+# Ontwikkelkaart: de opbouw van de kaart van één ontwikkeling, met koppen, uitleg, drempels en het oordeel "Zet het door?".
+# Ook de teksten van de lijst op de pagina Ontwikkelingen (overzicht): de tabel per opgave en de korte kaart in het zijpaneel.
+#
+# Lees via src/radar_app/kaartenset.py (load_kaartenset, veld ontwikkelkaart). De code in src/radar_app/ontwikkelingen/dossier.py
+# bouwt hieruit per ontwikkeling het dossier: ids, tellingen en zinnen met verwijzingen. De pagina (src/radar_app/kaart.js) haalt
+# de tekst uit deze kaart en de andere kaarten. Code beslist het oordeel met de regels hieronder; geen model.
+# Tekst met {naam} vult de pagina met een waarde uit het dossier of uit hetzelfde onderdeel van deze kaart.
+# Een nieuwe versie van deze kaart verandert de weergave en het oordeel. De drempels voor de antwoorden van Jev (jev, bewijspunten,
+# stokt.nodig en beleid) gelden ook voor de duiding en de briefing: die tellen de antwoorden zoals de ontwikkelkaart.
+
+kaart: ontwikkelkaart
+versie: "1.9-concept"
+peildatum: 2026-11-30
+review_status: concept
+herkomst: voorstel
+
+# Wie een feit leverde. Zonder label komt een feit uit de kaarten of de telling.
+herkomst_labels:
+  jev: Jev
+  ai: AI
+  mens: mens
+  voorstel: voorstel
+  code: code
+
+kop:
+  fase: "Fase: {fase}"
+  terug: {lijst: "← Terug naar de lijst", radar: "← Terug naar de Transitieradar"}
+  naar_werk: "bevestig bij Werk aan deze ontwikkeling"
+
+# De pagina Ontwikkelingen: alle ontwikkelingen per transitie en opgave in een tabel. Een klik op een rij opent de korte kaart ernaast.
+overzicht:
+  zoek: "Zoek op ontwikkeling, innovatie of deelopgave"
+  status: {alle: Alle, gevolgd: Gevolgd, voorstel: Voorgesteld}
+  kolommen: {titel: Ontwikkeling, fase: "Fase (Nederland)", internationaal: Internationaal, beweging: Beweging, signalen: Signalen, laatste: Laatste}
+  sorteer: "Sorteer op {kolom}"
+  fase_filter: Fase
+  fase_alle: "alle fasen"
+  fase_geen: "nog geen fase"
+  voorstel: voorstel
+  code: code
+  ontwikkelingen: ["{n} ontwikkeling", "{n} ontwikkelingen"]
+  transitie_leeg: "geen ontwikkelingen in {n} opgaven"
+  opgaven_leeg: "Nog geen ontwikkeling:"
+  geen_treffer: "Geen ontwikkeling past bij deze zoekterm of dit filter."
+  paneel:
+    sluit: Sluit
+    innovatie: Innovatie
+    innovatie_geen: "Nog niet bepaald"
+    ook: "Raakt ook"
+    signalen: Signalen
+    akkoord: "{n} met akkoord"
+    wacht: ["{n} wacht", "{n} wachten"]
+    laatste: "laatste {datum}"
+    gebeurt: "Wat er gebeurt"
+    gebeurt_max: 3
+    gebeurt_geen: "Nog geen beschrijving."
+    open: "Open de hele ontwikkelkaart"
+    beoordeel: "Beoordeel op Onder de radar"
+  # Het filter op de innovatie: de hoofdinnovatie en wat de ontwikkeling ook raakt, per type gegroepeerd.
+  filter: {innovatie: Innovatie, alle: alle, zonder: "nog zonder innovatie"}
+
+# Twee standen per ontwikkeling (kaarten/regio.yaml, stand). Alleen de Nederlandse bepaalt fase en richting; de internationale
+# staat ernaast als vergelijking. Voor het dossier (fase-stap en richting), het fasebord van de Transitieradar en de lijst.
+standen:
+  telling: "{nederland} Nederland · {internationaal} elders"
+  nederland:
+    basis: "{stemmen} van {signalen} Nederlandse signalen, {bronnen} bronnen."
+    telt: "Telt mee: Nederlandse signalen en beleid, regels en regelingen van de EU."
+    geen: "Nog geen Nederlands beeld"
+    nodig: "Nodig: {signalen} signalen uit {bronnen} bronnen."
+  internationaal:
+    naam: "{label} (benchmark)"
+    telt: "Telt niet mee voor de plek."
+    geen: "Nog geen beeld"
+  # Op het fasebord: een kaartje met Nederlandse fase toont de internationale ernaast; zonder Nederlandse fase een strook eronder.
+  bord:
+    chip: "internationaal: {fase}"
+    strook: "Nog geen Nederlands beeld ({n})"
+    bij: "· internationaal: {fase}"
+
+# De blokken in leesvolgorde. vraag staat klein naast de kop.
+blokken:
+  - {id: over, kop: "Waar gaat het over?", vraag: "De innovatie en wat die verandert"}
+  - {id: gebeurt, kop: "Wat er gebeurt", vraag: "Nederland eerst, dan Europa en elders"}
+  - {id: beweging, kop: "Zet het door?", vraag: "Drie haakjes beslissen. Code beslist met de regels uit de kaart"}
+  - {id: rvo, kop: "Wat RVO ermee kan", vraag: "Uit de verandertheorie en de kaarten. Geen advies. AI heeft niet het laatste woord."}
+  - {id: stokt, kop: "Waar het stokt", vraag: "Wat partijen noemen, en welke knelpunten uit de kaart passen"}
+  - {id: beleid, kop: "Wat beleid wil", vraag: "Het dossier van het knelpunt, en de kernpunten volgens Jev"}
+  - {id: bewijs, kop: Bewijs, vraag: "{gebeurtenissen} gebeurtenissen uit {signalen} signalen en {bronnen} bronnen"}
+
+over:
+  # Mechanismen en tegenvragen komen uit de lens. De lens kent ze alleen bij een technologie.
+  innovatie:
+    soort: Innovatie
+    type: Type
+    raakt_ook: "Raakt ook"
+    systeem: "Verandert in het systeem"
+    tegenvragen: Tegenvragen
+    onbekend: "Nog geen innovatie. De specialist kiest haar bij Werk aan deze ontwikkeling."
+  # Wie het maakt: de partijen uit de gebeurtenissen van de signalen met akkoord. De signalen noemen geen product als apart veld.
+  partijen:
+    kop: "Partijen in de signalen"
+    nl: Nederland
+    elders: Elders
+    max: 6
+    geen: "De signalen noemen nog geen partij."
+  fase:
+    kop: Fase
+    kant: {opbouw: "op de opbouwlijn", afbouw: "op de afbouwlijn"}
+    spoor: "Fasen op de X-curve"
+    onbekend: "Nog geen fase: daarvoor zijn minstens 3 signalen met een fase uit 2 bronnen nodig."
+  verandering: Verandering
+  definitie:
+    kop: "Wat er wel en niet onder valt"
+    grenzen: "Valt erbuiten:"
+
+gebeurt:
+  # Secties van de beschrijving (kaarten/beschrijving.yaml) als rij, met de regio (kaarten/regio.yaml) voor de telling.
+  rijen:
+    - {sectie: in_nederland, regio: nl, naam: Nederland}
+    - {sectie: in_europa, regio: europa, naam: Europa}
+    - {sectie: elders, regio: wereld, naam: Elders}
+  # Heeft de beschrijving geen regio's, zoals een tekst van een medewerker, dan staat deze sectie er als enige rij.
+  terugval: {sectie: wat, naam: Beschrijving}
+  tegenbewijs: "Tegenbewijs of nuance"
+  onbekend: "Wat de signalen niet zeggen"
+  signalen: ["{n} signaal", "{n} signalen"]
+  herkomst: {ai: "AI uit de signalen", mens: "aangepast door een medewerker"}
+  geen: "Nog geen beschrijving. De AI schrijft haar bij Werk aan deze ontwikkeling."
+
+beweging:
+  # De zes haakjes. Iedere haak geeft een uitkomst uit `uitkomsten`. De drempels staan bij de haak.
+  # Een haak telt mee voor het oordeel als een regel hem noemt; de andere haakjes staan er ter informatie.
+  haakjes:
+    - id: richting
+      naam: Richting
+      sub: gebeurtenissen in alle signalen met akkoord
+      remt_deel: 1
+      remt_van: 3
+      waarde: "{versterkt} versterken · {remt} remmen · {onbekend} onbekend"
+      uitleg: "Remt als minstens {remt_deel} op de {remt_van} gebeurtenissen stopt, krimpt, uitstelt of blokkeert. Onbekend: de bron zegt niet of het groeit of stopt."
+    - id: fase_stap
+      naam: Fase-stap
+      sub: X-curve
+      eerder: "Eerder: {stemmen} van {signalen} signalen wezen op {fase}."
+      uitleg: "Een stap vooruit op dezelfde lijn maakt het oordeel Zet door."
+    - id: tempo
+      naam: Tempo
+      sub: aandeel in alle signalen per maand
+      maanden: 3
+      grafiek_maanden: 12
+      waarde: "{nu}% van alle signalen in {nu_maanden} · {ervoor}% in {ervoor_maanden}"
+      uitleg: "Het aandeel in alle signalen, de laatste {maanden} volle maanden tegen de {maanden} ervoor. Het aandeel hangt af van de bronnen en hoe vaak de radar ze leest, daarom telt het niet mee."
+    - id: realisatie
+      naam: Realisatie
+      sub: status van de gebeurtenis
+      gerealiseerd: [realized]
+      gepland: [planned, announced]
+      waarde: "{gerealiseerd} gerealiseerd · {gepland} gepland of aangekondigd · {overig} anders"
+      uitleg: "Meer gerealiseerd dan gepland of aangekondigd: het gebeurt echt."
+    - id: bewijspunten
+      naam: Bewijs voor de opgave
+      sub: "bewijspunten van {deelopgave}"
+      ja_vanaf: 0.6
+      nee_onder: 0.4
+      antwoorden: {ja: ja, twijfel: twijfel, nee: nee}
+      uitleg: "Jev per bewijspunt: ja vanaf {ja_vanaf}, nee onder {nee_onder}. Let op als een essentieel bewijspunt nee is."
+    - id: laatste_signaal
+      naam: Laatste signaal
+      sub: met akkoord
+      stil_na_dagen: 60
+      waarde: "{datum}, {dagen} dagen geleden."
+      wacht: ["{n} nieuwer signaal wacht op controle.", "{n} nieuwere signalen wachten op controle."]
+      geen: "Nog geen signaal met akkoord."
+      uitleg: "Staat stil na {stil_na_dagen} dagen zonder signaal met akkoord."
+  uitkomsten:
+    ok: {teken: "✓", naam: in orde}
+    let_op: {teken: "!", naam: let op}
+    remt: {teken: "✕", naam: remt}
+    stil: {teken: "‖", naam: staat stil}
+    onbekend: {teken: "?", naam: onbekend}
+  groepen: {telt_mee: "Telt mee voor het oordeel", info: "Ter informatie, telt niet mee"}
+  # De volgorde is ook de sorteervolgorde in de lijst.
+  oordelen:
+    zet_door: {naam: Zet door}
+    versterkt: {naam: Versterkt}
+    gemengd: {naam: Gemengd}
+    remt: {naam: Remt}
+    staat_stil: {naam: Staat stil}
+    onbekend: {naam: Nog onbekend}
+  # Het oordeel: de eerste regel die past, wint. alle: iedere genoemde haak heeft die uitkomst. een_van: minstens één.
+  # De laatste regel heeft geen voorwaarde. De uitleg van de regel die past, staat bij het oordeel; {naam} komt uit de haakjes:
+  # versterkt, remt, onbekend en gebeurtenissen (richting, Nederland), van en naar (fase-stap), dagen (laatste signaal).
+  regels:
+    - {oordeel: remt, alle: {richting: remt},
+       uitleg: "{remt} van de {gebeurtenissen} gebeurtenissen in Nederland remmen: stop, krimp, uitstel of blokkade."}
+    - {oordeel: staat_stil, alle: {laatste_signaal: stil},
+       uitleg: "Het laatste signaal met akkoord is {dagen} dagen oud. Na {stil_na_dagen} dagen zonder nieuw signaal staat een ontwikkeling stil."}
+    - {oordeel: zet_door, alle: {richting: ok, fase_stap: ok},
+       uitleg: "{versterkt} gebeurtenissen in Nederland versterken, {remt} remmen. De fase schoof op van {van} naar {naar}."}
+    - {oordeel: gemengd, alle: {richting: ok, fase_stap: remt},
+       uitleg: "{versterkt} gebeurtenissen in Nederland versterken, {remt} remmen. Maar de fase ging terug van {van} naar {naar}."}
+    - {oordeel: gemengd, alle: {richting: ok, fase_stap: let_op},
+       uitleg: "{versterkt} gebeurtenissen in Nederland versterken, {remt} remmen. Maar de fase wisselde van kant: van {van} naar {naar}."}
+    - {oordeel: versterkt, alle: {richting: ok, fase_stap: stil},
+       uitleg: "{versterkt} gebeurtenissen in Nederland versterken, {remt} remmen. De fase staat nog op {naar}.",
+       volgende: "Zet door zodra de fase een stap vooruit gaat op dezelfde lijn."}
+    - {oordeel: versterkt, alle: {richting: ok, fase_stap: onbekend},
+       uitleg: "{versterkt} gebeurtenissen in Nederland versterken, {remt} remmen. De radar kan de fase nog niet vergelijken met die van drie maanden geleden.",
+       volgende: "Zet door zodra de fase een stap vooruit gaat op dezelfde lijn."}
+    - {oordeel: onbekend, uitleg: "De signalen met akkoord noemen nog geen gebeurtenis met een richting."}
+  doelen:
+    kop: "Naar het doel"
+    labels: {dichterbij: dichterbij, verder_weg: verder weg, niets: niets te zien}
+  let_op:
+    kop: "Waar we op letten"
+    knelpunten: 2
+    verergert_als: "Remt als:"
+    onvoldoende_bewijs: "Telt niet als bewijs:"
+
+rvo:
+  # Het onderdeel van de duiding (AI) waaruit de verwijzingen naar de kaarten en de vraag voor het gesprek komen.
+  uit_duiding: rvo
+  handelingsperspectief:
+    kop: Handelingsperspectief
+    sub: "volgt uit het pad: {pad}"
+    richting: "Sturingsrichting die deze ontwikkeling raakt:"
+  overheidstaak:
+    kop: Overheidstaak
+    sub: past bij fase en pad
+    ook: "Past ook:"
+    geen: "De kaart noemt geen overheidstaak bij deze fase of dit pad."
+  instrumenten:
+    kop: Instrumenten
+    sub: op technologie en fase
+    genoemd: "Genoemd in de bron"
+    buiten_kaart: "Staat niet op de instrumentenkaart."
+    past: "Past volgens de kaart"
+    geen: "Geen instrument op de kaart past bij deze technologie en fase."
+    andere_fase: "{instrument} past op de technologie, maar niet op de fase. Het dekt {fasen}; deze ontwikkeling vraagt {fase}."
+    onbekend: "Nog niet te zeggen: de technologie of de fase is onbekend."
+    gat: "Er mist een instrument."
+  uitgangspunt:
+    kop: Uitgangspunt
+    sub: waar het gesprek over gaat
+    vraag: "Vraag:"
+    grens: "Let op:"
+    ook: "Past ook:"
+  vraagt:
+    kop: "Wat het van RVO vraagt"
+    sub: verandertheorie
+  gesprek:
+    kop: "Vraag voor het gesprek"
+    sub: met de opdrachtgever
+    noot: "Een vraag, geen advies."
+
+stokt:
+  nodig:
+    kop: "Wat partijen nodig hebben"
+    kans_vanaf: 0.5
+    herkomst: "Jev per signaal, vanaf {kans_vanaf}"
+    geen: "Jev vond in de signalen nog niet wat partijen nodig hebben."
+  # Passend: de transitie van het knelpunt (knelpuntenkaart) noemt de deelopgave of een mechanisme van de technologie (lens).
+  # Volgorde: een knelpunt met het mechanisme van een soort die partijen noemen, gaat voor. Het mechanisme van een soort staat in
+  # de transitiekaart (knelpunt.soorten).
+  knelpunten:
+    kop: "Passende knelpunten"
+    max: 4
+    erger: "Erger als"
+    beter: "Beter als"
+    koppel: Koppel
+    gekoppeld: gekoppeld
+    geen: "De knelpuntenkaart heeft geen knelpunt bij deze opgave of technologie."
+    zonder_koppeling: "Nog geen knelpunt gekoppeld. De specialist kiest bij Werk aan deze ontwikkeling. Daarna toetst Jev per nieuw signaal of het knelpunt groter of kleiner wordt."
+
+# Hoe de radar de antwoorden van Jev op een ontwikkeling telt ("Bereid briefing voor (Jev)"). Jev geeft kansen; code beslist.
+# Geldt voor de ontwikkelkaart, de duiding en de briefing. Bewijspunten tellen vanaf beweging (haak bewijspunten, ja_vanaf),
+# wat nodig is vanaf stokt.nodig.kans_vanaf en beleid vanaf beleid.in_lijn en beleid.spanning.
+jev:
+  drempel: 0.5              # regeling, doel, kant en wat nieuw is tellen vanaf deze kans
+  knelpunt_bronnen: 2       # V2: een soort die zoveel verschillende bronnen noemen, is een knelpunt
+  regelingen_max: 3         # V3: hoogstens zoveel regelingen sluiten aan, hoogste kans eerst
+  doelen_max: 3             # O-DOEL: hoogstens zoveel doelen waar de ontwikkeling aan raakt, hoogste kans eerst
+  tegenslag: [contraction, stop, delay, blockage]   # V5: richtingen van een gebeurtenis die tegenslag zijn
+  tegenslag_signalen: 2     # V5: het blok wat_stopt komt pas mee vanaf zoveel signalen met tegenslag
+  tegenslag_getoond: 3      # V5: zoveel signalen met tegenslag, de nieuwste, krijgen een nummer, ook boven het aantal signalen
+  geen_nederlandse_partij: "De bronnen noemen geen Nederlandse partij."
+  nieuw_getoond: 3          # wat nieuw is: hoogstens zoveel signalen uit de periode, hoogste kans eerst; zij krijgen een nummer
+  # Wat de code als eerste keer telt (ontwikkelingen/nieuw.py), met het label voor de lezer. Jev toetst daarna of het signaal
+  # het beeld verandert; een signaal dat Jev niet zag, telt op de kenmerken alleen.
+  nieuw_kenmerken:
+    partij: nieuwe partij
+    gebeurtenis: eerste gebeurtenis van deze soort
+    trl: hogere TRL dan eerder
+    knelpunt: knelpunt dat eerder niet speelde
+    nederland: eerste Nederlandse partij
+
+beleid:
+  # Het dossier van de pagina Beleid bij ieder knelpunt van "Waar het stokt". Code, geen AI.
+  dossiers:
+    kop: "Dossier op de pagina Beleid"
+    tellers: "{probleem} probleem, {plan} plan"
+    geen_regel: "Geen regel in de kaart."
+    geen: "Geen beleidsdossier bij de knelpunten van deze ontwikkeling."
+    open: "Bekijk het dossier"
+  in_lijn: {kop: "Loopt in lijn met", vanaf: 0.7}
+  spanning: {kop: "Schuurt mogelijk", vanaf: 0.5}
+  herkomst: "Jev vanaf {vanaf}"
+  geen: "Jev vond geen kernpunt waarmee de ontwikkeling in lijn loopt of schuurt."
+  niet_getoetst: "Jev heeft deze ontwikkeling nog niet aan het beleid getoetst."
+  kaartstand: "Beleidskaart versie {versie}, peildatum {peildatum}. De beleidskaart werkt niet vanzelf bij."
+
+bewijs:
+  laatste: 5
+  alle: "Alle {n} signalen met akkoord"
+  wacht: ["{n} signaal wacht op controle", "{n} signalen wachten op controle"]
+  regio_filter: "Filter op regio"
+  regio_alle: Alle
+  geen: "Nog geen signalen met akkoord."
+  bron_onbekend: bron onbekend
+  bron: bron
+  open_signaal: "Open signaal {n}"
+  rollen: {supporting: versterkt, contradicting: verzwakt, nuancing: nuanceert}
+  duiding: "Duiding in lopende tekst"
+  duiding_geen: "Nog geen duiding van de AI. Zij volgt op de beschrijving en de antwoorden van Jev."
+  duiding_herkomst: {ai: "AI-tekst uit de kaarten en de signalen, nog niet gecontroleerd", mens: "Aangepast door een medewerker"}
+  verwant: "Verwant:"
+
+# Werk aan deze ontwikkeling: de stappen onder de ontwikkelkaart (followed.js). kaart.js tekent de stap Bevestig innovatie.
+werk:
+  kern:
+    uitleg: "De kern plaatst de ontwikkeling op de transitiekaart: hoofdopgave, pad en innovatie. De deelopgave die u hier kiest, wordt de hoofdopgave. De innovatie bevestigt u in de stap Bevestig innovatie. Alleen de specialist koppelt een knelpunt. Jev toetst daarna per signaal of het signaal het knelpunt vergroot, verkleint of omzeilt."
+    innovatie: Innovatie
+    innovatie_leeg: "nog geen"
+    innovatie_geen: "geen vaste innovatie"
+  # De hoofdinnovatie is het anker: zij stuurt de plaatsing door Jev en het akkoord bij volgen. Raakt ook staat alleen op de kaart
+  # en in zoeken en filteren (besluit productontwerper, 10 november 2026).
+  innovatie:
+    kop: "Bevestig innovatie"
+    uitleg: "De hoofdinnovatie is het anker van de ontwikkeling. Zij bepaalt binnen welke ontwikkelingen Jev nieuwe signalen plaatst en welke signalen akkoord krijgen als u de ontwikkeling gaat volgen. Raakt ook staat op de kaart en telt mee bij zoeken en filteren. Een voorstel rekent mee met nieuwe signalen; bevestigd ligt het vast."
+    kies: "Kies zelf"
+    hoofd: Hoofdinnovatie
+    raakt_ook: "Raakt ook (hoogstens 2)"
+    geen: "Geen vaste innovatie (beleid of regels die meer innovaties raken)"
+    neem: "Neem voorstel over"
+    bevestig: "Bevestig innovatie"
+    stand:
+      bevestigd: "Bevestigd: {hoofd}."
+      geen: "Bevestigd: geen vaste innovatie. Jev toetst ieder signaal tegen deze ontwikkeling."
+      voorstel: "Voorstel: {hoofd}, uit {n} signalen met een innovatie."
+      leeg: "Nog geen voorstel: daarvoor zijn minstens 2 signalen met een innovatie nodig. Kies zelf."
+      ook: "Raakt ook: {namen}."
+    status: {bevestigd: "innovatie bevestigd", voorstel: "innovatie: voorstel", leeg: "innovatie ontbreekt"}
+    bericht:
+      bevestigd: "Innovatie bevestigd als nieuwe versie."
+      geen: "Vastgelegd als nieuwe versie: geen vaste innovatie."
+      weg: "Innovatie weggehaald als nieuwe versie."
+  volg:
+    vraag: "We gaan deze ontwikkeling volgen. Signalen met de hoofdinnovatie van de ontwikkeling krijgen akkoord; de andere blijven een voorstel. Doorgaan?"
+    klaar: "Gevalideerd. We volgen deze ontwikkeling nu. {n} signalen met de hoofdinnovatie kregen akkoord; geef de andere per signaal akkoord."

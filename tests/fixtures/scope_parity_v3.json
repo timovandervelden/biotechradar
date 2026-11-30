@@ -1,0 +1,1523 @@
+{
+ "provenance": "Uitkomsten van biotech-radarV3 src/scope_engine.py op commit fb786e1 met config/biotech_food/scope.yaml. Gegenereerd op 29 september 2026.",
+ "cases": [
+  {
+   "input": {
+    "title": "Precision fermentation scale-up builds food ingredient plant",
+    "content": "The company expands production capacity.",
+    "source_id": "x",
+    "url": "https://example.test/0",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.8,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor",
+     "tech_market_movement",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [
+      "scale-up",
+      "capacity"
+     ],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "subsector_standalone",
+    "reason": "in_scope via subsector_standalone (self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Precision fermentation scale-up builds food ingredient plant",
+    "content": "The company expands production capacity.",
+    "source_id": "x",
+    "url": "https://example.test/0",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.8,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor",
+     "tech_market_movement",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [
+      "scale-up",
+      "capacity"
+     ],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "subsector_standalone",
+    "reason": "in_scope via subsector_standalone (self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Multi-omics reveals determinants of aroma formation",
+    "content": "A study of retinal proteins.",
+    "source_id": "x",
+    "url": "https://example.test/1",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "borderline",
+    "scope_score": 0.35,
+    "scope_routes_hit": [
+     "weak_food_only"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [
+      "proteins"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "weak_food_only",
+    "reason": "borderline via weak_food_only (food_anchor=1, core_tech=0, self_sufficient=0).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Multi-omics reveals determinants of aroma formation",
+    "content": "A study of retinal proteins.",
+    "source_id": "x",
+    "url": "https://example.test/1",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "borderline",
+    "scope_score": 0.35,
+    "scope_routes_hit": [
+     "weak_food_only"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [
+      "proteins"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "weak_food_only",
+    "reason": "borderline via weak_food_only (food_anchor=1, core_tech=0, self_sufficient=0).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Oncology clinical trial begins",
+    "content": "The therapy is tested in patients.",
+    "source_id": "x",
+    "url": "https://example.test/2",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.05,
+    "scope_routes_hit": [],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [
+      "oncology",
+      "clinical trial"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope via exclusion override.",
+    "exclusion_override": true,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Oncology clinical trial begins",
+    "content": "The therapy is tested in patients.",
+    "source_id": "x",
+    "url": "https://example.test/2",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.05,
+    "scope_routes_hit": [],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [
+      "oncology",
+      "clinical trial"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope via exclusion override.",
+    "exclusion_override": true,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Food biotechnology platform also mentions pharma",
+    "content": "The food ingredient platform uses precision fermentation.",
+    "source_id": "x",
+    "url": "https://example.test/3",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.8,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation",
+      "food biotechnology"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [
+      "pharma"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "subsector_standalone",
+    "reason": "in_scope via subsector_standalone (self_sufficient=2).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Food biotechnology platform also mentions pharma",
+    "content": "The food ingredient platform uses precision fermentation.",
+    "source_id": "x",
+    "url": "https://example.test/3",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.8,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation",
+      "food biotechnology"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [
+      "pharma"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "subsector_standalone",
+    "reason": "in_scope via subsector_standalone (self_sufficient=2).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "RVO roept bedrijven op voor deelname in Europese biotech-projecten",
+    "content": "Bedrijven kunnen deelnemen aan Europese biotech-projecten rond food, agriculture, ingredients, protein and biobased production.",
+    "source_id": "topsector_agrifood",
+    "url": "https://example.test/4",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [
+     "weak_food_only"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [
+      "food",
+      "protein",
+      "ingredients",
+      "agriculture",
+      "biobased"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [
+      "rvo"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [
+      "rvo roept"
+     ],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope via hard content exclusion.",
+    "exclusion_override": false,
+    "hard_exclusion_override": true,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "RVO roept bedrijven op voor deelname in Europese biotech-projecten",
+    "content": "Bedrijven kunnen deelnemen aan Europese biotech-projecten rond food, agriculture, ingredients, protein and biobased production.",
+    "source_id": "topsector_agrifood",
+    "url": "https://example.test/4",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [
+     "weak_food_only"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [
+      "food",
+      "protein",
+      "ingredients",
+      "agriculture",
+      "biobased"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [
+      "rvo"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [
+      "rvo roept"
+     ],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope via hard content exclusion.",
+    "exclusion_override": false,
+    "hard_exclusion_override": true,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Dutch precision fermentation startup scales with RVO support",
+    "content": "The company expands food ingredient production capacity with precision fermentation and a new pilot plant.",
+    "source_id": "vakmedia_nl",
+    "url": "https://example.test/5",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "nl_company_food_transition_movement",
+     "nl_biotech_market_movement",
+     "subsector_standalone",
+     "tech_plus_anchor",
+     "tech_market_movement",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [
+      "pilot plant",
+      "capacity"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "dutch",
+      "rvo"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=2, self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Dutch precision fermentation startup scales with RVO support",
+    "content": "The company expands food ingredient production capacity with precision fermentation and a new pilot plant.",
+    "source_id": "vakmedia_nl",
+    "url": "https://example.test/5",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "nl_company_food_transition_movement",
+     "nl_biotech_market_movement",
+     "subsector_standalone",
+     "tech_plus_anchor",
+     "tech_market_movement",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [
+      "pilot plant",
+      "capacity"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "dutch",
+      "rvo"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=2, self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Precision fermentation company opens food ingredient plant",
+    "content": "The company expands production capacity.",
+    "source_id": "rvo",
+    "url": "https://example.test/6",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor",
+     "tech_market_movement",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [
+      "capacity"
+     ],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": [
+      "rvo"
+     ]
+    },
+    "winning_route": null,
+    "reason": "Out of scope via source metadata exclusion.",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": true
+   }
+  },
+  {
+   "input": {
+    "title": "Precision fermentation company opens food ingredient plant",
+    "content": "The company expands production capacity.",
+    "source_id": "rvo",
+    "url": "https://example.test/6",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor",
+     "tech_market_movement",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [
+      "food",
+      "ingredient"
+     ],
+     "market_signal": [
+      "capacity"
+     ],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": [
+      "rvo"
+     ]
+    },
+    "winning_route": null,
+    "reason": "Out of scope via source metadata exclusion.",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": true
+   }
+  },
+  {
+   "input": {
+    "title": "New biomanufacturing platform",
+    "content": "A company expands biomanufacturing.",
+    "source_id": "x",
+    "url": "https://example.test/7",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "needs_enrichment",
+    "scope_score": 0.4,
+    "scope_routes_hit": [
+     "tech_only_needs_enrichment"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "biomanufacturing"
+     ],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "tech_only_needs_enrichment",
+    "reason": "needs_enrichment via tech_only_needs_enrichment (core_tech=1, food_anchor=0, self_sufficient=0).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "New biomanufacturing platform",
+    "content": "A company expands biomanufacturing.",
+    "source_id": "x",
+    "url": "https://example.test/7",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "borderline",
+    "scope_score": 0.4,
+    "scope_routes_hit": [
+     "tech_only_needs_enrichment"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "biomanufacturing"
+     ],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "tech_only_needs_enrichment",
+    "reason": "borderline via tech_only_needs_enrichment (core_tech=1, food_anchor=0, self_sufficient=0).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Dutch biotech raises Series A after Food and Drug Administration clears gene therapy trial",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/8",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.86,
+    "scope_routes_hit": [
+     "nl_company_food_transition_movement",
+     "anchor_market_movement",
+     "weak_food_only"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [
+      "food"
+     ],
+     "market_signal": [
+      "raises",
+      "series a"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "dutch"
+     ],
+     "exclusions": [
+      "gene therapy"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_company_food_transition_movement",
+    "reason": "in_scope via nl_company_food_transition_movement (nl_relevance=1, market_signal=2, food_anchor=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Dutch biotech raises Series A after Food and Drug Administration clears gene therapy trial",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/8",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.86,
+    "scope_routes_hit": [
+     "nl_company_food_transition_movement",
+     "anchor_market_movement",
+     "weak_food_only"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [
+      "food"
+     ],
+     "market_signal": [
+      "raises",
+      "series a"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "dutch"
+     ],
+     "exclusions": [
+      "gene therapy"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_company_food_transition_movement",
+    "reason": "in_scope via nl_company_food_transition_movement (nl_relevance=1, market_signal=2, food_anchor=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Leiden startup raises funding to scale fermentation of vaccine antigens",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/9",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.84,
+    "scope_routes_hit": [
+     "nl_biotech_market_movement",
+     "tech_market_movement",
+     "tech_only_needs_enrichment"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [],
+     "market_signal": [
+      "raises",
+      "funding"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "leiden"
+     ],
+     "exclusions": [
+      "vaccine"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_biotech_market_movement",
+    "reason": "in_scope via nl_biotech_market_movement (nl_relevance=1, core_tech=1, market_signal=2).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Leiden startup raises funding to scale fermentation of vaccine antigens",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/9",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.84,
+    "scope_routes_hit": [
+     "nl_biotech_market_movement",
+     "tech_market_movement",
+     "tech_only_needs_enrichment"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [],
+     "market_signal": [
+      "raises",
+      "funding"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "leiden"
+     ],
+     "exclusions": [
+      "vaccine"
+     ],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_biotech_market_movement",
+    "reason": "in_scope via nl_biotech_market_movement (nl_relevance=1, core_tech=1, market_signal=2).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Amsterdam company opens factory for recombinant insulin via precision fermentation",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/10",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "nl_biotech_market_movement",
+     "subsector_standalone",
+     "tech_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [],
+     "market_signal": [
+      "factory"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "amsterdam"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=1, self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Amsterdam company opens factory for recombinant insulin via precision fermentation",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/10",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "nl_biotech_market_movement",
+     "subsector_standalone",
+     "tech_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "precision fermentation"
+     ],
+     "core_tech": [
+      "fermentation"
+     ],
+     "food_anchor": [],
+     "market_signal": [
+      "factory"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "amsterdam"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=1, self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Nieuwe zuivelvervanger van Nederlandse start-up uit schimmels",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/11",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [
+      "nederlandse"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope: no declarative admission route fired.",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Nieuwe zuivelvervanger van Nederlandse start-up uit schimmels",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/11",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [
+      "nederlandse"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope: no declarative admission route fired.",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Europees Parlement stemt in met versoepeling regels voor NGT",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/12",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "needs_enrichment",
+    "scope_score": 0.4,
+    "scope_routes_hit": [
+     "tech_only_needs_enrichment"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "NGT"
+     ],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "tech_only_needs_enrichment",
+    "reason": "needs_enrichment via tech_only_needs_enrichment (core_tech=1, food_anchor=0, self_sufficient=0).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Europees Parlement stemt in met versoepeling regels voor NGT",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/12",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "borderline",
+    "scope_score": 0.4,
+    "scope_routes_hit": [
+     "tech_only_needs_enrichment"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "NGT"
+     ],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "tech_only_needs_enrichment",
+    "reason": "borderline via tech_only_needs_enrichment (core_tech=1, food_anchor=0, self_sufficient=0).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Corbion bouwt fabriek voor bioplastic uit suikerbieten",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/13",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [
+      "fabriek"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "corbion"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope: no declarative admission route fired.",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Corbion bouwt fabriek voor bioplastic uit suikerbieten",
+    "content": "",
+    "source_id": "x",
+    "url": "https://example.test/13",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "out_of_scope",
+    "scope_score": 0.0,
+    "scope_routes_hit": [],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [
+      "fabriek"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "corbion"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": null,
+    "reason": "Out of scope: no declarative admission route fired.",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Kamerbrief eiwitstrategie en Biotech Booster",
+    "content": "",
+    "source_id": "tweedekamer_eiwit",
+    "url": "https://example.test/14",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.7,
+    "scope_routes_hit": [
+     "nl_policy_or_ecosystem_signal"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [
+      "biotech booster"
+     ],
+     "nl_relevance": [
+      "biotech booster"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_policy_or_ecosystem_signal",
+    "reason": "in_scope via nl_policy_or_ecosystem_signal (nl_relevance=1, policy=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Kamerbrief eiwitstrategie en Biotech Booster",
+    "content": "",
+    "source_id": "tweedekamer_eiwit",
+    "url": "https://example.test/14",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.7,
+    "scope_routes_hit": [
+     "nl_policy_or_ecosystem_signal"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [],
+     "food_anchor": [],
+     "market_signal": [],
+     "policy": [
+      "biotech booster"
+     ],
+     "nl_relevance": [
+      "biotech booster"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_policy_or_ecosystem_signal",
+    "reason": "in_scope via nl_policy_or_ecosystem_signal (nl_relevance=1, policy=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Solid state fermentation of spent grain improves protein digestibility",
+    "content": "",
+    "source_id": "europepmc_food_biotech",
+    "url": "https://example.test/15",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "borderline",
+    "scope_score": 0.45,
+    "scope_routes_hit": [
+     "tech_plus_anchor"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "fermentation",
+      "solid state fermentation"
+     ],
+     "food_anchor": [
+      "protein"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "tech_plus_anchor",
+    "reason": "borderline via tech_plus_anchor (core_tech=2, food_anchor=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Solid state fermentation of spent grain improves protein digestibility",
+    "content": "",
+    "source_id": "europepmc_food_biotech",
+    "url": "https://example.test/15",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "borderline",
+    "scope_score": 0.45,
+    "scope_routes_hit": [
+     "tech_plus_anchor"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [],
+     "core_tech": [
+      "fermentation",
+      "solid state fermentation"
+     ],
+     "food_anchor": [
+      "protein"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "tech_plus_anchor",
+    "reason": "borderline via tech_plus_anchor (core_tech=2, food_anchor=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Mycoprotein from side streams: a review of sensory properties",
+    "content": "Mycoprotein produced by biomass fermentation of fungal strains is evaluated for meat analogues.",
+    "source_id": "europepmc_food_biotech",
+    "url": "https://example.test/16",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.8,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "mycoprotein"
+     ],
+     "core_tech": [
+      "fermentation",
+      "biomass fermentation"
+     ],
+     "food_anchor": [
+      "meat",
+      "biomass",
+      "side streams"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "subsector_standalone",
+    "reason": "in_scope via subsector_standalone (self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Mycoprotein from side streams: a review of sensory properties",
+    "content": "Mycoprotein produced by biomass fermentation of fungal strains is evaluated for meat analogues.",
+    "source_id": "europepmc_food_biotech",
+    "url": "https://example.test/16",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.8,
+    "scope_routes_hit": [
+     "subsector_standalone",
+     "tech_plus_anchor"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "mycoprotein"
+     ],
+     "core_tech": [
+      "fermentation",
+      "biomass fermentation"
+     ],
+     "food_anchor": [
+      "meat",
+      "biomass",
+      "side streams"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "subsector_standalone",
+    "reason": "in_scope via subsector_standalone (self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Wageningen researchers improve microbial protein yield",
+    "content": "Researchers at Wageningen University report higher yields of single-cell protein for food.",
+    "source_id": "europepmc_nl",
+    "url": "https://example.test/17",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "subsector_standalone"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "microbial protein",
+      "single-cell protein"
+     ],
+     "core_tech": [],
+     "food_anchor": [
+      "food",
+      "protein"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [
+      "wageningen"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=1, self_sufficient=2).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Wageningen researchers improve microbial protein yield",
+    "content": "Researchers at Wageningen University report higher yields of single-cell protein for food.",
+    "source_id": "europepmc_nl",
+    "url": "https://example.test/17",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "subsector_standalone"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "microbial protein",
+      "single-cell protein"
+     ],
+     "core_tech": [],
+     "food_anchor": [
+      "food",
+      "protein"
+     ],
+     "market_signal": [],
+     "policy": [],
+     "nl_relevance": [
+      "wageningen"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=1, self_sufficient=2).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Cultivated meat company Meatable raises new funding round",
+    "content": "The Dutch company will build a pilot plant for cultivated meat.",
+    "source_id": "greenqueen",
+    "url": "https://example.test/18",
+    "enriched": false
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "nl_company_food_transition_movement",
+     "subsector_standalone",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "cultivated meat"
+     ],
+     "core_tech": [],
+     "food_anchor": [
+      "meat"
+     ],
+     "market_signal": [
+      "raises",
+      "funding",
+      "pilot plant"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "dutch",
+      "meatable"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=2, self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  },
+  {
+   "input": {
+    "title": "Cultivated meat company Meatable raises new funding round",
+    "content": "The Dutch company will build a pilot plant for cultivated meat.",
+    "source_id": "greenqueen",
+    "url": "https://example.test/18",
+    "enriched": true
+   },
+   "expected": {
+    "scope_status": "in_scope",
+    "scope_score": 0.9,
+    "scope_routes_hit": [
+     "nl_self_sufficient_food_biotech",
+     "nl_company_food_transition_movement",
+     "subsector_standalone",
+     "anchor_market_movement"
+    ],
+    "category_term_hits": {
+     "self_sufficient": [
+      "cultivated meat"
+     ],
+     "core_tech": [],
+     "food_anchor": [
+      "meat"
+     ],
+     "market_signal": [
+      "raises",
+      "funding",
+      "pilot plant"
+     ],
+     "policy": [],
+     "nl_relevance": [
+      "dutch",
+      "meatable"
+     ],
+     "exclusions": [],
+     "hard_exclusions": [],
+     "source_exclusions": []
+    },
+    "winning_route": "nl_self_sufficient_food_biotech",
+    "reason": "in_scope via nl_self_sufficient_food_biotech (nl_relevance=2, self_sufficient=1).",
+    "exclusion_override": false,
+    "hard_exclusion_override": false,
+    "source_exclusion_override": false
+   }
+  }
+ ]
+}

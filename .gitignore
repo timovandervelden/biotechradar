@@ -1,0 +1,24 @@
+# Local configuration and generated files
+.env
+.env.*
+!.env.example
+.scratch/
+# Local Markdown tickets, visible in the vault.
+/tickets/nieuwe-pipeline/
+.tmp/
+.venv/
+tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+.prototype-data/
+node_modules/
+
+# Cloudflare Pages build output and local wrangler state
+public-site/
+.wrangler/
+
+# Editor- en toolstatus
+.obsidian/
+.impeccable/

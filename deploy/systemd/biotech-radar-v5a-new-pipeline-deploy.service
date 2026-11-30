@@ -1,0 +1,7 @@
+[Unit]
+Description=Update and restart the RVO Biotech Radar V5a service from GitHub main
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/radar/projects/biotech-radar-v5a-new
+ExecStart=/bin/bash /home/radar/projects/biotech-radar-v5a-new/scripts/deploy_main.sh

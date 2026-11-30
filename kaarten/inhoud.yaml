@@ -1,0 +1,162 @@
+# Inhoud van een signaal: de opdracht aan het taalmodel, de velden, de keuzelijsten en de ruisregels.
+#
+# Lees via src/radar_app/kaartenset.py (pad "inhoud"). De code in src/radar_app/signaal_inhoud.py knipt het artikel in
+# alinea's, laat websiteruis weg, bouwt hieruit de opdracht en het schema, en houdt alleen velden met bewijs uit een alinea.
+# Doel: naast de gebeurtenissen ook de inhoud van het artikel vastleggen: een lopende samenvatting van het hele artikel,
+# wat de innovatie is, welk probleem zij oplost, hoe ver de partij is en wat zij nodig heeft. De samenvatting vervangt
+# op de signaalkaart de samenvatting uit de extractie, tenzij een mens de kaart heeft gecorrigeerd. Triage en plaatsing
+# lezen de alinea's waar het bewijs staat.
+# Keuzelijsten die al in een andere kaart staan, leest de code daar: de innovatiefase uit de instrumentindex
+# (innovatiefase_naar_instrument), de soorten knelpunt uit de transitiekaart, de instrumenten uit de instrumentindex.
+# Herkomst: voorstel van een agent, getoetst op 19 artikelen (projectmap analyse/samenvatting-signaalkaart/uitslag-proef-inhoud.md).
+
+kaart: inhoud
+versie: "1.0"
+peildatum: 2026-10-29
+review_status: concept
+herkomst: voorstel
+
+procedure: signaal-inhoud-v1
+
+taak: "Lees het hele artikel in de alinea's hieronder. Beschrijf de inhoud van het artikel. Iedere waarde noemt de alinea's waarop zij steunt."
+
+inleiding: "Vul ieder veld met wat het artikel zelf zegt. Gebruik bij ieder veld 'bewijs' met de ids van de alinea's. Laat een veld leeg (null of een lege lijst) als het artikel er niets over zegt, en zet de naam van het veld dan in niet_genoemd."
+
+# De velden van het inhoudsblok. 'soort' bepaalt de vorm; 'keuze' noemt de keuzelijst. Het feitenblad hieronder zet ze op de kaart.
+velden:
+  - id: samenvatting
+    soort: zinnen
+    min_zinnen: 2
+    max_zinnen: 9
+    opdracht: "lopende tekst over het hele artikel, van begin tot eind. Eén zin per hoofdonderwerp van het artikel. Twee of drie zinnen bij een kort bericht, vier tot negen bij een lang artikel. Noem de belangrijkste cijfers uit het artikel. Beschrijf wat het artikel zegt, ook wat de bron zelf als probleem of waarde noemt (schrijf dan 'volgens ...'). Geen eigen oordeel, geen transitieduiding, geen advies."
+  - id: innovatie
+    soort: tekst
+    opdracht: "wat de technologie, het product of de dienst is en hoe het werkt. Eén of twee zinnen."
+  - id: probleem_en_waarde
+    soort: tekst
+    opdracht: "welk probleem de innovatie oplost, voor wie, en welk effect de bron noemt (bijvoorbeeld minder grondstof, emissie, verlies of tijd). Alleen zoals de bron het zegt. Eén tot drie zinnen."
+  - id: partij_soort
+    soort: lijst
+    keuze: partijsoorten
+    opdracht: "per partij die iets doet: de naam en de soort partij. Kies de soort die het artikel noemt of die uit het artikel blijkt; anders 'onbekend'. Een project of team dat nog een bedrijf wil oprichten is geen spin_off maar valt onder de organisatie waar het team werkt; is die niet genoemd, kies 'onbekend'."
+  - id: innovatiefase
+    soort: keuze
+    keuze: innovatiefasen
+    opdracht: "hoe ver de innovatie is volgens het artikel. Kies één fase. Kies de fase van wat al gebeurd is, niet van een plan."
+  - id: zoekt_of_nodig
+    soort: lijst
+    keuze: knelpuntsoorten
+    opdracht: "wat de partij nu nog zoekt, nodig heeft of waar zij op vastloopt: per punt de soort en een korte zin. Alleen als het artikel dit zegt. Geld, partners of toelating die de partij al heeft gekregen, horen hier niet; een algemene uitspraak of oproep is geen behoefte van de partij."
+  - id: samenwerking
+    soort: lijst
+    opdracht: "met wie de partij samenwerkt: partners, afnemers, klanten, consortium. Per punt een korte zin."
+  - id: volgende_stap
+    soort: tekst
+    opdracht: "het plan of de volgende stap volgens het artikel, met het tijdpad als dat er staat. Eén zin."
+  - id: genoemde_instrumenten
+    soort: lijst
+    keuze: instrumenten
+    opdracht: "regelingen, fondsen, subsidies, leningen en ondersteuningsprogramma's van een overheid of publiek fonds die het artikel bij naam noemt. Gebruik de naam uit de keuzelijst als die past, anders 'anders' met de naam uit het artikel. Een beurs, prijs, award, evenement of investeringsronde van een private investeerder is geen instrument."
+
+# Soort partij: dezelfde indeling als de doelgroep op de instrumentenkaart.
+partijsoorten:
+  startup: "Startup: jong bedrijf dat een eigen innovatie op de markt brengt."
+  spin_off: "Spin-off of spin-out: bedrijf in oprichting of net opgericht vanuit een universiteit of kennisinstelling."
+  mkb: "Mkb-bedrijf: gevestigd bedrijf met minder dan 250 medewerkers."
+  groot_bedrijf: "Groot bedrijf: 250 medewerkers of meer, of onderdeel van een groot concern."
+  kennisinstelling: "Universiteit, hogeschool of onderzoeksinstituut."
+  consortium: "Samenwerkingsverband of publiek-private samenwerking."
+  overheid: "Overheid, toezichthouder of uitvoeringsorganisatie."
+  investeerder: "Investeerder of fonds."
+  branche: "Brancheorganisatie of netwerk."
+  onbekend: "Het artikel zegt niet wat voor partij het is."
+
+# Regels voor het hele antwoord.
+regels:
+  - "Gebruik alleen wat in de alinea's staat. Verzin niets en voeg geen kennis van buiten het artikel toe."
+  - "Iedere waarde noemt in 'bewijs' de ids van de alinea's waarop zij steunt. Een waarde zonder bewijs telt niet."
+  - "Schrijf in normaal Nederlands, zonder jargon. Namen van bedrijven, producten en plaatsen blijven zoals in het artikel."
+  - "Geen transitieduiding, geen relevantieoordeel, geen instrumentadvies en geen conclusie over wat RVO moet doen."
+
+# Websiteruis: een alinea die hierop lijkt, is geen artikeltekst en gaat niet naar het model.
+# Een alinea met een kenmerk is helemaal ruis. Verder telt de code per alinea hoeveel tekens in links staan; boven
+# max_linkaandeel is het een menu of een lijst met links. Begint zo'n alinea met artikeltekst, dan blijft dat begin.
+ruis:
+  max_linkaandeel: 0.5
+  min_tekens_voor_linkaandeel: 80
+  kenmerken:                 # een alinea met een van deze tekstdelen (hoofdletters tellen niet) is ruis
+    - "skip to content"
+    - "use cookies"
+    - "cookie policy"
+    - "cookie settings"
+    - "cookie-instellingen"
+    - "cookiebeleid"
+    - "technical storage or access"
+    - "subscribe for"
+    - "subscribe to our"
+    - "newsletter"
+    - "nieuwsbrief"
+    - "most read"
+    - "meest gelezen"
+    - "manage options"
+    - "manage services"
+    - "privacy policy"
+    - "privacyverklaring"
+    - "all rights reserved"
+    - "alle rechten voorbehouden"
+    - "voluntary compliance"
+    - "withdrawing consent"
+    - "manage consent"
+    - "view all posts"
+    - "share this article"
+    - "deel dit artikel"
+    - "related articles"
+    - "gerelateerde artikelen"
+
+alinea_max_tekens: 900      # een te lange alinea knipt de code op een zinsgrens
+
+# Feitenblad: de regels op de signaalkaart. Iedere vraag staat één keer op de kaart. De code
+# (src/radar_app/feitenblad.py) vult iedere regel uit de inhoud hierboven en uit de extractie (gebeurtenissen,
+# partijen, technologie, fase, omvang, uitspraken). Waar beide iets zeggen, staat de inhoud bovenaan.
+# bron: inhoud (alleen uit de inhoud; zonder inhoud valt de regel weg), extractie of beide.
+# leeg_tonen: false = een lege regel staat niet bij "niet genoemd in de bron".
+feitenblad:
+  niet_genoemd: "Niet genoemd in de bron"
+  regels:
+    - {id: wat, label: "Wat gebeurt er", bron: extractie, max_zichtbaar: 3}
+    - {id: innovatie, label: "Innovatie", bron: beide}
+    - {id: probleem, label: "Probleem en waarde", bron: inhoud}
+    - {id: partijen, label: "Partijen", bron: beide}
+    - {id: fase, label: "Fase", bron: beide}
+    - {id: omvang, label: "Omvang", bron: extractie}
+    - {id: nodig, label: "Nodig en knelpunt", bron: beide}
+    - {id: instrument, label: "Instrument of beleid", bron: beide}
+    - {id: vooruitzicht, label: "Volgende stap en vooruitzicht", bron: beide, leeg_tonen: false}
+  koppen:
+    ook: "Ook"
+    product: "Product"
+    producten: "Producten"
+    toepassing: "Toepassing"
+    samenwerking: "Samenwerking"
+    met: "Met"
+    innovatiefase: "Innovatiefase"
+    trl: "TRL"
+    technische_fase: "Technische fase"
+    productie: "Productie"
+    markt: "Markt"
+    toelating: "Toelating"
+    oorzaak: "Oorzaak volgens de bron"
+    voorwaarde: "Voorwaarde"
+    verwachting: "Verwachting"
+    tegengeluid: "Tegengeluid"
+    nederland: "Nederlandse betrokkenheid"
+  labels:
+    rol: {investor: investeerder, recipient: ontvanger, owner: eigenaar, producer: producent, partner: partner, researcher: onderzoeker, regulator: toezichthouder, other: anders}
+    gebeurtenis: {financing: financiering, facility_announcement: faciliteit, production: productie, research: onderzoek, partnership: samenwerking, acquisition: overname, launch: introductie, regulatory: regelgeving}
+    status: {announced: aangekondigd, planned: gepland, ongoing: lopend, cancelled: geannuleerd, denied: ontkend, withdrawn: ingetrokken, uncertain: onzeker}
+    oorzaak: {regulatory: regelgeving, money: geld, physical: fysiek, market: markt, people: mensen, organization: organisatie, knowledge: kennis}
+    omvang: {target: doel, expected: verwacht, realized: gerealiseerd}
+    # Soort gebeurtenis → groep op de kaart. Innovatie: iets nieuws onderzoeken, testen of introduceren.
+    # Activiteit: investeren, bouwen, uitbreiden of samenwerken.
+    groep_van_gebeurtenis: {research: innovatie, launch: innovatie, production: activiteit, facility_announcement: activiteit, financing: activiteit, partnership: activiteit, acquisition: activiteit, regulatory: beleid}
+    groep: {innovatie: "Innovatie", activiteit: "Investering of activiteit", beleid: "Beleid"}

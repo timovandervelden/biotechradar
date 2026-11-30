@@ -1,0 +1,51 @@
+# Sjabloon voor een nieuwe domeinlens
+#
+# Kopieer deze map naar kaarten/domeinen/<domein>/, bijvoorbeeld kaarten/domeinen/regeneratieve-landbouw/.
+# Vul alleen in wat het domein eigen maakt. Opgaven, paden, fasen, systeemfactoren
+# en toetsregels komen uit ../../transitiekaart.yaml en worden niet herhaald.
+# Gebruik bij opgaven alleen ID's uit de transitiekaart (KE-.., LV-.., EC-..).
+# Noem het bestand in kaarten/kaartenset.yaml onder kaarten.lenzen.<domein>.
+# Controle: python3 scripts/check_transitiekaart.py en python3 -m unittest tests.test_kaartenset.
+# Iedere tekst zonder bron krijgt herkomst: voorstel.
+
+lens: <domein>
+versie: 0.1-concept
+peildatum: <jjjj-mm-dd>
+review_status: concept
+herkomst: voorstel
+transitiekaart: ../../transitiekaart.yaml
+
+scope:
+  binnen: [<wat hoort erbij>]
+  buiten: [<wat hoort er niet bij, met besluit en datum>]
+  open: []
+
+primaire_transities: [<KE, LV of EC>]
+
+mechanismen:            # hoe het domein een opgave raakt; prefix per lens, bijv. RL-M01
+  <PREFIX>-M01: <mechanisme>
+
+technologieen:          # of praktijken; per item een mogelijke route naar opgaven. De lijst groeit uit de signalen.
+  - id: <PREFIX>-01
+    naam: <technologie of praktijk>
+    bm: [<PREFIX>-M01]                  # mechanismen hierboven; de code en de kaartcontrole lezen bm
+    opgaven: [<opgave-ID's>]
+    tegenvraag: <de eerste kritische vraag>
+    trefwoorden: [<Nederlands en Engels; alleen voor code, nooit bewijs>]
+    herkomst: voorstel
+
+innovaties:             # innovaties van de andere typen (transitiekaart, innovatietypen); startlijst, groeit uit de signalen
+  - id: <PREFIX>-I01
+    type: <sociaal, consument, financieel_en_business of beleid>
+    naam: <innovatie>
+    opgaven: [<opgave-ID's>]
+    trefwoorden: [<Nederlands en Engels; alleen voor code, nooit bewijs>]
+    herkomst: voorstel
+
+knelpunten: knelpuntenkaart.yaml      # de knelpuntenkaart in deze map
+instrumenten: instrumentenkaart.yaml  # de instrumentenkaart in deze map
+
+# Voorbeeld regeneratieve landbouw (alleen ter illustratie, niet ingevuld):
+#   primaire_transities: [LV]
+#   technologieen: niet-kerende grondbewerking, strokenteelt, agroforestry, kruidenrijk grasland
+#   opgaven: LV-05 (bodem, water), LV-03 (natuur), LV-04 (verdienvermogen), KE-01

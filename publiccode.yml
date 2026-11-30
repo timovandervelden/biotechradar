@@ -1,0 +1,70 @@
+# Beschrijft deze repo voor catalogi van overheidssoftware.
+# Standaard: https://yml.publiccode.tools/  Controleren met: publiccode-parser
+publiccodeYmlVersion: "0.4"
+
+name: HDT biotech radar
+url: "nog niet vastgesteld; RVO vult in na de overdracht"
+softwareVersion: "prototype-2026-11-30"
+releaseDate: "2026-11-30"
+platforms:
+  - web
+categories:
+  - knowledge-management
+  - data-analytics
+developmentStatus: beta
+softwareType: standalone/web
+
+description:
+  nl:
+    genericName: Signaalradar
+    shortDescription: >
+      Volgt signalen uit een domein, bundelt ze tot ontwikkelingen en
+      maakt een summary met een bron per zin.
+    longDescription: >
+      De radar helpt opgavespecialisten en opgavemanagers van RVO om
+      signalen uit het biotechdomein te volgen en te duiden. De keten is:
+      bronartikel, signaalkaart, triage, plaatsing, ontwikkeling, duiding,
+      summary. Een taalmodel leest en schrijft. Een tweede model geeft
+      per gesloten vraag een kans. De code beslist met regels en drempels.
+      De mens heeft het laatste woord: een menselijk oordeel krijgt een
+      versie en wordt niet overschreven. Alle inhoud (vragen, teksten,
+      regels per domein) staat in kaarten in YAML; de code kent geen
+      domein. Dit is een prototype uit een test met echte gebruikers.
+      Het is niet klaar voor productie: zie docs/arc42/11-risicos-en-schuld.md.
+    features:
+      - Inname uit RSS, Europe PMC en de Tweede Kamer, met trefwoordscope
+      - Signaalkaart met een letterlijke passage per feit
+      - Triage en plaatsing tegen een transitiekaart
+      - Ontwikkelingen met versies van menselijke oordelen
+      - Summary met een bron per zin
+      - Iedere AI-aanroep met invoer en antwoord vastgelegd
+
+legal:
+  license: "nog niet gekozen; voorstel EUPL-1.2"
+  mainCopyrightOwner: "nog niet vastgesteld; RVO vult in na de overdracht"
+  repoOwner: "nog niet vastgesteld; RVO vult in na de overdracht"
+
+maintenance:
+  type: none
+  contacts:
+    - name: "nog niet vastgesteld; RVO vult in na de overdracht"
+      email: "nog niet vastgesteld; RVO vult in na de overdracht"
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - nl
+
+dependsOn:
+  open:
+    - name: PostgreSQL
+      versionMin: "16"
+    - name: Python
+      versionMin: "3.11"
+  proprietary:
+    - name: OpenRouter (toegang tot taalmodellen)
+      optional: false
+    - name: Jev van TypeSafe (beslismodel, alpha-API)
+      optional: false
+    - name: Jina Reader (volledige tekst van artikelen)
+      optional: true

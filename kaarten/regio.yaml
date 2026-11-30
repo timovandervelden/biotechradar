@@ -1,0 +1,137 @@
+# Regio van een signaal: Nederland, Europa, buiten Europa of onbekend. Eén regel voor de hele radar.
+#
+# Lees via src/radar_app/kaartenset.py (pad "regio"). De code in src/radar_app/regio.py past de regel toe; geen AI.
+# Bron is de hoofdgebeurtenis: de gebeurtenis van de titel, of anders de eerste. Daarvan tellen vestiging en Nederlandse
+# betrokkenheid van de organisaties, gebeurtenislocatie en geldigheidsgebied. Een bijzaak telt niet: een congres in
+# Amsterdam maakt een toelating in het VK niet Nederlands. Noemt de hoofdgebeurtenis niets, dan tellen de andere
+# gebeurtenissen en de gebiedsonderwerpen. Nederland gaat voor Europa, Europa voor de rest van de wereld.
+# De link met Nederland moet concreet zijn: een Nederlandse partij, of de gebeurtenis speelt in Nederland. Een plek telt
+# alleen als Nederland het enige land in die tekst is ("VS, VK, Nederland" telt niet). Zie ook betrokkenheid hieronder.
+# Niets herkend: dan telt alleen de titel. Ook daar niets: onbekend.
+# Een woord telt als heel woord, zonder verschil in hoofdletters. Een korte code onder codes telt alleen in hoofdletters.
+
+kaart: regio
+versie: "1.3-concept"
+peildatum: 2026-11-12
+review_status: concept
+herkomst: voorstel
+
+# Naam per regio.
+labels:
+  nl: Nederland
+  europa: Europa
+  wereld: Buiten Europa
+  onbekend: Onbekend
+
+# Korte codes zijn ook gewone woorden ("us", "vs"). Die tellen alleen in hoofdletters.
+codes: ["eu", "nl", "u.s.", "uae", "uk", "us", "usa", "vae", "vk", "vs"]
+
+# Volgorde in lijsten en teksten over ontwikkelingen: Nederland eerst, dan Europa. De rest van de wereld is context.
+focus:
+  volgorde: [nl, europa, wereld, onbekend]
+  # Regel in de opdracht van de duiding. Ieder signaal van een ontwikkeling krijgt zijn regio mee, in de volgorde hierboven.
+  duiding: "Ieder signaal heeft een 'regio': nl, europa, wereld of onbekend. Zeg eerst wat het betekent voor Nederland, dan voor Europa. Gebruik signalen van buiten Europa alleen als context, en zeg het als er geen Nederlands signaal is."
+
+# De stand van een ontwikkeling: Nederland of Internationaal. Alleen de Nederlandse stand bepaalt de fase op de X-curve en de
+# richting. De internationale stand staat ernaast als vergelijking. Een signaal telt voor Nederland als zijn regio in `nederland`
+# staat, of als het van de EU zelf komt: regio Europa met het label `eu.land` (de EU, geen lidstaat) en een soort uit de
+# triage in `eu.soorten`: beleid, regels en regelingen zoals fondsen en subsidierondes (ids uit toets.triage.soortvraag van de transitiekaart). De rest telt internationaal.
+stand:
+  nederland: [nl]
+  eu: {land: Europa, soorten: [beleid_of_regel, instrument_of_regeling]}
+  labels: {nederland: Nederland, internationaal: Internationaal}
+
+# Het veld Nederlandse betrokkenheid van een organisatie op de signaalkaart.
+# Ja telt niet als de vestiging op de kaart een ander land noemt. Vrije tekst telt alleen met bewijs, zoals
+# "testlocatie in Nederland". Tekst met een woord uit niet telt nooit.
+betrokkenheid:
+  ja: ["ja", "true", "yes"]
+  niet: ["geen", "niet", "onbekend", "onduidelijk", "mogelijk", "mogelijke", "onzeker", "onzekere", "nee", "false", "unknown",
+    "no", "not", "none", "uncertain", "n/a", "nvt"]
+
+# Bekende Nederlandse organisaties. Een signaal over zo'n organisatie telt als Nederlands, ook als de kaart geen
+# vestiging of betrokkenheid noemt. Alleen organisaties met een vestiging of hoofdkantoor in Nederland.
+# Herkomst: voorstel uit de bedrijvenlijst van de radar (27 okt 2026); te controleren door de eigenaar van de kaart.
+organisaties: ["The Protein Brewery", "Vivici", "Mosa Meat", "Meatable", "Protix", "Revyve", "Rival Foods", "Fooditive", "Vivera",
+  "The Vegetarian Butcher", "Avantium", "NIZO", "Wageningen University & Research", "Wageningen Food & Biobased Research",
+  "Biotech Booster", "Foodvalley", "Planet B.io", "Invest-NL", "HollandBIO", "Holland Bio", "ProVeg Nederland", "Albert Heijn",
+  "Jumbo", "Cosun", "DAB.bio", "NoPalm Ingredients", "RespectFarms", "Hudson River Biotechnology", "Biotechnology Fermentation Factory",
+  "Cellulaire Agricultuur Nederland", "Cellular Agriculture Netherlands", "TU Delft", "Green Protein Alliance", "RIVM"]
+
+# Woorden en plaatsen voor Nederland.
+nederland: ["nederland", "nederlands", "nederlandse", "netherlands", "the netherlands", "dutch", "holland", "nl", "wageningen", "amsterdam", "rotterdam", "den haag", "the hague", "utrecht", "eindhoven", "delft", "leiden", "groningen", "nijmegen", "lelystad", "maastricht", "enschede", "tilburg", "breda", "zwolle", "almere", "flevoland", "gelderland", "noord-brabant", "brabant", "limburg"]
+
+# Europa als plek telt alleen als de tekst nog geen land of Nederland noemde.
+algemeen: Europa
+
+# Landen per regio, met hun woorden en plaatsen. De naam is wat de pagina toont.
+landen:
+  europa:
+    "Europa": ["europa", "europe", "european", "europees", "europese", "eu", "european union", "europese unie"]
+    "België": ["belgië", "belgie", "belgium", "belgian", "vlaanderen", "flanders", "brussel", "brussels", "gent", "ghent", "antwerpen"]
+    "Duitsland": ["duitsland", "germany", "german", "duits", "duitse", "berlijn", "berlin", "münchen", "munich"]
+    "Frankrijk": ["frankrijk", "france", "french", "frans", "franse", "parijs", "paris"]
+    "Denemarken": ["denemarken", "denmark", "danish", "deens", "deense", "kopenhagen", "copenhagen"]
+    "Finland": ["finland", "finnish", "fins", "finse", "helsinki"]
+    "Zweden": ["zweden", "sweden", "swedish", "zweeds", "zweedse", "stockholm"]
+    "Noorwegen": ["noorwegen", "norway", "norwegian", "noors", "noorse", "oslo"]
+    "Spanje": ["spanje", "spain", "spanish", "spaans", "spaanse", "madrid", "barcelona"]
+    "Italië": ["italië", "italie", "italy", "italian", "italiaans", "italiaanse", "milaan", "milan", "rome"]
+    "Portugal": ["portugal", "portuguese", "portugees", "lissabon", "lisbon"]
+    "Oostenrijk": ["oostenrijk", "austria", "austrian", "wenen", "vienna"]
+    "Zwitserland": ["zwitserland", "switzerland", "swiss", "zwitsers", "zwitserse", "zürich", "zurich", "genève", "geneva"]
+    "Ierland": ["ierland", "ireland", "irish", "iers", "ierse", "dublin"]
+    "Verenigd Koninkrijk": ["verenigd koninkrijk", "united kingdom", "uk", "vk", "britain", "great britain", "british", "brits", "britse", "england", "engeland", "scotland", "schotland", "wales", "london", "londen"]
+    "Polen": ["polen", "poland", "polish", "pools", "poolse", "warschau", "warsaw"]
+    "Tsjechië": ["tsjechië", "tsjechie", "czech republic", "czechia", "czech", "praag", "prague"]
+    "Estland": ["estland", "estonia", "estonian", "tallinn"]
+    "Letland": ["letland", "latvia", "latvian"]
+    "Litouwen": ["litouwen", "lithuania", "lithuanian"]
+    "Hongarije": ["hongarije", "hungary", "hungarian"]
+    "Griekenland": ["griekenland", "greece", "greek"]
+    "Luxemburg": ["luxemburg", "luxembourg"]
+    "Slovenië": ["slovenië", "slovenia"]
+    "Slowakije": ["slowakije", "slovakia"]
+    "Kroatië": ["kroatië", "croatia"]
+    "Roemenië": ["roemenië", "romania"]
+    "Bulgarije": ["bulgarije", "bulgaria"]
+    "IJsland": ["ijsland", "iceland"]
+  wereld:
+    "Verenigde Staten": ["verenigde staten", "united states", "united states of america", "usa", "us", "vs", "u.s.", "america", "amerikaans", "amerikaanse", "american", "california", "californië", "new york", "boston", "san francisco", "texas"]
+    "Canada": ["canada", "canadian", "canadees", "canadese", "toronto", "vancouver"]
+    "Australië": ["australië", "australie", "australia", "australian", "australisch", "australische", "sydney", "melbourne"]
+    "Nieuw-Zeeland": ["nieuw-zeeland", "new zealand"]
+    "China": ["china", "chinese", "chinees", "peking", "beijing", "shanghai"]
+    "Japan": ["japan", "japanese", "japans", "japanse", "tokio", "tokyo"]
+    "Zuid-Korea": ["zuid-korea", "south korea", "korea", "korean", "koreaans", "seoul"]
+    "Singapore": ["singapore", "singaporean"]
+    "India": ["india", "indian", "indiaas", "indiase"]
+    "Israël": ["israël", "israel", "israeli", "israëlisch", "israëlische", "tel aviv"]
+    "Brazilië": ["brazilië", "brazil", "brazilian", "braziliaans"]
+    "Chili": ["chili", "chile", "chilean"]
+    "Argentinië": ["argentinië", "argentina"]
+    "Mexico": ["mexico", "mexican"]
+    "Zuid-Afrika": ["zuid-afrika", "south africa"]
+    "Kenia": ["kenia", "kenya"]
+    "Nigeria": ["nigeria"]
+    "Indonesië": ["indonesië", "indonesia"]
+    "Thailand": ["thailand", "thai"]
+    "Vietnam": ["vietnam"]
+    "Maleisië": ["maleisië", "malaysia"]
+    "Taiwan": ["taiwan"]
+    "Verenigde Arabische Emiraten": ["verenigde arabische emiraten", "united arab emirates", "uae", "vae", "dubai", "abu dhabi"]
+    "Saoedi-Arabië": ["saoedi-arabië", "saudi arabia"]
+    "Turkije": ["turkije", "turkey", "türkiye"]
+
+# Waarom een signaal deze regio heeft. De pagina toont de tekst bij de regio.
+basis:
+  nl_organisaties: "Nederlandse betrokkenheid vastgelegd bij {namen}."
+  nl_plaats: "Nederland genoemd als vestiging, locatie of gebied."
+  nl_bekend: "Bekende Nederlandse organisatie: {namen}"
+  plaats: "Volgens vestiging, locatie of gebied op de kaart."
+  titel: "Genoemd in de titel. De kaart noemt geen vestiging of locatie."
+  onbekend: "De kaart noemt geen vestiging, locatie of gebied."
+  # Naam van een Nederlandse organisatie zonder naam op de kaart.
+  zonder_naam: een organisatie
+  # Een organisatie met ja of waar in het veld Nederlandse betrokkenheid.
+  organisatie: "Nederlandse betrokkenheid vastgelegd op de signaalkaart."

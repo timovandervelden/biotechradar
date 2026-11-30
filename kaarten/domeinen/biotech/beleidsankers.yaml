@@ -1,0 +1,650 @@
+# Beleidsankers biotech: kernpunten uit Rapport Wennink, de Kabinetsvisie Biotechnologie 2025-2040, de Uitvoeringsagenda Biotechnologie 2026 en EU-biotechbeleid 2025-2026.
+# Lees via src/radar_app/kaartenset.py. De startpagina toont de kernpunten; de pagina Beleid (src/radar_app/beleid.py) leest ook rol en het blok beleidspagina. Passages zijn letterlijk: 30 van 30 gecontroleerd tegen de bron-pdf (16 oktober 2026), EU 10 van 10 (20 oktober 2026).
+# Het anker is een momentopname. Nieuw beleid komt binnen als signaal via de beleidsfeeds; het anker bijwerken is handwerk met controle door productontwerper.
+# De stand van EU-regels (veld regel) controleer je met scripts/check_beleidsstand.py tegen de Legislative Observatory (OEIL).
+
+kaart: beleidsankers
+domein: biotech
+versie: '1.4'
+# Versie van de kernpunten (kop en passage). De beleidstoets toetst opnieuw als deze verandert, niet bij een wijziging elders in de kaart, ook niet bij rol.
+kernpunten_versie: '1.2'
+peildatum: '2026-11-12'
+review_status: kernpunten wennink, visie, agenda akkoord productontwerper 2026-10-16; eu akkoord productontwerper 2026-10-20; stand EU-regels (regel) voorstel 2026-11-12, wacht op akkoord productontwerper; rol en beleidspagina (dossier per knelpunt) voorstel 2026-11-12, wacht op akkoord productontwerper
+gebruik: Toetsmechanisme en kapstok. Het beleid zegt wat het kabinet wil en waar je op moet letten. De startpagina toont per document de kernpunten.
+regels:
+- passage is letterlijk uit de bron (bronfeit); OCR-fouten in de kabinetsvisie zijn niet hersteld
+- kop en let_op zijn afgeleid (afgeleide_relatie); geen beleidsconclusie of advies
+- rol is de plek in de keten van de pagina Beleid (beleidspagina.rollen); het anker geeft de rol, een kernpunt kan afwijken met een eigen rol; een kernpunt met regel heeft altijd rol regel
+- rol richting is een ambitie zonder probleem; zij staat bij de opgave, niet in een dossier
+- opgaven verwijzen naar de ids in kaarten/transitiekaart.yaml
+- bron_url per kernpunt gaat voor de url van het anker (anker eu bundelt meerdere documenten); pagina null = html-pagina
+- regel staat alleen bij een kernpunt over EU-wetgeving; stand komt uit standen; stand_datum is de datum van die stand (publicatie in het Publicatieblad of het voorstel); geldt_vanaf is de datum van toepassing; volgende_stap is een geplande stap uit de bron; oeil is de sleutelgebeurtenis in OEIL die deze stand zet (standen staan in volgorde)
+standen:
+- id: aangekondigd
+  betekenis: De Commissie heeft een voorstel aangekondigd. Er is nog geen tekst.
+  oeil: null
+- id: voorstel
+  betekenis: Het Commissievoorstel ligt bij Parlement en Raad.
+  oeil: Legislative proposal published
+- id: akkoord
+  betekenis: Parlement en Raad hebben een voorlopig akkoord. De formele vaststelling volgt.
+  oeil: Approval in committee of the text agreed
+- id: aangenomen
+  betekenis: De handeling is vastgesteld en gepubliceerd. Zij geldt vanaf geldt_vanaf, of direct als dat veld leeg is.
+  oeil: Final act published in Official Journal
+afkortingen:
+- afkorting: Ares
+  betekenis: Registratienummer van een Commissiedocument (Advanced Records System)
+  herkomst: Europese Commissie; nummer op de call for evidence Biotech Act II
+- afkorting: ATMP
+  betekenis: Advanced Therapy Medicinal Product (geneesmiddel voor gentherapie, celtherapie of weefselmanipulatie)
+  herkomst: EU-geneesmiddelenrecht; rode biotech, valt buiten scope
+- afkorting: CCU
+  betekenis: Carbon Capture and Utilisation (afvang en hergebruik van CO2)
+  herkomst: Call for evidence Biotech Act II
+- afkorting: CMO
+  betekenis: Common Market Organisation (gemeenschappelijke marktordening voor landbouwproducten)
+  herkomst: EU-verordening 1308/2013, gewijzigd door Verordening (EU) 2026/1739
+- afkorting: COM
+  betekenis: Nummer van een Commissievoorstel of -mededeling, bijv. COM(2025) 1022
+  herkomst: Europese Commissie
+- afkorting: DG SANTE
+  betekenis: Directoraat-generaal Gezondheid en Voedselveiligheid van de Europese Commissie
+  herkomst: Europese Commissie; beheert food.ec.europa.eu en health.ec.europa.eu
+- afkorting: EFSA
+  betekenis: European Food Safety Authority (Europese Autoriteit voor voedselveiligheid)
+  herkomst: EU-agentschap; beoordeelt novel foods en ggo's
+- afkorting: EP
+  betekenis: Europees Parlement
+  herkomst: EU-instelling
+- afkorting: EZK
+  betekenis: Ministerie van Economische Zaken en Klimaat
+  herkomst: Rijksoverheid; naam in de uitvoeringsagenda
+- afkorting: GGO
+  betekenis: Genetisch gemodificeerd organisme
+  herkomst: EU-richtlijn 2001/18; Bureau GGO van het RIVM verleent vergunningen
+- afkorting: GMM
+  betekenis: Genetisch gemodificeerd micro-organisme
+  herkomst: EU-richtlijn 2009/41 (ingeperkt gebruik)
+- afkorting: IPCEI
+  betekenis: Important Project of Common European Interest
+  herkomst: Europese Commissie; staatssteunkader voor grote gezamenlijke EU-projecten
+- afkorting: KGG
+  betekenis: Ministerie van Klimaat en Groene Groei
+  herkomst: Rijksoverheid
+- afkorting: LVVN
+  betekenis: Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur
+  herkomst: Rijksoverheid
+- afkorting: NGF
+  betekenis: Nationaal Groeifonds
+  herkomst: Rijksoverheid; fonds voor investeringen in verdienvermogen
+- afkorting: NGT
+  betekenis: Nieuwe genomische technieken (bijv. CRISPR-Cas)
+  herkomst: EU-verordening NGT-planten, Verordening (EU) 2026/1388 (voorstel 2023/0226(COD))
+- afkorting: OEIL
+  betekenis: Legislative Observatory van het Europees Parlement (procedureoverzicht)
+  herkomst: Europees Parlement
+- afkorting: PE-CONS
+  betekenis: Definitieve tekst van een wet die EP en Raad samen vaststellen, vóór publicatie in het Publicatieblad
+  herkomst: Raad van de EU (data.consilium.europa.eu)
+- afkorting: Q2
+  betekenis: Tweede kwartaal (april tot en met juni)
+  herkomst: Algemeen
+- afkorting: Q3
+  betekenis: Derde kwartaal (juli tot en met september)
+  herkomst: Algemeen
+- afkorting: Q4
+  betekenis: Vierde kwartaal (oktober tot en met december)
+  herkomst: Algemeen
+- afkorting: RIVM
+  betekenis: Rijksinstituut voor Volksgezondheid en Milieu
+  herkomst: Rijksoverheid; hier zit Bureau GGO
+- afkorting: WUR
+  betekenis: Wageningen University & Research
+  herkomst: Kennisinstelling
+ankers:
+- id: wennink
+  titel: 'Rapport Wennink: De route naar toekomstige welvaart'
+  datum: '2025-12-12'
+  soort: advies aan het kabinet
+  kort: Wennink
+  rol: probleem
+  url: https://www.rapportwennink.nl/downloads/rapport_wennink_12december2025.pdf
+  kernpunten:
+  - kop: Biotech is cruciaal voor voedselzekerheid en weerbaarheid
+    passage: En life sciences en biotechnologie zijn cruciaal voor gezondheid, voedselzekerheid en medicijnvoorziening. Juist in deze gebieden maken eenzijdige afhankelijkheden ons kwetsbaar, omdat ze onze zeggenschap over essentiële onderdelen van de economie en samenleving beperken.
+    pagina: 27
+    opgaven:
+    - LV-01
+    - EC-02
+    let_op: Volg signalen over afhankelijkheid van niet-Europese landen in de biotech- en voedselketen.
+  - kop: Europa hangt voor vitamines af van China
+    passage: Op het gebied van industriële, ofwel ‘witte’, biotechnologie is Europa voor bepaalde kritieke ingrediënten, zoals vitamines, grotendeels afhankelijk van China.
+    pagina: 28
+    opgaven:
+    - EC-02
+    - EC-05
+    let_op: Volg Europese en Nederlandse productie van kritieke ingrediënten via fermentatie, en verstoringen in de aanvoer uit China.
+  - kop: Novel food-toelating duurt te lang voor eiwitbedrijven
+    passage: Zo heeft de EU Novel Foods Act, die toetst of nieuwe etenswaren toegelaten mogen worden op de Europese markt, een gemiddelde doorlooptijd van meer dan 2,5 jaar – funest voor innovatieve bedrijven in bijvoorbeeld de eiwittransitie.
+    pagina: 48
+    opgaven:
+    - LV-01
+    - EC-06
+    - EC-07
+    let_op: Volg de doorlooptijd van novel food-dossiers en meldingen van bedrijven die vertrekken of stoppen door wachttijd.
+  - kop: Snelgroeiende startups vallen buiten staatssteun
+    passage: 'Regelgeving knelt innovatieve bedrijven aan twee kanten af: naast trage vergunningverlening en procedures voor commercialisatie, mogen zij vaak geen staatssteun ontvangen omdat ze als ‘onderneming in moeilijkheden’ worden gedefinieerd.'
+    pagina: 48
+    opgaven:
+    - EC-06
+    - EC-07
+    let_op: Volg biotech-startups die door de regel 'onderneming in moeilijkheden' geen subsidie kunnen krijgen.
+  - kop: Proposities moeten van pilot naar industriële schaal
+    passage: 'Waar NGF-programma’s zich richtten op vroege ontwikkeling en ecosysteemvorming, richten de huidige proposities zich op de volgende stap: technologische opschaling en industrialisering.'
+    pagina: 81
+    opgaven:
+    - EC-01
+    - EC-07
+    let_op: Volg investeringsbesluiten voor demo- en productiefabrieken, bijvoorbeeld voor precisiefermentatie en biobased productie.
+  - kop: Groene biotech moet voedsel duurzamer en zekerder maken
+    passage: ‘Groene’ biotechnologie ligt aan de basis van onze productieve landbouw. Met precisieveredeling, duurzamere teeltmethoden en nieuwe eiwitten wordt onze voedselvoorziening zowel duurzamer als zekerder.
+    pagina: 103
+    rol: richting
+    opgaven:
+    - LV-01
+    - LV-04
+    let_op: Volg toepassing van precisieveredeling en nieuwe eiwitten in de Nederlandse land- en tuinbouw.
+  - kop: Food2040 maakt land- en tuinbouw efficiënter met AI
+    passage: De propositie Food2040 is een goed voorbeeld hoe we dit kunnen doen. Het voorstel bouwt met AI en robotica aan een toekomstbestendig voedselsysteem, dat productieprocessen in de land- en tuinbouw efficiënter, duurzamer en minder arbeidsintensief maakt.
+    pagina: 105
+    rol: richting
+    opgaven:
+    - LV-04
+    - EC-07
+    let_op: Volg of Food2040 en de proposities voor nieuwe ingrediënten en veredeling (Figuur 4.17, p. 104) geld of een besluit krijgen.
+  - kop: Regels voor nieuwe veredeling vertragen opschaling
+    passage: In groene biotechnologie zijn trage, complexe regelgevende processen een groot obstakel in de commercialisatie van nieuwe innovaties. Het implementeren van nieuwe teelttechnieken of biotechnologisch veredelde plantenrassen vraagt vaak om nieuwe vergunningen die sterk worden beïnvloed door lokale omgevings- en milieuregels. Hierdoor lopen innovaties vertraging op, en wordt schaalbaarheid beperkt.
+    pagina: 105
+    opgaven:
+    - LV-04
+    - EC-07
+    let_op: Volg de Europese NGT-regels en vergunningzaken voor veldproeven met nieuwe plantenrassen.
+  - kop: Talent en financiering zijn knelpunten in biotech
+    passage: Naast regelgeving en een gebrek aan testcapaciteit zijn ook gebrek aan talent en financiering fundamentele knelpunten voor het life sciences en biotechnologiedomein.
+    pagina: 107
+    opgaven:
+    - EC-01
+    - EC-06
+    let_op: Volg tekorten aan testcapaciteit, specialisten en risicokapitaal bij biotechbedrijven in voedsel en landbouw.
+  - kop: Zonder betere regels verschuift groene biotech naar buitenland
+    passage: 'Nederland heeft nu een leidende internationale positie in plantenveredeling en een sterke bioproces- en voedseltechnologie, maar vergunningstrajecten, databeperkingen en tekort aan gespecialiseerd talent remmen de doorontwikkeling. Groene biotechnologie is essentieel voor onze toekomst: voor het ontwikkelen van klimaatbestendige gewassen, circulaire productie en voedselzekerheid.'
+    pagina: 108
+    opgaven:
+    - LV-01
+    - LV-04
+    - EC-02
+    let_op: Volg verplaatsing van onderzoek, productie of export van veredelings- en voedseltechbedrijven naar het buitenland.
+- id: visie
+  titel: Kabinetsvisie op Biotechnologie 2025-2040
+  datum: '2025-04-11'
+  soort: kabinetsbeleid (bijlage bij Kamerstuk 27428 nr. 408)
+  kort: Visie
+  rol: plan
+  url: https://zoek.officielebekendmakingen.nl/blg-1194466.pdf
+  kernpunten:
+  - kop: Kabinet wil NGT's makkelijk bruikbaar maken voor veredelaars
+    passage: Door het simpel te maken voor veredelaars om NGT’s te gebruiken in de ontwikkeling van nieuwe plantenrassen en deze rassen beschikbaar te hebben voor Nederlandse telers, kan de Nederlandse landbouw- en veredelingssector internationaal competitief blijven en bijdragen aan de wereldwijde voedselzekerheid.
+    pagina: 20
+    opgaven:
+    - LV-01
+    - LV-04
+    - EC-01
+    let_op: Volg of NGT-rassen echt bij Nederlandse telers komen en welke regels dat vertragen.
+  - kop: Kabinet investeert in precisiefermentatie en kweekvlees
+    passage: Daarnaast willen we dat biotechnologie een belangrijke rol gaat spelen in de voedselproductie, en investeren we in cellulaire agricultuur (precisiefermentatie en kweekvlees). Deze biotechnologische benaderingen van voedselproductie kunnen zorgen voor een robuuster voedselsysteem met minder landgebruik en lagere CO2-uitstoot, door efficiénte productie van dierlijke eiwitten en nutriénten. Daarbij kunnen laagwaardige gewassen (zoals gras) en zij- en reststromen worden verwerkt tot producten die geschikt zijn voor menselijke consumptie.
+    pagina: 20
+    opgaven:
+    - LV-01
+    - KE-01
+    - EC-03
+    - EC-07
+    let_op: Volg investeringen, productiestarts en het gebruik van gras en reststromen als grondstof voor eiwit.
+  - kop: Actiever industriebeleid, ook voor alternatieve eiwitten en veredeling
+    passage: Het kabinet gaat actiever industriebeleid voeren door het gerichter stimuleren van specifieke gebieden zoals hierboven benoemd. Ook ziet het kabinet in haar industrie- en innovatiebeleid een actieve rol voor biotechnologie. Er liggen kansen op de groeimarkten Advanced Therapy Medicinal Products (ATMP’s), alternatieve eiwitproductie en veredeling van gewassen.
+    pagina: 30
+    opgaven:
+    - EC-01
+    - EC-02
+    - EC-07
+    let_op: Volg welke concrete maatregelen het kabinet neemt voor alternatieve eiwitproductie en veredeling.
+  - kop: Opschaling loopt vast op financiering van faciliteiten
+    passage: Beschikbaarheid van publiek-private onderzoek- en testfaciliteiten is essentieel om innovaties om te zetten naar toepassingen. Een belangrijk aandachtspunt hierbij is de financiering. Ook zal het kabinet in kaart brengen wat de uitdagingen zijn voor opschaling (met name de financiering van faciliteiten) in de verschillende markten.
+    pagina: 30
+    rol: probleem
+    opgaven:
+    - EC-06
+    - EC-07
+    - KE-07
+    let_op: Volg meldingen van bedrijven die geen pilot- of productiecapaciteit vinden of niet kunnen financieren.
+  - kop: Groene producten verliezen nog van goedkoop fossiel
+    passage: Daarnaast is het creéren van een Europese marktvraag essentieel om een investeerbare business case te krijgen. Zo kunnen op dit moment groene en circulaire Producten moeilijk concurreren met het goedkopere fossiele alternatief.
+    pagina: 30
+    rol: probleem
+    opgaven:
+    - EC-03
+    - EC-05
+    - KE-07
+    let_op: Volg Europese maatregelen voor marktvraag en signalen dat biobased ingrediënten niet rendabel zijn.
+  - kop: Bedrijven vinden regels voor precisiefermentatie complex en traag
+    passage: 'Bedrijven ervaren de huidige wetgeving als complex, langdurig en onvoorspelbaar: dat kwam naar voren in het rapport Drempels en beleidsopties voor stimulering innovatie precisiefermentaties°. Er is onder andere behoefte aan meer mogelijkheden voor proeverijen, minder administratieve lasten, een eenduidige interpretatie van de wetgeving en een gelijk Europees speelveld.'
+    pagina: 42
+    rol: probleem
+    opgaven:
+    - EC-02
+    - EC-06
+    let_op: Volg klachten over doorlooptijd, uitleg van regels en verschillen tussen EU-landen.
+  - kop: Proeverijen uitbreiden naar producten uit fermentatie
+    passage: Daarnaast willen we bedrijven tegemoetkomen in hun wens voor meer mogelijkheden tot proeverijen. Verder zullen we, om uitvoering te geven aan de motie Meulenkamp/Bromet*’, de mogelijkheden verkennen om proeverijen uit te breiden naar producten gemaakt met innovatieve fermentatie.
+    pagina: 42
+    opgaven:
+    - EC-06
+    - EC-07
+    let_op: Volg of proeverijen voor fermentatieproducten echt mogelijk worden en onder welke voorwaarden.
+  - kop: Knelpunten in de Novel Food-procedure in kaart
+    passage: Zo geven we invulling aan de eerdere toezegging van de staatssecretaris van LVVN om knelpunten in de Novel Food Procedure in kaart te brengen en waar mogelijk weg te nemen*.
+    pagina: 42
+    opgaven:
+    - LV-01
+    - EC-02
+    - EC-06
+    let_op: Volg welke Novel Food-knelpunten het overzicht noemt en welke daarna echt verdwijnen.
+  - kop: Ggo-vergunningen moeten sneller en eenvoudiger
+    passage: We onderzoeken hoe we het nationale milieuveiligheidssysteem voor ggo-aanvragen kunnen verbeteren zodat het efficiénter en eenvoudiger wordt en meer complexe aanvragen kan verwerken, terwijl de milieuveiligheid gewaarborgd blijft.
+    pagina: 39
+    opgaven:
+    - EC-02
+    - EC-06
+    let_op: Volg wachttijden voor ggo-vergunningen bij fermentatie en wijzigingen in het vergunningsysteem.
+  - kop: Nederland sluit aan bij EU Biotech Act en NGT-besluit
+    passage: Daarnaast sluit het kabinet aan op Europese discussies zoals de aangekondigde EU Biotech Act, de ontwikkeling van een Important Project of Common European Interest (IPCEI) op het terrein van biotechnologie en de verdere ontwikkeling van NGT’s in de landbouw.
+    pagina: 24
+    opgaven:
+    - EC-02
+    - EC-07
+    - LV-04
+    let_op: Volg de voortgang van de EU Biotech Act, een biotech-IPCEI en de NGT-verordening.
+- id: agenda
+  titel: Interdepartementale Uitvoeringsagenda Biotechnologie 2026
+  datum: '2026-06-23'
+  soort: kabinetsbeleid (bijlage bij Kamerstuk 27428 nr. 413)
+  kort: Agenda
+  rol: plan
+  url: https://zoek.officielebekendmakingen.nl/blg-1263420.pdf
+  kernpunten:
+  - kop: Bedrijven vinden EFSA-toets voor novel foods te zwaar
+    passage: Innovatieve bedrijven die novel foods op de markt willen brengen ervaren de voedselveiligheidstoets door EFSA als kostbaar, niet transparant en langdurend.
+    pagina: 25
+    rol: probleem
+    opgaven:
+    - LV-01
+    - EC-06
+    - EC-07
+    let_op: Volg of de wijzigingen in de Biotech Act I de doorlooptijd en kosten van novel food-aanvragen echt verlagen.
+  - kop: Kabinet wil proeverijmodel voor novel foods in heel Europa
+    passage: In het Biotech Act I voorstel van de Europese commissie wordt de mogelijkheid voor een ‘regulatory sandbox’ aangekondigd, echter wordt het opzetten van een sandbox voor novel foods expliciet uitgesloten. In Nederland wordt laten zien dat proeverijen met een door overheden gesteld kader, maar onder de eigen verantwoordelijkheid van bedrijven wel degelijk mogelijk zijn. Daarom zet het kabinet zich in om een model als de Nederlandse code of practices voor novel foods ook op Europese schaal mogelijk te maken.
+    pagina: 25
+    opgaven:
+    - LV-01
+    - EC-02
+    - EC-07
+    let_op: Volg of de uitsluiting van novel foods uit de sandboxes in de Raadsonderhandelingen over de Biotech Act I verandert.
+  - kop: NGT-verordening akkoord, RIVM regelt aanmelding NGT-planten
+    passage: In december 2025 is een principeakkoord bereikt over een NGT-verordening die het gebruik van NGT’s in de plantenveredeling praktisch mogelijk maakt. De komende jaren zal nationaal invulling worden gegeven aan het aanmeldingstraject voor NGT-planten bij de bevoegde autoriteit (Bureau GGO van het RIVM).
+    pagina: 24
+    opgaven:
+    - LV-01
+    - LV-04
+    - EC-07
+    let_op: Volg de EU-uitvoeringswetgeving (2026-2028) en of de eerste NGT-planten in 2028 op de markt komen.
+  - kop: EU verduidelijkt status van producten uit GMM-fermentatie
+    passage: In dit Commissievoorstel wordt onder andere ingegaan op het verduidelijken van de juridische status van fermentatieproducten geproduceerd met behulp van genetisch gemodificeerde micro-organismen (GMMs). De huidige situatie leidt tot onzekerheden en uiteenlopende handhavingspraktijken, terwijl het voorstel van de Commissie kan zorgen voor meer duidelijkheid en consistente interpretatie. Het kabinet steunt daarom dit voorstel.
+    pagina: 16
+    opgaven:
+    - LV-01
+    - EC-05
+    - EC-07
+    let_op: Volg de voortgang van de Food and Feed Safety Omnibus en signalen van fermentatiebedrijven over verschillen in handhaving tussen lidstaten.
+  - kop: Nederland wil gelijke ggo-uitspraken van EU-lidstaten
+    passage: Nederland werkt daarom, samen met inmiddels zes andere lidstaten, aan een routekaart om als lidstaten tot een geharmoniseerde uitspraak over de ggo-status van aanvragen te komen. De inzet is erop gericht om deze routekaart door de Europese Commissie vast te laten stellen.
+    pagina: 16
+    opgaven:
+    - EC-02
+    - EC-07
+    let_op: Volg of er in 2026 een concrete werkafspraak met andere lidstaten komt en of de Europese Commissie de routekaart vaststelt.
+  - kop: Nederland wil Biotech Act II ook voor agro-food
+    passage: In het non-paper pleit Nederland voor een brede scope van de Biotech Act die niet alleen de medische en farmaceutische sectoren, maar ook de agro-food, industriële en milieu biotechnologiesectoren dekt, en roept op tot een geharmoniseerd reguleringskader om Europa’s concurrentiekracht in biotechnologie te versterken.
+    pagina: 16
+    opgaven:
+    - LV-01
+    - EC-02
+    - EC-07
+    let_op: Volg of het voorstel voor de Biotech Act II, verwacht in het najaar van 2026, agro-food en industriële biotech echt meeneemt.
+  - kop: 'IPCEI voor voedselbiotech: geld nog niet vrijgemaakt'
+    passage: Het kabinet zet zich in voor een scope waarbij infrastructuur en capaciteiten voor het versnellen van de veredeling van planten, en infrastructuur voor productiefaciliteiten voor precisiefermentatie onderdeel worden van de IPCEI. Voor de eventuele deelname van Nederland aan de IPCEI moeten door het kabinet nog financiële middelen worden vrijgemaakt.
+    pagina: 25
+    opgaven:
+    - LV-01
+    - EC-01
+    - EC-02
+    - EC-07
+    let_op: Volg het investeringsbesluit van de taskforce Toekomstige Welvaart en Vestigingsklimaat (Q3 2026) en of er geld komt voor de IPCEI voor voeding (geschat € 0,5 tot 1 miljard publiek, p. 9).
+  - kop: Invest-NL brengt financieringsknelpunten bij opschaling in kaart
+    passage: In samenwerking met EZK zal Invest-NL op korte termijn de structurele financieringsknelpunten en mogelijke oplossingsrichtingen in kaart brengen. Dit is nodig om opschaling en klinische toepassing duurzaam in Nederland te verankeren. Op basis van de uitkomst van de inventarisatie zal het kabinet bezien welke mogelijke gerichte maatregelen noodzakelijk zijn om de knelpunten op te lossen.
+    pagina: 8
+    opgaven:
+    - EC-01
+    - EC-02
+    - EC-06
+    let_op: Volg de uitkomst (afronding Q3 2026) en of die ook knelpunten van voedsel- en fermentatiebedrijven noemt, niet alleen medische biotech.
+  - kop: Groeifonds cellulaire agricultuur financiert opschaling tot 2032
+    passage: Hiervoor is in 2023 het Nationale Groeifonds project cellulaire agricultuur gestart met een looptijd tot 2032. Met dit NGF-project worden opschalingsfaciliteiten voor bedrijven ter beschikking gesteld en wordt onderzoek en opleidingen op mbo, hbo en universiteiten gefinancierd om de benodigde expertise op te leiden voor het ontwikkelen en produceren van kweekvlees- en precisiefermentatie-producten.
+    pagina: 25
+    opgaven:
+    - LV-01
+    - EC-06
+    - EC-07
+    let_op: Volg of de opschalingsfaciliteiten beschikbaar komen en of bedrijven ze gebruiken.
+  - kop: WUR maakt quickscan van industriële biotechbedrijven
+    passage: Daarnaast heeft het ministerie van KGG aan de WUR gevraagd om een quickscan uit te voeren van industriële biotechnologiebedrijven gericht op biochemie, biomaterialen en food & feed toepassingen. Deze quickscan wordt in het derde kwartaal van 2026 opgeleverd.
+    pagina: 22
+    opgaven:
+    - EC-03
+    - EC-05
+    - KE-07
+    let_op: Volg de publicatie in Q3 2026 en welke knelpunten de quickscan voor food & feed-bedrijven noemt.
+- id: eu
+  titel: EU-biotechbeleid 2025-2026
+  datum: '2026-10-20'
+  soort: bundel EU-besluiten en -voorstellen
+  kort: EU
+  rol: plan
+  url: https://food.ec.europa.eu/plants/new-genomic-techniques/legislation-plants_en
+  kernpunten:
+  - kop: NGT-planten van categorie 1 vallen niet onder het GGO-recht
+    passage: NGT plants that could also occur naturally or be produced by conventional breeding techniques (‘category 1 NGT plants’) should be treated in the same way as plants that have occurred naturally or have been produced by conventional breeding techniques, given that they are equivalent and that their risks are comparable. Therefore, in respect of category 1 NGT plants, this Regulation should derogate in full from the Union GMO legislation and from provisions in other Union legislation that apply to GMOs.
+    pagina: 13
+    bron_url: https://data.consilium.europa.eu/doc/document/PE-24-2026-INIT/en/pdf
+    opgaven:
+    - LV-01
+    - LV-04
+    - EC-07
+    let_op: Volg Nederlandse veredelaars die een verificatie van categorie-1-status aanvragen, en de octrooiregels voor NGT-planten (transparantie, gedragscode, octrooi-expertgroep).
+    regel:
+      procedure: 2023/0226(COD)
+      handeling: Verordening (EU) 2026/1388
+      stand: aangenomen
+      stand_datum: '2026-06-26'
+      geldt_vanaf: '2028-07-17'
+      volgende_stap: null
+      bron: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023%2F0226%28COD%29
+  - kop: NGT-regels werken pas met uitvoeringshandelingen, uiterlijk juli 2028
+    passage: Regulation (EU) 2026/1388 (the NGT Regulation) empowers the Commission to adopt delegated and implementing acts to lay down information requirements for and verification of category 1 status, and applications for consent or authorisation of category 2 plants and their products. They will be essential for the NGT Regulation to be operational and should be adopted by the date of application of the NGT Regulation, i.e. by 17 July 2028.
+    pagina: null
+    bron_url: https://food.ec.europa.eu/plants/new-genomic-techniques/legislation-plants_en
+    opgaven:
+    - LV-04
+    - EC-07
+    let_op: Volg het EFSA-mandaat, de expertgroep en de ontwerpen van de gedelegeerde en de uitvoeringshandeling (feedback gepland Q2 en Q3 2027). Tot 17 juli 2028 blijft het GGO-recht gelden voor NGT-planten.
+    regel:
+      procedure: 2023/0226(COD)
+      handeling: Verordening (EU) 2026/1388
+      stand: aangenomen
+      stand_datum: '2026-06-26'
+      geldt_vanaf: '2028-07-17'
+      volgende_stap: null
+      bron: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023%2F0226%28COD%29
+  - kop: 'Biotech Act I: proeftuinen in het levensmiddelenrecht, maar niet voor novel food'
+    passage: 'A Member State or several Member States jointly may establish regulatory sandboxes in accordance with this Article and the procedure set out in Article 49b. 2. Regulatory sandboxes may be established in relation to the following: (a) all stages of the production, processing and distribution of food with the exception of novel foods, and also of the feed produced for, or fed to food-producing animals;'
+    pagina: 116
+    bron_url: https://health.ec.europa.eu/document/download/ec1475b7-e3f9-409e-b927-fc7e69306a8c_en?filename=biotech_reg-com2025-1022_act_en.pdf
+    opgaven:
+    - LV-01
+    - EC-06
+    - EC-07
+    let_op: Volg of Raad en Parlement novel food alsnog toelaten in proeftuinen, en of Nederland een proeftuin voor voedsel of veevoer opzet.
+    regel:
+      procedure: 2025/0406(COD)
+      handeling: null
+      stand: voorstel
+      stand_datum: '2025-12-16'
+      geldt_vanaf: null
+      volgende_stap: null
+      bron: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0406%28COD%29
+  - kop: 'Biotech Act I: eenvoudiger toelating voor micro-organismen buiten voedsel'
+    passage: Genetically modified micro-organisms (GMMs), such as bacteria, algae, fungi and viruses, as or in products for uses other than food and feed are subject to the requirements of Directive 2001/18/EC. Since the adoption of that Directive, significant progress in biotechnology has taken place, and GMMs can now be used for example as or in fertilisers, biocontrol, bioremediation, wastewater treatment, biomining and bioleaching, offering benefits in the wider agri-food, industrial and environmental sectors.
+    pagina: 12
+    bron_url: https://health.ec.europa.eu/document/download/34ae693f-9334-4824-b673-38598bae10f4_en?filename=biotech_dir-com2025-1031_act_en.pdf
+    opgaven:
+    - LV-03
+    - LV-04
+    - EC-07
+    let_op: Volg de toelating van GMM in meststoffen en biocontrol, de categorie 'GMM met laag risico' en de onbeperkte geldigheid van toestemmingen. Raad heeft een algemene oriëntatie (16 juni 2026).
+    regel:
+      procedure: 2025/0405(COD)
+      handeling: null
+      stand: voorstel
+      stand_datum: '2025-12-16'
+      geldt_vanaf: null
+      volgende_stap:
+        datum: '2026-11-23'
+        wat: Plenaire stemming EP, eerste lezing (indicatief)
+      bron: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0405%28COD%29
+  - kop: 'Biotech Act II: verplicht biobased aandeel als leidende markt'
+    passage: 'Creating lead markets: stimulating market uptake by introducing market pull measures to create demand, such as setting mandatory minimum content requirements for carbon from bio-based feedstock (biomass, waste), captured emissions (CCU) and/or from biomanufacturing for end and/or intermediate products.'
+    pagina: 2
+    bron_url: https://ec.europa.eu/info/law/better-regulation/api/download/090166e52d812ab7
+    opgaven:
+    - EC-03
+    - EC-05
+    - EC-07
+    let_op: Volg wanneer het voorstel verschijnt (indicatief Q4 2026), welke markten eerst komen (chemie, kunststoffen, meststoffen, gewasbescherming) en of voedsel- en voeringrediënten in de reikwijdte vallen.
+    regel:
+      procedure: null
+      handeling: null
+      stand: aangekondigd
+      stand_datum: null
+      geldt_vanaf: null
+      volgende_stap: null
+      bron: https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-european-biotech-act-ii
+  - kop: 'Bio-economiestrategie: leidende markten, ook voor geavanceerde fermentatie'
+    passage: These include bio-based sectors, such as plastics, fibres, textiles, chemicals, fertilisers, plant protection products, construction materials, biorefineries, advanced fermentation and permanent storage of biogenic carbon, which have high potential for both economic growth and environmental benefits. The Commission will boost demand for bio-based content in products, for example by setting targets in relevant legislation. The Strategy proposes to set up a Bio-based Europe Alliance, which will be gathering EU companies to collectively purchase bio-based solutions worth €10 billion by 2030.
+    pagina: null
+    bron_url: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2819
+    opgaven:
+    - EC-01
+    - EC-03
+    - EC-05
+    let_op: Volg streefcijfers voor biobased inhoud in nieuwe wetgeving, deelname van Nederlandse bedrijven aan de Bio-based Europe Alliance en investeringen in fermentatiecapaciteit.
+  - kop: 'Omnibus voedsel en voer: voorlopige toelating voor biocontrol'
+    passage: To accelerate the accessibility and availability to farmers of plant protection products containing new biocontrol substances, Member States should have the possibility to grant provisional authorisations for such products as soon as the draft assessment report for an application for approval has been delivered concluding that the substance can be approved.
+    pagina: 30
+    bron_url: https://food.ec.europa.eu/document/download/b0817113-6edc-4219-b638-8060fee037d5_en?filename=horiz_omnibus_reg-com-2025-1030_en.pdf
+    opgaven:
+    - LV-03
+    - LV-04
+    - EC-07
+    let_op: Volg de trilogen (Raad heeft mandaat sinds 30 september 2026) en de EU-definitie van biocontrol tegenover biostimulanten.
+    regel:
+      procedure: 2025/0410(COD)
+      handeling: null
+      stand: voorstel
+      stand_datum: '2025-12-16'
+      geldt_vanaf: null
+      volgende_stap:
+        datum: '2026-12-14'
+        wat: Plenaire stemming EP, eerste lezing (indicatief)
+      bron: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0410%28COD%29
+  - kop: 'Eiwitactieplan: meer Europees eiwit in diervoer in 2035'
+    passage: The Protein Action Plan aims to increase the share of EU-grown oilseeds and protein crops in animal feed to 35% by 2035, from 25% currently.
+    pagina: null
+    bron_url: https://ec.europa.eu/commission/presscorner/detail/en/QANDA_26_1523
+    opgaven:
+    - LV-01
+    - LV-04
+    - EC-05
+    let_op: Volg maatregelen uit het eiwitactieplan voor eiwitgewassen en nieuwe eiwitbronnen, en de eigen sector eiwitgewassen in de CMO na 2027.
+  - kop: Vleesnamen niet voor kweekvlees en celkweek, vanaf augustus 2029
+    passage: The Regulation defines “meat” as edible animal parts and reserves “meat” and a list of related terms, including beef, pork, chicken, steak, bacon and liver, for meat products or products identified by the relevant animal species. These terms may not designate foods consisting of, isolated from or produced from animal, plant, microorganism, fungi or algae cell or tissue cultures.
+    pagina: 8
+    bron_url: https://oeil.europarl.europa.eu/oeil/en/procedure-file/pdf?reference=2024%2F0319%28COD%29
+    opgaven:
+    - LV-01
+    - EC-05
+    - EC-06
+    let_op: Volg de ingangsdatum 19 augustus 2029, uitzonderingen die de Commissie toestaat, en nieuwe voorstellen over vleesnamen in de CMO na 2027.
+    regel:
+      procedure: 2024/0319(COD)
+      handeling: Verordening (EU) 2026/1739
+      stand: aangenomen
+      stand_datum: '2026-07-29'
+      geldt_vanaf: '2029-08-19'
+      volgende_stap: null
+      bron: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2024%2F0319%28COD%29
+  - kop: Mycelium-eiwit uit fermentatie toegelaten als novel food
+    passage: Commission Implementing Regulation (EU) 2026/1507 of 3 July 2026 authorising the placing on the market of Rhizomucor pusillus mycelium as a novel food and amending Implementing Regulation (EU) 2017/2470
+    pagina: null
+    bron_url: https://food.ec.europa.eu/food-safety/novel-food/authorisations/union-list-novel-foods_en
+    opgaven:
+    - LV-01
+    - EC-06
+    - EC-07
+    let_op: Volg nieuwe novel food-toelatingen voor fermentatie-eiwit en kweekvlees, de doorlooptijd bij EFSA en opschaling van productie in Nederland.
+    regel:
+      procedure: null
+      handeling: Uitvoeringsverordening (EU) 2026/1507
+      stand: aangenomen
+      stand_datum: '2026-07-03'
+      geldt_vanaf: null
+      volgende_stap: null
+      bron: https://food.ec.europa.eu/food-safety/novel-food/authorisations/union-list-novel-foods_en
+beleidspagina:
+  gebruik: Pagina Beleid. Eén dossier per knelpunt uit de knelpuntenkaart, met de keten probleem, plan, regel en markt, het oordeel en wat nieuw is. Jev stelt per kernpunt het knelpunt voor; de specialist bevestigt of kiest een ander knelpunt.
+  # Ieder knelpunt met minstens één ingedeeld kernpunt (rol richting telt niet) is een dossier.
+  nieuw_dagen: 30
+  # Zoveel blokjes per stap (probleem, plan, regel, markt) en vragen toont een dossier; Lees meer toont de rest.
+  max_per_stap: 3
+  rollen:
+  - id: probleem
+    label: Probleem
+    leeg: Geen kernpunt. Het probleem staat in het knelpunt.
+  - id: plan
+    label: Plan
+    leeg: Geen plan in de kaart.
+  - id: regel
+    label: Regel
+    leeg: Geen regel in de kaart.
+  - id: richting
+    label: Richting
+    leeg: Geen richting bij deze opgaven.
+  markt:
+    label: Markt
+    leeg: Nog geen gevolgde ontwikkeling bij dit knelpunt.
+    gekoppeld: gekoppeld door de specialist
+    voorstel: past volgens de kaart
+  # Label per stand van een regel. Een aangenomen regel is van_kracht vanaf geldt_vanaf, of direct als dat veld leeg is.
+  regelstanden:
+    aangekondigd: Aangekondigd
+    voorstel: Voorstel
+    akkoord: Akkoord
+    aangenomen: Aangenomen
+    van_kracht: Van kracht
+  oordelen:
+  - id: schuurt
+    label: Schuurt
+    uitleg: Een specialist ziet dat een kernpunt in dit dossier schuurt met wat er gebeurt.
+  - id: markt_wacht
+    label: Markt wacht op regel
+    uitleg: Een regel is onderweg en een ontwikkeling bij dit knelpunt zet door.
+  - id: regel_geldt
+    label: Regel geldt
+    uitleg: Minstens één regel in dit dossier is van kracht.
+  - id: regel_onderweg
+    label: Regel onderweg
+    uitleg: Een regel is voorgesteld of aangenomen, maar nog niet van kracht.
+  - id: plan_zonder_regel
+    label: Plan zonder regel
+    uitleg: Er is een plan of een aangekondigde regel, maar nog geen regel met tekst.
+  - id: gesignaleerd
+    label: Alleen gesignaleerd
+    uitleg: Er is alleen een probleem.
+  # Het oordeel per dossier: de eerste regel die past, wint. Alle voorwaarden onder als gelden samen.
+  # schuurt: een specialist zette een kernpunt op schuurt. regel: minstens één regel met een van deze standen.
+  # markt: minstens één ontwikkeling met een van deze oordelen (ontwikkelkaart, beweging.oordelen). rol: minstens één kernpunt met een van deze rollen.
+  # De laatste regel heeft geen voorwaarde.
+  oordeel_regels:
+  - {oordeel: schuurt, als: {schuurt: true}}
+  - {oordeel: markt_wacht, als: {regel: [voorstel, akkoord, aangenomen], markt: [zet_door]}}
+  - {oordeel: regel_geldt, als: {regel: [van_kracht]}}
+  - {oordeel: regel_onderweg, als: {regel: [voorstel, akkoord, aangenomen]}}
+  - {oordeel: plan_zonder_regel, als: {regel: [aangekondigd]}}
+  - {oordeel: plan_zonder_regel, als: {rol: [plan]}}
+  - {oordeel: gesignaleerd}
+  # Soort van een beleidssignaal: de eerste soort met een woord in de titel (hoofdletters tellen niet); anders de tekst onder anders.
+  beleidssignaal:
+    soorten:
+    - id: kamervragen
+      label: Kamervragen
+      woorden: [kamervragen, schriftelijke vragen, vragen van het lid, vragen van de leden]
+    - id: kamerbrief
+      label: Kamerbrief
+      woorden: [kamerbrief, brief van de minister, brief van de staatssecretaris, brief regering]
+    - id: besluit
+      label: Besluit
+      woorden: [besluit, verordening, richtlijn, regulation, directive, decision]
+    anders: Beleidssignaal
+  indeling:
+    vraag: 'Bij welk knelpunt hoort dit kernpunt uit {document}? Kop: {kop}. Passage: "{passage}" Kies het knelpunt waar het kernpunt het meest over gaat.'
+    data_noot: De passage is letterlijk uit het beleidsdocument. De kop is een eigen samenvatting. Kies alleen op wat er staat. Past geen knelpunt, kies dan geen.
+    drempel: 0.6
+    geen:
+      id: geen
+      tekst: Geen knelpunt past. Het kernpunt gaat over iets anders dan de knelpunten.
+  woorden:
+    kaartstand: Beleidskaart versie {versie}, peildatum {peildatum}. De kaart werkt niet vanzelf bij.
+    filter: Filter op opgave
+    alle_opgaven: Alle opgaven
+    nieuw: Nieuw, laatste {dagen} dagen
+    nieuw_uitleg: Standen en datums uit de beleidskaart. Signalen uit de beleidsbronnen van de radar, gekoppeld met code.
+    nieuw_geen: Niets nieuws in {dagen} dagen.
+    gepland: Gepland
+    zonder_dossier: zonder dossier
+    dossiers: Dossiers, één per knelpunt
+    dossiers_uitleg: Code kiest het oordeel met de tabel in de kaart. De markt komt uit de gevolgde ontwikkelingen en hun oordeel Zet het door?
+    dossiers_geen: Nog geen dossier. Deel de kernpunten in met Jev.
+    let_op: Let op
+    kernpunten: Kernpunten en indeling
+    lees_meer: Lees meer ({n})
+    minder: Toon minder
+    richting: Richting per opgave
+    zonder_knelpunt: Zonder knelpunt
+    zonder_knelpunt_uitleg: Kernpunten die nog bij geen knelpunt horen. Kies een knelpunt of laat Jev indelen.
+    oordelen: Oordeel per dossier, eerste regel die past
+    passage: Passage
+    bron: Bron
+    pagina: p. {pagina}
+    klopt: Klopt
+    ander_knelpunt: Ander knelpunt
+    geen_knelpunt: Geen knelpunt
+    schuurt: Schuurt
+    rol: Rol
+    rol_kaart: Rol uit de kaart
+    niet_ingedeeld: Nog niet ingedeeld
+    bevestigd: Bevestigd
+    voorstel_jev: Voorstel Jev (kans {kans})
+    twijfel_jev: Jev twijfelt
+    misschien: 'misschien {naam} (kans {kans})'
+    deel_in: Deel in met Jev ({n})
+    bezig: Jev deelt de kernpunten in.
+    klaar: '{ingedeeld} ingedeeld, {zonder} zonder knelpunt, {onleesbaar} niet leesbaar. {model_calls} Jev-aanroep. Controleer de voorstellen.'
+    opgeslagen: Opgeslagen als nieuwe versie.

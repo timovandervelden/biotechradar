@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph-lab | RVO Radar</title>
+  <style>
+    :root { --lint: #154273; --accent: #e8f4fb; --licht: #4bcee7; --violet: #a90061; --ink: #1d2b38; --soft: #5f7282; --lijn: #e3e9ee; --vlak: #f6f8fa;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: white; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { border-bottom: 1px solid var(--lijn); padding: .8rem max(1rem, calc((100vw - 1480px) / 2)); display: flex; gap: .8rem; align-items: baseline; }
+    header strong { color: var(--lint); }
+    header span { color: var(--soft); }
+    header a { margin-left: auto; }
+    body.ingebed header { padding-block: .5rem; }
+    body.ingebed header > strong, body.ingebed header > span, body.ingebed header > a { display: none; }
+    body.ingebed .graafkeuze { margin-left: 0; }
+    main { max-width: 1480px; margin: auto; padding: 1.2rem 1rem 3rem; }
+    h1, h2, h3, h4 { color: var(--lint); font-weight: 600; margin: 0; }
+    h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+    h3 { font-size: 1rem; }
+    h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); margin: 1rem 0 .3rem; }
+    p { line-height: 1.5; margin: .3rem 0; }
+    a { color: var(--lint); }
+    button, input { font: inherit; }
+    :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+    .muted { color: var(--soft); }
+    .small { font-size: .85rem; }
+    .meta { font-size: .78rem; color: var(--soft); margin-top: 1rem; }
+    [hidden] { display: none !important; }
+    .kop { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: flex-end; justify-content: space-between; }
+    .intro { max-width: 80ch; color: var(--soft); margin: 0; }
+    .graafkeuze { display: flex; gap: .2rem; margin-left: 1rem; }
+    .graafkeuze a { text-decoration: none; padding: .15rem .6rem; border: 1px solid var(--lijn); border-radius: 1rem; font-size: .85rem; }
+    .graafkeuze a[aria-current="page"] { background: var(--lint); color: white; border-color: var(--lint); }
+    .periode { display: flex; align-items: center; gap: .3rem; font-size: .85rem; color: var(--soft); white-space: nowrap; }
+    .periode span { margin-right: .3rem; }
+    .periode button { border: 1px solid var(--lijn); background: white; color: var(--lint); border-radius: 1rem; padding: .15rem .6rem; cursor: pointer; font-size: .85rem; }
+    .periode button[aria-pressed="true"] { background: var(--lint); color: white; border-color: var(--lint); }
+    .keuze { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--soft); }
+    .keuze select { max-width: min(34rem, 70vw); padding: .3rem .5rem; border: 1px solid var(--lint); border-radius: .4rem; background: white; color: var(--lint); font-weight: 600; }
+    .vragen { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .4rem; margin-top: 1rem; }
+    .vraag { text-align: left; border: 1px solid var(--lijn); border-radius: .6rem; background: white; padding: .5rem .7rem; cursor: pointer; line-height: 1.3; color: var(--ink); }
+    .vraag:hover { border-color: var(--lint); }
+    .vraag[aria-pressed="true"] { border-color: var(--lint); background: var(--accent); }
+    .vraag:disabled { cursor: not-allowed; opacity: .6; }
+    .vraag small { display: block; font-size: .72rem; color: var(--violet); letter-spacing: .04em; text-transform: uppercase; margin-bottom: .1rem; }
+    .vraag strong { font-weight: 600; color: var(--lint); }
+    .vraag-tekst { margin: .6rem 0 0; color: var(--soft); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1rem; margin-top: .8rem; align-items: start; }
+    .graaf { position: relative; border: 1px solid var(--lijn); border-radius: .6rem; height: 74vh; min-height: 440px; overflow: hidden; background: white; }
+    .graaf svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+    .graaf .status { position: absolute; top: .55rem; left: .7rem; right: 15rem; display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: center; font-size: .85rem; pointer-events: none; }
+    .graaf .status * { pointer-events: auto; }
+    .graaf .status strong { color: var(--lint); }
+    .graaf .leeg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); padding: 2rem; text-align: center; pointer-events: none; }
+    .zoekveld { position: absolute; top: .45rem; right: .5rem; width: 14rem; max-width: calc(100% - 1rem); }
+    .zoekveld input { width: 100%; padding: .3rem .5rem; border: 1px solid var(--lijn); border-radius: .4rem; font-size: .85rem; background: rgba(255,255,255,.95); }
+    .legenda { position: absolute; bottom: .5rem; left: .7rem; right: 7.5rem; display: flex; flex-wrap: wrap; gap: .25rem .8rem; font-size: .78rem; color: var(--soft); background: rgba(255,255,255,.9); padding: .2rem .3rem; border-radius: .3rem; pointer-events: none; }
+    .zoom { position: absolute; bottom: .5rem; right: .5rem; display: flex; gap: .25rem; }
+    .zoom button { width: 2rem; height: 2rem; border: 1px solid var(--lijn); background: white; border-radius: .3rem; cursor: pointer; color: var(--lint); }
+    .knop { border: 1px solid var(--lint); background: white; color: var(--lint); border-radius: .4rem; padding: .2rem .6rem; cursor: pointer; font-size: .82rem; }
+    .knop:hover { background: var(--accent); }
+    button.link { border: 0; background: none; padding: 0; color: var(--lint); cursor: pointer; font: inherit; font-weight: 600; text-align: left; }
+    .stip { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; flex: none; }
+    .stijl { display: inline-block; width: 22px; height: 0; border-top: 2px solid #7f95a8; vertical-align: middle; margin-right: .3rem; flex: none; }
+    .stijl.kaart { border-top-style: dashed; }
+    .stijl.afgeleid { border-top-style: dotted; }
+    .badge { display: inline-block; font-size: .72rem; padding: 0 .4rem; border-radius: 1rem; border: 1px solid var(--violet); color: var(--violet); vertical-align: middle; }
+    .chips { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
+    .chip { border: 1px solid var(--lijn); background: white; border-radius: 1rem; padding: .05rem .5rem; font-size: .78rem; color: var(--ink); cursor: pointer; text-align: left; }
+    .chip:hover { border-color: var(--lint); }
+    /* Paneel rechts: uitleg van de vraag, of het detail van een knoop of lijn. */
+    .paneel { border: 1px solid var(--lijn); border-radius: .6rem; padding: .9rem 1rem; font-size: .88rem; max-height: 74vh; overflow-y: auto; overflow-wrap: anywhere; background: var(--vlak); }
+    .paneel ul { margin: 0; padding: 0; list-style: none; }
+    .paneel li { display: flex; align-items: baseline; gap: .1rem; padding: .25rem 0; border-top: 1px solid var(--lijn); line-height: 1.4; }
+    .paneel li .wat { color: var(--soft); }
+    .paneel li b { font-weight: 600; margin-right: .3rem; }
+    .gat { padding: .35rem 0; border-top: 1px solid var(--lijn); }
+    .gat .getal { font-weight: 600; color: var(--lint); margin-right: .3rem; }
+    .gat .getal span { font-weight: 400; color: var(--soft); }
+    details.alle summary { cursor: pointer; color: var(--soft); font-size: .82rem; margin-top: .8rem; }
+    .paneel dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; margin: .5rem 0; font-size: .82rem; }
+    .paneel dt { color: var(--soft); }
+    .paneel dd { margin: 0; }
+    .paneel .terug { margin-bottom: .5rem; font-size: .82rem; }
+    .paneel .acties { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+    .buur { border-top: 1px solid var(--lijn); padding: .35rem 0; }
+    .buur summary { cursor: pointer; color: var(--soft); font-size: .8rem; }
+    .buur ul { margin: .2rem 0 0; padding-left: 1rem; font-size: .8rem; list-style: disc; }
+    .buur ul li { display: list-item; border: 0; padding: .1rem 0; }
+    .fout { color: var(--violet); }
+    line.l { stroke-opacity: .8; }
+    line.l.kaart { stroke-dasharray: 5 4; }
+    line.l.afgeleid { stroke-dasharray: 2 3; stroke-opacity: .7; }
+    line.raak { stroke: transparent; stroke-width: 12; cursor: pointer; }
+    line.l.dim { stroke-opacity: .12; }
+    line.l.hl { stroke-opacity: 1; }
+    line.l.gekozen { stroke-width: 4; stroke-opacity: 1; }
+    #lijnlabels text { font-size: 9px; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+    #lijnlabels text.verborgen { display: none; }
+    circle.n { stroke: white; stroke-width: 1.5; cursor: pointer; }
+    circle.n.bedrijf, .stip.bedrijf { fill: var(--lint); background: var(--lint); }
+    circle.n.technologie, .stip.technologie { fill: var(--licht); background: var(--licht); }
+    circle.n.ontwikkeling, .stip.ontwikkeling { fill: var(--violet); background: var(--violet); }
+    circle.n.soort_technologie, .stip.soort_technologie { fill: var(--accent); background: var(--accent); stroke: var(--lint); stroke-width: 2; border: 2px solid var(--lint); }
+    circle.n.opgave, .stip.opgave { fill: white; background: white; stroke: var(--violet); stroke-width: 2; border: 2px solid var(--violet); }
+    circle.n.nieuwkomer, .stip.nieuwkomer { fill: var(--lint); background: var(--lint); }
+    circle.n.bekende_speler, .stip.bekende_speler { fill: white; background: white; stroke: var(--lint); stroke-width: 2; border: 2px solid var(--lint); }
+    circle.n.deelopgave, .stip.deelopgave { fill: #0b2a4a; background: #0b2a4a; }
+    circle.n.groep, .stip.groep { fill: #7a8fa3; background: #7a8fa3; }
+    circle.n.knelpunt, .stip.knelpunt { fill: white; background: white; stroke: var(--violet); stroke-width: 2; stroke-dasharray: 4 3; border: 2px dashed var(--violet); }
+    circle.n.instrument, .stip.instrument { fill: #fbe9f2; background: #fbe9f2; stroke: var(--violet); stroke-width: 1.5; border: 1.5px solid var(--violet); }
+    circle.n.bericht, .stip.bericht { fill: #dfe8ef; background: #dfe8ef; }
+    circle.n.voorstel { stroke-dasharray: 4 3; stroke: var(--violet); }
+    circle.n.ruis { opacity: .45; }
+    circle.n.focus { stroke: var(--ink); stroke-width: 3; }
+    circle.n.gekozen { stroke: var(--violet); stroke-width: 3.5; }
+    circle.n.dim { opacity: .2; }
+    #labels { font-size: 11px; stroke-width: 3px; }
+    text.t { fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: white; stroke-linejoin: round; }
+    text.t.dim { opacity: .2; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } .paneel { max-height: none; } .graaf { height: 62vh; min-height: 380px; } .graaf .status { right: .7rem; top: 2.6rem; } }
+  </style>
+</head>
+<body>
+  <header><strong>RVO Radar</strong><span>Graph-lab (proef)</span><nav class="graafkeuze" id="graafkeuze" aria-label="Graaf"></nav><a href="/">Terug naar de radar</a></header>
+  <main>
+    <div class="kop">
+      <div><h1 id="titel">Graph-lab</h1><p class="intro" id="intro">Laden...</p></div>
+      <div class="periode" id="periode" hidden></div>
+      <label class="keuze" id="keuze" hidden></label>
+    </div>
+    <nav class="vragen" id="vragen" aria-label="Vragen"></nav>
+    <p class="vraag-tekst" id="vraag-tekst"></p>
+    <div class="grid">
+      <section class="graaf" aria-label="Graaf">
+        <div class="status" id="graaf-kop"></div>
+        <div class="zoekveld"><input type="search" id="zoek" list="knopenlijst" autocomplete="off" aria-label="Zoek een naam"><datalist id="knopenlijst"></datalist></div>
+        <svg id="svg" role="img" aria-labelledby="graaf-kop"><g id="beeld"><g id="lijnen"></g><g id="lijnlabels"></g><g id="raak"></g><g id="knopen"></g><g id="labels"></g></g>
+          <defs><marker id="pijl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7f95a8"/></marker></defs></svg>
+        <div class="leeg" id="leeg" hidden></div>
+        <div class="legenda" id="legenda"></div>
+        <div class="zoom"><button type="button" id="in" aria-label="Inzoomen">+</button><button type="button" id="uit" aria-label="Uitzoomen">−</button><button type="button" id="pas" aria-label="Passend maken">⤢</button></div>
+      </section>
+      <aside class="paneel" id="paneel" aria-live="polite"></aside>
+    </div>
+    <p class="meta" id="meta"></p>
+  </main>
+  <script src="/public-access.js"></script>
+  <script src="/graph-lab.js"></script>
+</body>
+</html>

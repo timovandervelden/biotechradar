@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the RVO Biotech Radar V5a GitHub main branch
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=60s
+Unit=biotech-radar-v5a-new-pipeline-deploy.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

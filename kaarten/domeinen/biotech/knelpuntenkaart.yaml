@@ -1,0 +1,1512 @@
+# Knelpuntenkaart biotech volgens contextkaart-v1. Concept: nog niet door een specialist beoordeeld.
+kaart: knelpuntenkaart
+schema_versie: contextkaart-v1
+kaartversie: "2.1-concept"
+peildatum: 2026-11-12
+status: concept
+eigenaar: {value_state: UNKNOWN, noot: "Eigenaar nog niet aangewezen."}
+bronnen:
+  - id: pptx-knelpunten
+    titel: "RVO biotech analyse V10 AI KNELP.pptx"
+    uitgever: "RVO"
+    datum: "onbekend"
+    soort: "presentatie"
+    url: {value_state: NOT_APPLICABLE, noot: "Interne presentatie, niet online."}
+    noot: "De slidetekst staat als momentopname in de seed. De seed toetste de weergave, niet de juistheid of actualiteit van de feiten."
+  - id: pdf-knelpunten
+    titel: "Knelpunten biotech_SvL.pdf"
+    uitgever: "onbekend"
+    datum: "onbekend"
+    soort: "pdf"
+    url: {value_state: UNKNOWN, noot: "De PDF is niet meegeleverd."}
+    noot: "Ontbreekt in de repository. Daarom is KO2 niet matchbaar."
+  - id: knelpuntenseed-v3
+    titel: "Ontwikkelingen, knelpunten en instrumentcontext — specialistproef"
+    uitgever: "Biotech Radar-project"
+    datum: 2026-09-07
+    soort: "werkkaart"
+    url: {value_state: NOT_APPLICABLE, noot: "Bestand in de repository: domeinen/biotech/specialist-reference-context.json."}
+    noot: "Versie 3, status test_assumption. Basis voor de herkomst 'kaart'."
+  - id: knelpunten-md
+    titel: "Knelpunten — specialistproef"
+    uitgever: "Biotech Radar-project"
+    datum: "onbekend"
+    soort: "werkkaart"
+    url: {value_state: NOT_APPLICABLE, noot: "Bestand in de repository: docs/reference/Knelpunten.md."}
+    noot: "Weergave van 19 knelpunten uit de seed. KG3 en KG5 ontbreken."
+
+  - id: rapport-wennink
+    titel: "Rapport Wennink: De route naar toekomstige welvaart"
+    uitgever: "Rapport Wennink"
+    datum: 2025-12-12
+    soort: "rapport"
+    url: "https://www.rapportwennink.nl/downloads/rapport_wennink_12december2025.pdf"
+    noot: "Bron van KO6. Ook een beleidsanker (kaart beleidsankers, anker wennink)."
+
+regels:
+  - id: R1
+    tekst: "Een signaal kan een knelpunt vergroten, verkleinen of omzeilen. Alle drie zijn relevant en blijven zichtbaar."
+    herkomst: kaart
+  - id: R2
+    tekst: "Is het bewijs onvoldoende, zeg dat dan. Vul geen relatie in."
+    herkomst: kaart
+  - id: R3
+    tekst: "Een belemmering die één bedrijf noemt, is een waarneming. Zij bewijst nog geen structureel knelpunt."
+    herkomst: voorstel_agent
+  - id: R4
+    tekst: "Een bedrijfsbelemmering is niet automatisch een transitieknelpunt. Noem welke opgave via welk mechanisme wordt geraakt."
+    herkomst: kaart
+
+knelpunten:
+  - id: KO1
+    naam: "Complexe en trage regelgeving en vergunningpaden maken doorlooptijden lang en onvoorspelbaar"
+    omschrijving: "Stapeling van EU- en nationale kaders en langdurige vergunningverlening maken doorlooptijden lang en onvoorspelbaar. Dit vertraagt biotechinnovaties."
+    domein: overkoepelend
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [EU, NL]
+    getroffen_actoren:
+      - "biotechbedrijven"
+      - "investeerders"
+    belemmerde_activiteit:
+      - "vergunning of toelating verkrijgen"
+      - "innovatie van lab naar markt brengen"
+    getroffen_fase: [ontwikkelen, opschalen]
+    herkenning:
+      - "procedure duurt jaren"
+      - "stapeling van EU- en nationale regels"
+      - "ggo-vergunning"
+      - "toelating vertraagd"
+      - "regulatory delay"
+      - "permitting bottleneck"
+      - "regulatory uncertainty"
+      - "regulatory sandbox"
+      - "Biotech Act"
+    geen_bewijs:
+      - "Een verleende vergunning of toelating alleen zegt niets over duur of complexiteit."
+      - "Een aangekondigde vereenvoudiging bewijst nog geen kortere doorlooptijd in de praktijk."
+      - "Klachten over regeldruk zonder biotechprocedure zijn geen bewijs."
+    ja_als: "De bron meldt dat een vergunning- of toelatingsprocedure biotechinnovatie vertraagt of onzeker maakt, of dat dit verandert."
+    nee_als: "De bron noemt een regel, vergunning of toelating, maar zegt niets over duur, complexiteit of voorspelbaarheid van de procedure."
+    grensgevallen:
+      - situatie: "Een gentherapie moet langs meerdere commissies. De goedkeuring duurt daardoor jaren langer."
+        antwoord: ja
+        waarom: "Een lange en complexe procedure vertraagt een biotechinnovatie."
+      - situatie: "Een bedrijf krijgt een ggo-vergunning voor een veldproef."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron zegt niets over duur of complexiteit."
+      - situatie: "De EU stelt voor de goedkeuring van klinische proeven te verkorten van 106 naar 75 dagen."
+        antwoord: ja
+        waarom: "De procedure wordt korter. Het is nog een voorstel."
+      - situatie: "Een bedrijf verplaatst zijn proeven naar de VS, omdat de Nederlandse vergunning te lang duurt."
+        antwoord: ja
+        waarom: "Een trage procedure leidt tot uitwijken naar het buitenland."
+    verergert_als:
+      - "Een vergunning- of toelatingsprocedure duurt langer of krijgt extra stappen."
+      - "Er komt een nieuw EU- of nationaal kader bovenop bestaande regels."
+    verbetert_als:
+      - "Een vergunning- of toelatingsprocedure wordt korter, eenvoudiger of beter voorspelbaar."
+      - "Er komt een regulatory sandbox of proeftuin voor biotech."
+      - "EU- en nationale kaders worden op elkaar afgestemd."
+    instrumenten:
+      - naam: "Regulatory sandbox biotech"
+        relatie: "adresseert: voorgestelde aanpak, bestaat nog niet; bedrijven testen innovaties in een beschermde omgeving. RVO maakte al een invoeringsrapport voor een AI-sandbox."
+        in_set: false
+    transitie: [SYS-02]
+    mogelijke_rvo_rol: "RVO kan praktijkknelpunten in regelgeving signaleren, zoals bij Iedere boer telt. RVO kan helpen met het ontwerp en de invoering van regulatory sandboxes."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 4"
+      passage: "Complexe en trage regelgeving & vergunningpaden: stapeling van EU- en nationale kaders, plus langdurige vergunningverlening, maakt doorlooptijden lang en onvoorspelbaar\n\nVeel biotech-innovaties worden vertraagd door omvangrijke wet- en regelgeving. De bestaande procedures (zoals GGO-vergunningen, dierproeven) zijn langdradig en niet flexibel genoeg. Dit geldt voor zowel medische als agrarische en industriële biotechnologie. Zo moet een gentherapie door meerdere instellingscommissies heen, terwijl ideeën voor nieuwe veredelingstechnieken blijven steken in verouderde GGO-regels. Hierdoor duurt het van lab naar markt vaak jaren langer, wat investeerders ontmoedigt en innovaties naar het buitenland jaagt.\n\nRVO kan helpen met bedenken en implementeren regulatorysandboxes. RVO heeft voor een AI sandbox een rapport gemaakt voor de implementatiemogelijkheden voor een centraal loket, inclusief processen, rollen, IT-inrichting, verschillende implementatie opties, planning en kostenraming. Regulatorysandboxes kunnen hiervoor een oplossing bieden. Dit geeft biotech bedrijven experimenteer ruimte om hun innovatie in een beschermde omgeving te testen. Hierdoor kan wet- en regelgeving en vergunningen makkelijker aansluiten bij de innovatie ontwikkelingen in de biotech sector."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De RVO-rollen zijn mogelijke opties uit de presentatie, geen uitvoeringsmandaat."
+      - "De instrumentrelatie is een te beoordelen hypothese uit de seed, geen instrumentfit."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KO2
+    naam: "Er is te weinig capaciteit en instrumentarium voor de stap van lab via pilot naar first-of-a-kind"
+    omschrijving: "Er is structureel te weinig capaciteit en instrumentarium voor demonstratie, validatie en first-of-a-kind-realisatie."
+    domein: overkoepelend
+    matchbaar: false
+    mechanisme: [money]
+    niveau: [NL]
+    getroffen_actoren: {value_state: UNKNOWN, noot: "De bron-PDF ontbreekt."}
+    belemmerde_activiteit:
+      - "demonstratie"
+      - "validatie"
+      - "first-of-a-kind-realisatie"
+    getroffen_fase: [opschalen]
+    geen_bewijs:
+      - "Een investering in één pilot of demofabriek bewijst geen structureel opschalingsgat."
+    instrumenten: []
+    transitie: [SYS-03]
+    mogelijke_rvo_rol: {value_state: UNKNOWN, noot: "De bron-PDF ontbreekt."}
+    bron:
+      document: pdf-knelpunten
+      plek: "pagina onbekend"
+      passage: {value_state: UNKNOWN, noot: "De PDF ontbreekt in de repository."}
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De bron-PDF Knelpunten biotech_SvL.pdf ontbreekt. Daarom gaat dit knelpunt niet naar een model."
+      - "Het knelpunt staat niet op slide 4 van de presentatie."
+      - "Het mechanisme 'geld' komt uit de seed en is niet getoetst aan de ontbrekende PDF."
+    herkomst:
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, bron, peildatum, onbekendheden]
+      voorstel_agent: [naam, belemmerde_activiteit, getroffen_fase, geen_bewijs, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KO3
+    naam: "Biotechbedrijven vinden moeilijk financiering voor scale-up en groei vanaf TRL 6"
+    omschrijving: "Kapitaalintensieve opschaling en een lange tijdshorizon maken het voor biotechbedrijven moeilijk passende financiering te vinden. Toegang tot scale-upkapitaal is beperkt. Aandachtspunten zijn de beperkte budgetten van regelingen, de sterke concurrentie om EU-financiering en het rondkrijgen van cofinanciering."
+    domein: overkoepelend
+    matchbaar: true
+    mechanisme: [money]
+    niveau: [EU, NL]
+    getroffen_actoren:
+      - "biotechbedrijven in de scale-upfase"
+    belemmerde_activiteit:
+      - "financiering vinden voor opschaling en groei"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "scale-upkapitaal"
+      - "groeifinanciering"
+      - "cofinanciering niet rond"
+      - "investeerders terughoudend"
+      - "beursgang buiten de EU"
+      - "funding gap"
+      - "growth capital"
+      - "scale-up financing"
+      - "EIC Accelerator"
+      - "Invest-NL"
+    geen_bewijs:
+      - "Eén geslaagde financieringsronde bewijst geen kleinere financieringskloof."
+      - "Geld voor onderzoek in een vroege fase zegt niets over scale-upkapitaal."
+      - "Een aangekondigd fonds bewijst nog niet dat de kloof kleiner is."
+    ja_als: "De bron meldt dat biotechbedrijven moeilijk geld vinden voor opschaling of groei, of dat het aanbod van dat kapitaal verandert."
+    nee_als: "De bron meldt alleen dat een bedrijf geld ophaalt of krijgt, zonder moeite of tekort bij scale-upkapitaal."
+    grensgevallen:
+      - situatie: "Een Nederlandse biotechstartup haalt 40 miljoen euro op in een groeironde."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar één geslaagde ronde zegt niets over de kloof."
+      - situatie: "Een bedrijf stelt de bouw van een demofabriek uit, omdat het geen cofinanciering vindt."
+        antwoord: ja
+        waarom: "De bron beschrijft moeite met financiering van opschaling."
+      - situatie: "De Europese Commissie en de EIB lanceren een fonds van 10 miljard euro voor groeikapitaal in biotech."
+        antwoord: ja
+        waarom: "Het aanbod van scale-upkapitaal verandert. Het geld is nog niet geïnvesteerd."
+      - situatie: "Een universiteit krijgt subsidie voor fundamenteel onderzoek."
+        antwoord: nee
+        waarom: "Dit gaat over een vroege fase, niet over opschaling."
+    verergert_als:
+      - "Investeerders trekken zich terug of financieren minder scale-ups."
+      - "Een regeling voor scale-up krijgt minder budget of sluit."
+      - "Eisen voor cofinanciering worden strenger."
+    verbetert_als:
+      - "Er komt meer publiek of privaat kapitaal voor scale-ups beschikbaar."
+      - "Een regeling voor scale-up krijgt meer budget of hogere maximumbedragen."
+      - "Cofinanciering wordt makkelijker te vinden of minder vaak vereist."
+    instrumenten:
+      - id: RVO-INNOVATIEKREDIET
+        relatie: "adresseert: een van de grootste RVO-regelingen voor de scale-upfase; het budget is te klein voor het knelpunt."
+        in_set: true
+      - naam: "Seed Capital"
+        relatie: "adresseert: een van de grootste RVO-regelingen voor de scale-upfase, als fonds-in-fonds; het budget is te klein voor het knelpunt."
+        in_set: false
+      - naam: "EIC Accelerator"
+        relatie: "adresseert: EU-regeling voor grote bedragen in de scale-upfase; de laatste gepubliceerde ronde selecteerde 61 van 923 aanvragen."
+        in_set: false
+      - naam: "EIC STEP Scale Up"
+        relatie: "adresseert: EU-regeling voor de scale-upfase; de aanvrager moet minstens 20 procent van de investering via een investeerder vinden."
+        in_set: false
+      - naam: "Invest-NL"
+        relatie: "adresseert: financier buiten RVO voor de scale-upfase; stakeholders zeggen dat Invest-NL altijd cofinanciering vraagt, en dat is een knelpunt."
+        in_set: false
+      - naam: "BioTechEU"
+        relatie: "adresseert: initiatief van de Europese Commissie en de EIB. Doel is 10 miljard euro aan investeringen in 2026-2027, met health-biotech als context."
+        in_set: false
+      - naam: "Scale-up kredietregeling life/bioscience"
+        relatie: "adresseert: voorgestelde regeling, bestaat nog niet; een krediet zoals Innovatiekrediet, voor een latere fase en grotere bedragen."
+        in_set: false
+      - naam: "Regeling (her)certificeringstrajecten"
+        relatie: "adresseert: voorgestelde regeling, bestaat nog niet; voor alleen (her)certificering is nu geen financiering."
+        in_set: false
+    transitie: [SYS-02, SYS-03]
+    mogelijke_rvo_rol: "Een optie is de biotechregelingen van RVO diepgaand te analyseren, om ze effectiever in te zetten. Ook kan RVO uitzoeken hoe cofinanciering te overbruggen is, bijvoorbeeld met nieuwe regelingen."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 4"
+      passage: "Financieringskloof in scale-up & growth: kapitaalintensieve opschaling en lange tijdshorizon zorgen er voor dat biotech bedrijven moelijk aan financiering komen. Toegang tot scale up kapitaal blijft beperkt.\n\nRVO heeft weinig grote regelingen die voor scale up fase (vanaf TRL 6 en hoger) beschikbaar is. Innovatiekrediet en Seedcapital zijn de grootste regelingen voor de scale up fase. Het budget van deze regelingen zijn echter beperkt om echt de scale up knelpunt het hoofd te bieden. Voor groot budget in de scale up fase zijn bedrijven nu voornamelijk afhankelijk van EU regelingen zoals de EIC-accelerator en de EIC Step scale up. Deze EU regelingen zijn super competitief. Bij de laatste gepubliceerde Accelerator-ronde, kwamen 923 volledige aanvragen binnen, bereikten 121 de interviewfase en werden 61 bedrijven geselecteerd. Dat komt neer op succes kans van 6,6% . En voor EIC Step moet je minstens 20% van de beoogde investering zelf vinden via een investeerder om de aanvraag te mogen doen.\n\nVoor de scale up fase wordt ook naar Invest NL gekeken, maar van stakeholders uit de biotech sector wordt gezegd dat bij InvestNL altijd een co-financierging nodig is. Die co-financiering vormt een knelpunt. Er kan ook worden uitgezocht welke rol RVO zou kunnen spelen om die co-financiering deel te overbruggen met bijvoorbeeld nieuwe regelingen."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De uitwerking voor rode biotech van slide 6 staat niet in de omschrijving."
+      - "Twee instrumentrelaties komen wel van slide 6: de scale-up kredietregeling en de regeling voor (her)certificering."
+      - "Instrumentnamen en rollen uit de presentatie zijn context, geen actueel instrumentadvies."
+      - "De instrumentrelaties zijn te beoordelen hypothesen uit de seed, geen instrumentfit."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KO4
+    naam: "Een tekort aan biomedisch, klinisch en technologisch talent bemoeilijkt opschaling van nieuwe bedrijven"
+    omschrijving: "Een tekort aan talent met biomedische, klinische en technologische expertise bemoeilijkt opschaling van nieuwe bedrijven. Het remt ook de groei van kennisintensieve clusters. Er is geen RVO-regeling specifiek voor biotechtalent. Een talenttekort speelt in vrijwel elke sector."
+    domein: overkoepelend
+    matchbaar: true
+    mechanisme: [people]
+    niveau: [NL]
+    getroffen_actoren:
+      - "nieuwe bedrijven"
+      - "kennisintensieve clusters"
+    belemmerde_activiteit:
+      - "opschalen van nieuwe bedrijven"
+      - "groeien van kennisintensieve clusters"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "tekort aan personeel met biotechkennis"
+      - "vacatures blijven open"
+      - "talenttekort"
+      - "kennismigranten"
+      - "talent shortage"
+      - "skills gap"
+      - "hard-to-fill vacancies"
+      - "clinical research staff"
+    geen_bewijs:
+      - "Werving of vacatures alleen bewijzen geen tekort."
+      - "Een algemeen personeelstekort buiten biotech is geen bewijs."
+    ja_als: "De bron meldt een tekort aan mensen met biomedische, klinische of technologische expertise voor biotech, of dat dit tekort verandert."
+    nee_als: "De bron noemt werving of personeel van een biotechbedrijf, maar geen tekort aan expertise."
+    grensgevallen:
+      - situatie: "Biotechbedrijven in een cluster stellen hun groei uit, omdat zij geen klinisch onderzoekers vinden."
+        antwoord: ja
+        waarom: "Een tekort aan klinische expertise remt de groei."
+      - situatie: "Een biotechbedrijf neemt 30 medewerkers aan voor zijn nieuwe fabriek."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar werving alleen is geen tekort."
+      - situatie: "De overheid start een opleiding voor bioprocestechnici om het tekort te verkleinen."
+        antwoord: ja
+        waarom: "Het aanbod van technologisch talent verandert."
+      - situatie: "Bouwbedrijven vinden te weinig vakmensen."
+        antwoord: nee
+        waarom: "Dit tekort ligt buiten biotech."
+    verergert_als:
+      - "Meer vacatures voor biotechexpertise blijven open."
+      - "Talent met biotechexpertise vertrekt naar het buitenland."
+    verbetert_als:
+      - "Opleidingen of programma's leveren meer mensen met biotechexpertise op."
+      - "Werving van internationaal talent wordt makkelijker."
+    instrumenten: []
+    transitie: []
+    mogelijke_rvo_rol: "RVO werkt aan enkele regelingen die de arbeidsmarkt raken. Bij een urgent probleem kunnen die zich specifiek op biotech richten."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 4"
+      passage: "Het tekort aan talent met biomedische, klinische en technologische expertise bemoeilijkt opschaling van nieuwe bedrijven en vertraagt de groei van kennisintensieve clusters.\n\nEr zijn paar regelingen waar RVO aan werkt die aan het component arbeidsmarkt raken. Er zijn echter geen regelingen die specifiek op biotech talent zit. Als dit een urgent probleem is zou je deze regelingen specifiek op biotech kunnen focussen. Maar te kort aan talent is voor bijna elke sector een probleem."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De presentatie plaatst dit knelpunt overkoepelend, maar noemt vooral biomedische en klinische expertise."
+      - "Of het knelpunt ook voor groene en witte biotech geldt, moet de specialist beoordelen."
+      - "De seed noemt de RVO-rol 'geen of onduidelijk'. De presentatie noemt een voorwaardelijke optie."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KO5
+    naam: "Versnipperde governance en coördinatie leiden tot trage besluitvorming en onderbenutte capaciteit"
+    omschrijving: "Gebrek aan samenhang en regie, ook tussen lidstaten, leidt tot onderbenutte capaciteit, trage besluitvorming en minder schaalvoordeel."
+    domein: overkoepelend
+    matchbaar: true
+    mechanisme: [organization]
+    niveau: [EU, NL]
+    getroffen_actoren: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen getroffen actoren."}
+    belemmerde_activiteit:
+      - "besluitvorming"
+      - "benutten van bestaande capaciteit"
+      - "schaalvoordeel behalen"
+    getroffen_fase: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen fase."}
+    herkenning:
+      - "gebrek aan regie"
+      - "versnipperd beleid"
+      - "geen nationale biotechstrategie"
+      - "afstemming tussen lidstaten"
+      - "één loket voor biotech"
+      - "fragmented governance"
+      - "lack of coordination"
+      - "national biotech strategy"
+      - "one-stop shop"
+    geen_bewijs:
+      - "Een nieuwe samenwerking of intentieverklaring alleen bewijst geen betere regie."
+      - "Versnippering van subsidieregelingen alleen is geen gebrek aan beleidsregie."
+    ja_als: "De bron meldt dat samenhang of regie in biotechbeleid ontbreekt, ook tussen landen, of dat die regie verandert."
+    nee_als: "De bron noemt beleid of samenwerking zonder gebrek aan samenhang of regie."
+    grensgevallen:
+      - situatie: "Drie ministeries geven tegenstrijdige signalen over een biotechcampus. Het besluit loopt een jaar vertraging op."
+        antwoord: ja
+        waarom: "Gebrek aan samenhang vertraagt de besluitvorming."
+      - situatie: "Nederland en Duitsland stemmen hun biotechstrategie af en delen testcapaciteit."
+        antwoord: ja
+        waarom: "De regie tussen landen verandert."
+      - situatie: "Een bedrijf vindt het lastig om drie subsidies te combineren."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar dit gaat over versnipperde financiering, niet over beleidsregie."
+      - situatie: "Vijf bedrijven sluiten een samenwerkingsovereenkomst."
+        antwoord: nee
+        waarom: "De bron noemt samenwerking zonder gebrek aan regie."
+    verergert_als:
+      - "Beleidsterreinen of landen werken langs elkaar heen of spreken elkaar tegen."
+      - "Besluiten over biotech lopen vertraging op door gebrek aan regie."
+    verbetert_als:
+      - "Er komt een gezamenlijke strategie, regie of één loket voor biotech."
+      - "Lidstaten of ministeries stemmen beleid of capaciteit op elkaar af."
+    instrumenten: []
+    transitie: [SYS-02, PR-06]
+    mogelijke_rvo_rol: "RVO kent het ecosysteem vanuit zijn rollen bij regelingen, fondsen en internationalisering. RVO heeft sectorkennis, overzichten van Seed Capital-fondsen en data over aanvragers, toekenningen en bedragen."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 4"
+      passage: "Versnipperde governance & coördinatie: gebrek aan samenhang en regie (ook tussen lidstaten) leidt tot onderbenutte capaciteit, trage besluitvorming en minder schaalvoordeel.\n\nRVO kent het ecosysteem goed vanuit de rollen die RVO heeft (regelingen, fondsen, internationalisering)\n\nSector- en marktkennis (internationalisering): RVO publiceertsectorpagina’s en e markt-/ecosysteemrapportenvoorLife Sciences & Health\n\nRVO onderhoudt actuele overzichten van Seed Capital fondsen binnen LSH (en breder) en verwijst ondernemers door naar fondsen\n\nVoor regelingen die RVO uitvoert heeft RVO data over: aanvragers, toekenningen, bedragen"
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De rolopties voor RVO staan los van de omschrijving van het knelpunt."
+      - "De seed noemt ook samenhang tussen beleidsterreinen. De slide noemt alleen samenhang en regie, ook tussen lidstaten."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [naam, belemmerde_activiteit, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KO6
+    naam: "Europa hangt voor kritieke ingrediënten af van landen buiten Europa"
+    omschrijving: "Voor kritieke ingrediënten, zoals vitamines uit witte biotechnologie, is Europa grotendeels afhankelijk van landen buiten Europa, vooral China. Die eenzijdige afhankelijkheid maakt voedselzekerheid kwetsbaar."
+    domein: overkoepelend
+    matchbaar: true
+    mechanisme: [market, physical]
+    niveau: [EU, internationaal]
+    getroffen_actoren:
+      - "producenten van voedsel en diervoer"
+      - "fermentatiebedrijven"
+    belemmerde_activiteit:
+      - "kritieke ingrediënten zeker inkopen"
+      - "productie van ingrediënten in Europa opbouwen"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "afhankelijk van China"
+      - "importafhankelijkheid"
+      - "strategische autonomie"
+      - "kritieke ingrediënten"
+      - "vitamineproductie"
+      - "leveringszekerheid"
+      - "supply chain dependence"
+      - "critical ingredients"
+      - "strategic autonomy"
+    geen_bewijs:
+      - "Een nieuwe fabriek in Europa alleen bewijst geen kleinere afhankelijkheid. De bron moet de afhankelijkheid noemen."
+      - "Import van een grondstof zonder genoemde afhankelijkheid of verstoring is geen bewijs."
+    ja_als: "De bron meldt dat Europa of Nederland voor een kritiek ingrediënt afhangt van een land buiten Europa, of dat die afhankelijkheid groter of kleiner wordt."
+    nee_als: "De bron noemt import of productie van een ingrediënt, maar zegt niets over afhankelijkheid, verstoring of leveringszekerheid."
+    grensgevallen:
+      - situatie: "Een Europees bedrijf bouwt een fabriek voor vitamine B12 via fermentatie, om minder af te hangen van China."
+        antwoord: ja
+        waarom: "De bron noemt de afhankelijkheid, en die wordt kleiner."
+      - situatie: "China beperkt de export van een vitamine. Europese voerfabrikanten krijgen tekorten."
+        antwoord: ja
+        waarom: "Een verstoring maakt de afhankelijkheid zichtbaar."
+      - situatie: "Een Nederlands bedrijf opent een fermentatiefabriek voor eiwit."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen afhankelijkheid van een land buiten Europa."
+    verergert_als:
+      - "Productie van kritieke ingrediënten verdwijnt uit Europa of concentreert zich verder buiten Europa."
+      - "Een land buiten Europa beperkt de export van kritieke ingrediënten."
+    verbetert_als:
+      - "Er komt productie van kritieke ingrediënten in Europa bij, bijvoorbeeld via fermentatie."
+      - "Europa spreidt de inkoop van kritieke ingrediënten over meer landen."
+    instrumenten: []
+    transitie: [VT-ZEKERHEID, SYS-03]
+    mogelijke_rvo_rol: {value_state: UNKNOWN, noot: "De bron noemt geen rol voor RVO."}
+    bron:
+      document: rapport-wennink
+      plek: "p. 27 en 28"
+      passage: "Juist in deze gebieden maken eenzijdige afhankelijkheden ons kwetsbaar, omdat ze onze zeggenschap over essentiële onderdelen van de economie en samenleving beperken.\n\nOp het gebied van industriële, ofwel ‘witte’, biotechnologie is Europa voor bepaalde kritieke ingrediënten, zoals vitamines, grotendeels afhankelijk van China."
+    peildatum: 2026-11-12
+    onbekendheden:
+      - "Eigen voorstel. Dit knelpunt staat niet in de RVO-presentatie. Het wacht op akkoord van productontwerper."
+      - "De bron noemt vitamines als voorbeeld. Welke andere ingrediënten kritiek zijn, is onbekend."
+    herkomst:
+      bron: [bron]
+      voorstel_agent: [naam, omschrijving, domein, matchbaar, mechanisme, niveau, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, instrumenten, transitie, peildatum, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Eigen voorstel (herkomst voorstel_agent), uit Rapport Wennink p. 27 en 28. Wacht op akkoord van productontwerper."
+  - id: KG1
+    naam: "Trage en complexe vergunningprocedures belemmeren toepassing van nieuwe teelttechnieken"
+    omschrijving: "Nieuwe teelttechnieken en biotechnologisch veredelde plantenrassen vragen vaak vergunningen. Lokale omgevings- en milieuregels beïnvloeden die vergunningen. Dit vertraagt innovaties en beperkt de schaalbaarheid."
+    domein: groen_overig
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [regionaal]
+    getroffen_actoren: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen getroffen actoren."}
+    belemmerde_activiteit:
+      - "toepassen van nieuwe teelttechnieken"
+      - "toepassen van biotechnologisch veredelde plantenrassen"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "vergunning voor een veldproef"
+      - "omgevingsvergunning"
+      - "ggo-vergunning"
+      - "nieuwe genomische technieken"
+      - "uitzetten van biologische bestrijders"
+      - "field trial permit"
+      - "gene-edited crop"
+      - "new genomic techniques"
+      - "NGT"
+      - "GMO regulation"
+    geen_bewijs:
+      - "Een nieuw ras of een nieuwe techniek alleen bewijst geen vergunningprobleem."
+      - "Een verleende vergunning zonder vertraging is geen bewijs."
+    ja_als: "De bron meldt dat een vergunning nieuwe teelttechnieken of biotechnologisch veredelde rassen vertraagt, of dat de vergunningprocedure verandert."
+    nee_als: "De bron noemt een nieuwe teelttechniek of een nieuw plantenras, zonder vergunning die de toepassing vertraagt of beperkt."
+    grensgevallen:
+      - situatie: "Een teler krijgt pas na een jaar een omgevingsvergunning om een nieuwe biologische bestrijder uit te zetten."
+        antwoord: ja
+        waarom: "Een lokale vergunning vertraagt de toepassing van een nieuwe teelttechniek."
+      - situatie: "Een zaadbedrijf presenteert een tomatenras dat beter tegen droogte kan."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen vergunning of vertraging."
+      - situatie: "Het kabinet versnelt de vergunningen voor veldproeven met nieuwe genomische technieken."
+        antwoord: ja
+        waarom: "De vergunningprocedure wordt sneller."
+      - situatie: "Een kweekvleesbedrijf wacht op toelating als Novel Food."
+        antwoord: nee
+        waarom: "Dit is toelating van voedsel, geen teelttechniek of plantenras."
+    verergert_als:
+      - "Een vergunning voor een teelttechniek of veredeld ras duurt langer of wordt geweigerd."
+      - "Lokale omgevings- of milieuregels worden strenger voor nieuwe teelttechnieken."
+    verbetert_als:
+      - "Een vergunningplicht voor nieuwe teelttechnieken of veredelde rassen vervalt of wordt eenvoudiger."
+      - "Nederland of de EU vereenvoudigt of versnelt regels voor biotechnologie met ggo's."
+    instrumenten: []
+    transitie: [SYS-02]
+    mogelijke_rvo_rol: "RVO heeft ervaring als uitvoerder binnen de Omgevingswet. Dat biedt een optie voor een uitvoeringsrol bij bepaalde biotechtoepassingen. Dit kan alleen als wet- en regelgeving RVO die rol expliciet toedeelt."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 7"
+      passage: "Implementatie van nieuwe teelttechnieken of biotechnologisch veredelde plantenrassen vraagt vaak nieuwe vergunningen die sterk door lokale omgevings- en milieuregels worden beïnvloed. Dit vertraagt innovaties en beperkt schaalbaarheid.\n\nNL is zelf bezig met verbeteren, versnellen en vereenvoudigen van beleid en regelgeving rond biotechnologie met ggo’s\n\nRVO heeft ervaring als uitvoerder binnen de omgevingswet (bijvoorbeeld omgevingsvergunning voor het uitzetten van bepaalde biologische bestrijders). Dit biedt een optie voor een mogelijke uitvoeringsrol bij bepaalde biotechnologische toepassingen, maar alleen als wet- en regelgeving RVO die rol expliciet toedeelt."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De bron zegt dat deze vergunningen vaak nodig zijn, niet altijd."
+      - "Een uitvoeringsrol voor RVO geldt alleen als wet- en regelgeving die rol expliciet toedeelt."
+      - "De bron noemt lokale regels. Of ook EU- en nationale ggo-regels onder dit knelpunt vallen, beoordeelt de specialist."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [naam, omschrijving, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [domein, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KG2
+    naam: "Lange toelatingsprocedures en hoge kosten belemmeren markttoegang van nieuwe voedingsmiddelen"
+    omschrijving: "Novel Food-procedures remmen de opschaling van nieuwe eiwitten, fermentatie en kweekvlees. EFSA mikt op negen maanden bij complete dossiers. Een empirische analyse toont dat het in de praktijk vaak veel langer duurt, gemiddeld 2,56 ± 1,19 jaar. Startups geven aan dat de route door de lange duur en vooral de hoge kosten niet haalbaar is. Zij lopen daardoor investeringen mis of wijken uit naar bijvoorbeeld de VS of Singapore."
+    domein: voedsel
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [EU]
+    getroffen_actoren:
+      - "startups met nieuwe eiwitten, fermentatie of kweekvlees"
+    belemmerde_activiteit:
+      - "Novel Food-toelating verkrijgen"
+      - "op de EU-markt komen"
+      - "investeringen aantrekken"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "Novel Food-dossier"
+      - "wachten op EFSA"
+      - "toelating eerder buiten de EU"
+      - "dossierkosten"
+      - "novel food approval"
+      - "EFSA opinion"
+      - "regulatory approval Singapore"
+      - "FDA no questions letter"
+      - "cultivated meat approval"
+      - "precision fermentation approval"
+    geen_bewijs:
+      - "Een ingediend dossier alleen bewijst geen vertraging."
+      - "Een toelating buiten de EU alleen bewijst geen uitwijken door de EU-procedure."
+      - "De EFSA-termijn van negen maanden zegt niets over de feitelijke doorlooptijd."
+    ja_als: "De bron meldt dat een Novel Food-toelating lang duurt of veel kost, of dat die duur of kosten veranderen."
+    nee_als: "De bron noemt alleen een aanvraag of toelating, zonder duur of kosten van de EU-procedure."
+    grensgevallen:
+      - situatie: "Een precisiefermentatiebedrijf wacht al drie jaar op een oordeel van EFSA."
+        antwoord: ja
+        waarom: "De toelating duurt lang."
+      - situatie: "Een kweekvleesbedrijf krijgt toelating in Singapore. De bron noemt de EU niet."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar uitwijken door de EU-procedure blijkt niet uit de bron."
+      - situatie: "Een startup kiest de VS als eerste markt, omdat de EU-toelating te duur is."
+        antwoord: ja
+        waarom: "Hoge kosten van de EU-procedure leiden tot uitwijken."
+      - situatie: "Een bedrijf dient een Novel Food-dossier in bij EFSA."
+        antwoord: nee
+        waarom: "De bron noemt geen duur of kosten."
+      - situatie: "De Europese Commissie stelt voor de beoordeling van nieuwe voedingsmiddelen te versnellen."
+        antwoord: ja
+        waarom: "De duur verandert. Het is nog een voorstel."
+    verergert_als:
+      - "Novel Food-toelatingen duren langer."
+      - "De kosten van een Novel Food-dossier stijgen."
+      - "Meer bedrijven wijken uit naar landen buiten de EU."
+    verbetert_als:
+      - "Novel Food-toelatingen duren korter."
+      - "De kosten van een Novel Food-dossier dalen, bijvoorbeeld door steun of begeleiding."
+    instrumenten: []
+    transitie: [VT-EIWIT, BM-01, SYS-02]
+    mogelijke_rvo_rol: {value_state: UNKNOWN, noot: "De seed noemt de RVO-rol onbekend. De bron koppelt geen RVO-rol expliciet aan Novel Food."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 7"
+      passage: "Novel Foods-procedures vormen een opschalingsrem voor nieuwe eiwitten/fermentatie/kweekvlees: EFSA mikt op 9 maanden bij complete dossiers, maar empirische analyse laat zien dat de doorlooptijd in de praktijk vaak veel langer is (gemiddeld 2.56\u2009±\u20091.19 years). Startups geven aan dat huidige opzet door deze lange doorlooptijd maar vooral ook de bijkomende zeer hoge kosten voor hen niet haalbaar is waardoor zij investering mislopen en/of moeten uitwijken naar VS, Singapore etc."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De cijfers op de slide, negen maanden en 2,56 ± 1,19 jaar, zijn niet extern gevalideerd."
+      - "Uit de slide blijkt niet of beide cijfers precies hetzelfde traject meten."
+    herkomst:
+      bron: [omschrijving, bron]
+      kaart: [naam, matchbaar, mechanisme, niveau, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [domein, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KG3
+    naam: "Complexe en onvoldoende passende toelatingsregels belemmeren nieuwe voedselproducten"
+    omschrijving: "De Europese Novel Food-regelgeving en vergunningprocedures zijn te ingewikkeld of onvoldoende toegesneden op producten zoals kweekvlees en nieuwe fermentatietoepassingen."
+    domein: voedsel
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [EU]
+    getroffen_actoren: {value_state: NOT_SPECIFIED, noot: "De bron noemt producten, geen actoren."}
+    belemmerde_activiteit:
+      - "toelating van nieuwe voedselproducten"
+    getroffen_fase: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen fase."}
+    herkenning:
+      - "regels passen niet bij kweekvlees"
+      - "onduidelijk welke regels gelden"
+      - "EFSA-richtsnoeren"
+      - "datavereisten"
+      - "Novel Food-verordening"
+      - "not fit for purpose"
+      - "outdated regulatory framework"
+      - "EFSA guidance"
+      - "data requirements"
+    geen_bewijs:
+      - "Een lange doorlooptijd alleen zegt niets over de opzet van de regels."
+      - "Een goedgekeurd dossier alleen bewijst niet dat de regels passen."
+    ja_als: "De bron meldt dat Novel Food-regels te ingewikkeld zijn of niet passen bij nieuwe producten, of dat zij veranderen."
+    nee_als: "De bron zegt niets over de inhoud of opzet van de regels, alleen over duur, kosten of een besluit."
+    grensgevallen:
+      - situatie: "Kweekvleesproducenten zeggen dat de EFSA-datavereisten passen bij gewone ingrediënten, maar niet bij celkweek."
+        antwoord: ja
+        waarom: "De regels passen niet bij het nieuwe product."
+      - situatie: "Een bedrijf meldt dat zijn Novel Food-procedure drie jaar duurde."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt alleen de duur, niet de opzet van de regels."
+      - situatie: "De Europese Commissie past de Novel Food-richtsnoeren aan voor producten uit precisiefermentatie."
+        antwoord: ja
+        waarom: "De regels veranderen voor nieuwe producten."
+      - situatie: "Een bedrijf weet niet of zijn fermentatie-eiwit onder de Novel Food-regels of de ggo-regels valt."
+        antwoord: ja
+        waarom: "De regels zijn te ingewikkeld voor het nieuwe product."
+    verergert_als:
+      - "Er komen eisen bij die niet passen bij nieuwe voedselproducten."
+      - "De indeling van nieuwe producten onder de regels wordt onduidelijker."
+    verbetert_als:
+      - "Regels of richtsnoeren worden aangepast aan producten zoals kweekvlees of fermentatie-eiwit."
+      - "Er komt een eenvoudigere of duidelijkere route voor nieuwe voedselproducten."
+    instrumenten: []
+    transitie: [VT-EIWIT, BM-01, SYS-02]
+    mogelijke_rvo_rol: "Geen of onduidelijke rol voor RVO."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 7"
+      passage: "De Europese Novel food-regelgeving en vergunningprocedures zijn te ingewikkeld of niet toegesneden op nieuwe producten, zoals kweekvlees of andere fermentatietechnieken.\n\nGeen of onduidelijke rol voor RVO."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "KG2 en KG3 komen van dezelfde slide. Het zijn geen los van elkaar bewezen oorzaken."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [naam, omschrijving, matchbaar, mechanisme, niveau, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [domein, belemmerde_activiteit, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KG4
+    naam: "Hoge aanvangsinvesteringen en onzekere businesscases bemoeilijken opschaling"
+    omschrijving: "Grote bioprocessingfabrieken vragen hoge initiële investeringen. Businesscases zijn vaak nog onzeker door onvolwassen markten en technologie. Kweekvlees en precisiefermentatie zitten grotendeels nog in de pilot- of precommerciële fase."
+    domein: voedsel
+    matchbaar: true
+    mechanisme: [money]
+    niveau: {value_state: UNKNOWN, noot: "De seed geeft het niveau als onbekend."}
+    getroffen_actoren:
+      - "bedrijven in kweekvlees en precisiefermentatie"
+    belemmerde_activiteit:
+      - "bouw van grote bioprocessingfabrieken"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "bouw van fabriek uitgesteld"
+      - "kostprijs te hoog"
+      - "fermentatiecapaciteit"
+      - "bioreactorcapaciteit"
+      - "CAPEX"
+      - "commercial-scale facility"
+      - "unit economics"
+      - "plant construction paused"
+      - "CDMO"
+    geen_bewijs:
+      - "Een aangekondigde fabriek of investering alleen bewijst geen knelpunt."
+      - "Een financieringsronde zonder genoemde fabriekskosten of businesscase is geen bewijs."
+    ja_als: "De bron meldt dat hoge investeringen of een onzekere businesscase fabrieken voor nieuw voedsel remmen, of dat dit verandert."
+    nee_als: "De bron noemt een investering of nieuwe fabriek, zonder hoge kosten, onzekere businesscase of uitstel."
+    grensgevallen:
+      - situatie: "Een kweekvleesbedrijf stelt de bouw van zijn fabriek uit, omdat de kostprijs nog te hoog is."
+        antwoord: ja
+        waarom: "Een onzekere businesscase remt de bouw."
+      - situatie: "Een precisiefermentatiebedrijf opent een fabriek van 100 miljoen euro."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen remmende kosten of onzekerheid."
+      - situatie: "Een contractproducent biedt gedeelde fermentatiecapaciteit aan, zodat startups geen eigen fabriek hoeven te bouwen."
+        antwoord: ja
+        waarom: "De investeringsdrempel verandert."
+      - situatie: "Een chemiebedrijf stelt een bioraffinaderij uit door hoge kosten."
+        antwoord: nee
+        waarom: "Dit gaat niet over voedselproductie."
+    verergert_als:
+      - "Investeringen in fabrieken voor nieuw voedsel worden uitgesteld of geschrapt."
+      - "De verwachte kosten van zo'n fabriek stijgen."
+      - "De afzet of de kostprijs wordt onzekerder."
+    verbetert_als:
+      - "Er komt gedeelde of gehuurde productiecapaciteit beschikbaar."
+      - "De kostprijs daalt of afnemers geven afnamezekerheid."
+      - "Er komt publiek of privaat kapitaal voor de bouw van zulke fabrieken."
+    instrumenten: []
+    transitie: [VT-EIWIT, SYS-03]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol voor RVO bij dit knelpunt."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 7"
+      passage: "Knelpunten bij opschaling. De technologieën voor kweekvlees en precisiefermentatie bevinden zich voor het overgrote deel nog in een pilot dan wel pre-commerciële fase. Opschaling brengt verschillende uitdagingen en risico’s met zich mee\n\nGrote bioprocessing-fabrieken vragen hoge initiële investeringen, terwijl businesscases vaak nog onzeker zijn door onvolwassen markten en technologie"
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De fasebeschrijving komt uit de presentatie. Zij is niet getoetst als actuele toestand van iedere onderneming."
+    herkomst:
+      bron: [bron]
+      kaart: [naam, omschrijving, matchbaar, mechanisme, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [domein, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KG5
+    naam: "Benodigde flexibiliteit voor productvariatie bemoeilijkt technische opschaling"
+    omschrijving: "Opschaling van voedselproductie moet rekening houden met variatie in smaak, vorm en presentatie. De noodzakelijke flexibiliteit is daarbij een technische uitdaging."
+    domein: voedsel
+    matchbaar: true
+    mechanisme: [knowledge]
+    niveau: {value_state: UNKNOWN, noot: "De seed geeft het niveau als onbekend."}
+    getroffen_actoren: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen getroffen actoren."}
+    belemmerde_activiteit:
+      - "technische opschaling van voedselproductie"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "smaak of structuur verandert bij opschaling"
+      - "constante productkwaliteit"
+      - "flexibele productielijn"
+      - "texturering"
+      - "scale-up challenges"
+      - "batch-to-batch variation"
+      - "product consistency"
+      - "multi-product facility"
+    geen_bewijs:
+      - "Een nieuw product of een nieuwe smaak alleen bewijst geen opschalingsprobleem."
+      - "Een opschalingsprobleem zonder genoemde productvariatie is geen bewijs."
+    ja_als: "De bron meldt dat variatie in smaak of vorm de opschaling van nieuw voedsel technisch bemoeilijkt, of dat dit verandert."
+    nee_als: "De bron noemt opschaling of een productvariant, zonder technische moeite met variatie in het product."
+    grensgevallen:
+      - situatie: "Een kweekvleesbedrijf meldt dat de structuur van zijn product verandert in grotere bioreactoren."
+        antwoord: ja
+        waarom: "Productvariatie maakt opschaling technisch lastig."
+      - situatie: "Een fermentatiebedrijf brengt een nieuwe smaak van zijn zuivelvervanger uit."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar een nieuwe variant is geen opschalingsprobleem."
+      - situatie: "Een bedrijf bouwt een productielijn die snel wisselt tussen verschillende vleesvervangers."
+        antwoord: ja
+        waarom: "Dit is een oplossing voor flexibiliteit bij opschaling."
+      - situatie: "Een producent van bioplastic heeft moeite met constante kwaliteit bij opschaling."
+        antwoord: nee
+        waarom: "Dit is geen voedselproduct."
+    verergert_als:
+      - "Opschaling lukt later of niet door variatie in het product."
+      - "Afnemers vragen meer productvarianten dan de productie aankan."
+    verbetert_als:
+      - "Een technologie of productielijn maakt wisselen tussen productvarianten makkelijker."
+      - "Bedrijven delen kennis of faciliteiten om productvariatie bij opschaling op te vangen."
+    instrumenten: []
+    transitie: [VT-EIWIT, SYS-03]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol voor RVO bij dit knelpunt."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 7"
+      passage: "Knelpunten bij opschaling. De technologieën voor kweekvlees en precisiefermentatie bevinden zich voor het overgrote deel nog in een pilot dan wel pre-commerciële fase. Opschaling brengt verschillende uitdagingen en risico’s met zich mee\n\nTechnische uitdagingen bij opschaling zoals noodzakelijke flexibiliteit voor variatie in producten: anders dan bij biochemie/biomaterialen zijn voedingsproducten onderhevig aan variabel in smaak, vorm, presentatie etc."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De bron stelt niet dat de technologie deze flexibiliteit nog niet biedt."
+    herkomst:
+      bron: [bron]
+      kaart: [naam, omschrijving, matchbaar, mechanisme, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [domein, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KG6
+    naam: "Gebrekkige ketenaansluiting en achterblijvende marktacceptatie belemmeren opschaling"
+    omschrijving: "Opschaling vraagt aansluiting op bestaande voedselketens. Afzetkanalen, consumentenvertrouwen en prijsniveaus moeten gelijke tred houden met de productiegroei. Gebeurt dat niet, dan belemmert dit de opschaling."
+    domein: voedsel
+    matchbaar: true
+    mechanisme: [market]
+    niveau: {value_state: UNKNOWN, noot: "De seed geeft het niveau als onbekend."}
+    getroffen_actoren: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen getroffen actoren."}
+    belemmerde_activiteit:
+      - "aansluiten op bestaande voedselketens"
+      - "afzet vinden voor nieuw voedsel"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "consumentenvertrouwen"
+      - "uit het schap gehaald"
+      - "verkoop valt tegen"
+      - "prijspariteit"
+      - "afnemer gevonden"
+      - "consumer acceptance"
+      - "retail listing"
+      - "price parity"
+      - "weak demand"
+      - "offtake agreement"
+    geen_bewijs:
+      - "Een productlancering of nieuw verkooppunt alleen bewijst geen marktacceptatie."
+      - "Belangstelling in een enquête bewijst geen feitelijke aankoop."
+    ja_als: "De bron meldt dat afzet, vertrouwen of een passende prijs ontbreekt voor nieuw voedsel uit biotech, of dat dit verandert."
+    nee_als: "De bron meldt alleen een lancering of verkoopstart, zonder iets over afzet, vertrouwen of prijs."
+    grensgevallen:
+      - situatie: "Een kweekvleesbedrijf vindt na toelating geen afnemers in de horeca door de hoge prijs."
+        antwoord: ja
+        waarom: "Afzet en prijs blijven achter."
+      - situatie: "Een ijsje met eiwit uit precisiefermentatie ligt vanaf deze maand in de supermarkt."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar een lancering zegt niets over achterblijvende afzet."
+      - situatie: "Onderzoek toont dat het vertrouwen van consumenten in kweekvlees daalt."
+        antwoord: ja
+        waarom: "Het consumentenvertrouwen verandert."
+      - situatie: "Een supermarkt haalt plantaardige burgers uit het schap door lage verkoop."
+        antwoord: nee
+        waarom: "Plantaardig voedsel zonder biotech valt buiten dit knelpunt."
+    verergert_als:
+      - "Afzet van nieuw voedsel uit biotech daalt of blijft achter bij de productie."
+      - "Het vertrouwen van consumenten in deze producten daalt."
+      - "Het prijsverschil met gangbare producten wordt groter."
+    verbetert_als:
+      - "Afnemers sluiten afnamecontracten of nemen de producten op in hun assortiment."
+      - "Het prijsverschil met gangbare producten wordt kleiner."
+      - "Het vertrouwen van consumenten neemt aantoonbaar toe."
+    instrumenten: []
+    transitie: [VT-EIWIT, SYS-01, PR-12]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol voor RVO bij dit knelpunt."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 7"
+      passage: "Knelpunten bij opschaling. De technologieën voor kweekvlees en precisiefermentatie bevinden zich voor het overgrote deel nog in een pilot dan wel pre-commerciële fase. Opschaling brengt verschillende uitdagingen en risico’s met zich mee\n\nIntegratie in bestaande voedselketens en markacceptatie. Opschaling is pas zinvol als afzetkanalen, consumentenvertrouwen en prijsniveaus gelijke tred houden met de productiegroei."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De naam maakt het knelpunt expliciet. De bron noemt vooral randvoorwaarden."
+      - "De bron geeft geen omvang van een feitelijk tekort aan afzet of acceptatie."
+    herkomst:
+      bron: [bron]
+      kaart: [naam, omschrijving, matchbaar, mechanisme, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [domein, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW1
+    naam: "Lange vergunning- en autorisatieprocedures vertragen bioraffinage en biomanufacturing"
+    omschrijving: "Vergunning- en autorisatieprocedures voor bioraffinage en biomanufacturing kunnen lang duren. Het gaat om bouwvergunningen en risicoanalyses."
+    domein: wit
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [NL]
+    getroffen_actoren:
+      - "bedrijven in bioraffinage en biomanufacturing"
+    belemmerde_activiteit:
+      - "bouwvergunning verkrijgen"
+      - "autorisatie na een risicoanalyse verkrijgen"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "omgevingsvergunning"
+      - "bouwvergunning"
+      - "vergunning laat op zich wachten"
+      - "bezwaar en beroep"
+      - "risicoanalyse"
+      - "permit delay"
+      - "permitting process"
+      - "environmental permit"
+      - "planning permission"
+    geen_bewijs:
+      - "Een verleende vergunning zonder genoemde duur of vertraging is geen bewijs."
+      - "Vertraging door techniek of financiering valt niet onder dit knelpunt."
+    ja_als: "De bron meldt dat een vergunning- of autorisatieprocedure een bioraffinaderij of biomanufacturinglocatie vertraagt, of dat die procedure verandert."
+    nee_als: "De bron noemt een nieuwe of geplande fabriek, zonder duur of vertraging van een vergunningprocedure."
+    grensgevallen:
+      - situatie: "De bouw van een fermentatiefabriek loopt een jaar vertraging op, omdat de omgevingsvergunning uitblijft."
+        antwoord: ja
+        waarom: "Een vergunningprocedure vertraagt de bouw."
+      - situatie: "Een bedrijf kondigt een bioraffinaderij aan in een havengebied."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen vergunningprobleem."
+      - situatie: "Een provincie belooft vergunningen voor biobased fabrieken binnen zes maanden af te handelen."
+        antwoord: ja
+        waarom: "De procedure verandert."
+      - situatie: "Een biomanufacturingproject stopt omdat investeerders afhaken."
+        antwoord: nee
+        waarom: "Dit gaat over financiering, niet over een vergunning."
+    verergert_als:
+      - "Vergunningprocedures voor bioraffinage of biomanufacturing duren langer."
+      - "Er komen extra eisen of risicoanalyses bij voor deze installaties."
+    verbetert_als:
+      - "Vergunningprocedures voor deze installaties worden korter of eenvoudiger."
+      - "Een overheid geeft voorrang aan vergunningen voor biobased productie."
+    instrumenten: []
+    transitie: [SYS-02]
+    mogelijke_rvo_rol: "Geen of onduidelijke rol voor RVO."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Lange vergunning- en autorisatieprocedures voor biorefineries/biomanufacturing: (bouwvergunningen, risico-analyses) kunnen langdurig zijn.\n\nGeen of onduidelijke rol voor RVO."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "De bron zegt dat deze procedures lang kunnen duren, niet dat zij altijd lang duren."
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW2
+    naam: "De stikstofimpasse en traag beschikbare utilities houden projecten tegen"
+    omschrijving: "De stikstofimpasse is een dealbreaker voor de voortgang van projecten. Utilities zoals elektriciteit en water komen traag beschikbaar."
+    domein: wit
+    matchbaar: true
+    mechanisme: [physical]
+    niveau: [NL]
+    getroffen_actoren: {value_state: NOT_SPECIFIED, noot: "De bron noemt projecten, geen actoren."}
+    belemmerde_activiteit:
+      - "voortgang van projecten"
+      - "aansluiting op elektriciteit en water"
+    getroffen_fase: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen fase."}
+    herkenning:
+      - "stikstofruimte"
+      - "stikstofvergunning"
+      - "netcongestie"
+      - "wachtlijst voor een netaansluiting"
+      - "wateraansluiting"
+      - "nitrogen deposition"
+      - "Natura 2000"
+      - "grid congestion"
+      - "grid connection"
+    geen_bewijs:
+      - "Algemeen nieuws over stikstofbeleid zonder biotechproject is geen bewijs."
+      - "Een hoge energieprijs is geen trage levering van stroom."
+    ja_als: "De bron meldt dat stikstofregels of trage levering van stroom of water een biotechproject vertragen, of dat dit verandert."
+    nee_als: "De bron noemt stikstof, stroom of water, zonder dat een biotechproject daardoor vertraagt."
+    grensgevallen:
+      - situatie: "Een fermentatiebedrijf kan niet uitbreiden, omdat de netbeheerder pas over drie jaar een zwaardere aansluiting levert."
+        antwoord: ja
+        waarom: "Trage levering van stroom houdt een project tegen."
+      - situatie: "Het kabinet presenteert een nieuw stikstofplan voor de landbouw."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen biotechproject."
+      - situatie: "Een bioraffinaderij krijgt geen vergunning door stikstofdepositie op een Natura 2000-gebied."
+        antwoord: ja
+        waarom: "Stikstofregels houden een project tegen."
+      - situatie: "Een biotechbedrijf klaagt over de hoge stroomprijs."
+        antwoord: nee
+        waarom: "Dit gaat over prijs, niet over trage beschikbaarheid."
+    verergert_als:
+      - "Wachttijden voor een aansluiting op stroom of water worden langer."
+      - "Stikstofregels houden meer biotechprojecten tegen."
+    verbetert_als:
+      - "Netbeheerders of waterbedrijven leveren sneller aansluitingen."
+      - "Biotechprojecten krijgen stikstofruimte of een vrijstelling."
+    instrumenten: []
+    transitie: [SYS-02, SYS-03]
+    mogelijke_rvo_rol: "Geen of onduidelijke rol voor RVO."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Stikstofimpasse is dealbreaker voor voortgang projecten en  traag beschikbaar komen van utilities als elektriciteit en water\n\nGeen of onduidelijke rol voor RVO."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+      - "De seed geeft mechanisme 'fysiek'. De stikstofimpasse is ook een kwestie van regels."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [naam, belemmerde_activiteit, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW3
+    naam: "Er is te weinig duurzame en beschikbare biomassa om op te schalen"
+    omschrijving: "Bedrijven vinden moeilijk genoeg duurzame grondstoffen om van fossiel naar hernieuwbaar op te schalen. EU-biobased bedrijven leunen op import. De verwachte vraag naar duurzame biomassa overstijgt het aanbod, met een fors tekort richting 2050. Het knelpunt is een tekort aan duurzame en beschikbare biomassa, niet aan biomassa in het algemeen. Veel scenario's verwachten schaarste en concurrentie tussen toepassingen."
+    domein: wit
+    matchbaar: true
+    mechanisme: [physical]
+    niveau: [EU]
+    getroffen_actoren:
+      - "biobased bedrijven"
+    belemmerde_activiteit:
+      - "duurzame grondstoffen inkopen"
+      - "overstappen van fossiele naar hernieuwbare grondstoffen"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "tekort aan biomassa"
+      - "grondstoffen schaars"
+      - "afhankelijk van import"
+      - "concurrentie om biomassa"
+      - "biomass shortage"
+      - "feedstock availability"
+      - "sustainable biomass"
+      - "feedstock supply"
+      - "competition for biomass"
+    geen_bewijs:
+      - "Een leveringscontract voor biomassa alleen bewijst geen tekort."
+      - "Een regel die een grondstof uitsluit, is geen tekort in het aanbod."
+    ja_als: "De bron meldt dat biobased bedrijven te weinig duurzame biomassa kunnen krijgen, of dat aanbod of vraag daarvan verandert."
+    nee_als: "De bron noemt biomassa of grondstoffen, zonder tekort, schaarste of concurrentie om duurzame biomassa."
+    grensgevallen:
+      - situatie: "Een bioraffinaderij draait op halve capaciteit, omdat er te weinig duurzaam hout is."
+        antwoord: ja
+        waarom: "Een tekort aan duurzame biomassa remt de productie."
+      - situatie: "Een biobased bedrijf sluit een contract voor de levering van suikerbieten."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar een leveringscontract zegt niets over een tekort."
+      - situatie: "Een studie verwacht dat de vraag naar biomassa in 2050 het duurzame aanbod in de EU ver overstijgt."
+        antwoord: ja
+        waarom: "De bron verwacht schaarste aan duurzame biomassa."
+      - situatie: "Een bedrijf mag bepaalde suikers niet gebruiken door duurzaamheidseisen."
+        antwoord: nee
+        waarom: "Een regel sluit de grondstof uit. Dat is geen tekort in het aanbod."
+    verergert_als:
+      - "De vraag naar duurzame biomassa stijgt sneller dan het aanbod."
+      - "Import van duurzame biomassa wordt moeilijker of duurder."
+    verbetert_als:
+      - "Er komt meer duurzame biomassa beschikbaar, bijvoorbeeld uit reststromen of nieuwe teelt."
+      - "Minder dierlijke consumptie maakt land en gewasstromen vrij."
+    instrumenten: []
+    transitie: [PR-03]
+    mogelijke_rvo_rol: "Geen of onduidelijke rol voor RVO."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Waardeketenknelpunten rond duurzame feedstock: bedrijven hebben moeite voldoende duurzame grondstoffen te vinden om van fossiel naar hernieuwbaar op te schalen. EU bio-based bedrijven leunen op import en de verwachte vraag naar duurzame biomassa overstijgt het aanbod (fors tekort richting 2050).\n\nHierbij de volgende nuance: Het knelpunt is niet zozeer geen biomassa, maar een tekort aan duurzaam en beschikbare biomassa. Een verschuiving naar minder dierlijke consumptie kan land en gewasstromen vrijmaken en daarmee de druk op biomassa verminderen, maar veel scenario’s verwachten alsnog schaarste en concurrentie tussen toepassingen.\n\nGeen of onduidelijke rol voor RVO."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW4
+    naam: "Biobased producten zijn duurder dan fossiele alternatieven en hun duurzaamheidswaarde blijft onzichtbaar"
+    omschrijving: "Biobased producten zijn vaak duurder dan fossiele alternatieven. De maatschappelijke en duurzaamheidsvoordelen zijn niet altijd zichtbaar voor consumenten."
+    domein: wit
+    matchbaar: true
+    mechanisme: [market]
+    niveau: {value_state: NOT_APPLICABLE, noot: "De seed geeft het niveau als 'n.v.t.'."}
+    getroffen_actoren:
+      - "producenten van biobased producten"
+    belemmerde_activiteit:
+      - "concurreren met fossiele alternatieven"
+      - "afzet van biobased producten"
+    getroffen_fase: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen fase."}
+    herkenning:
+      - "duurder dan fossiel"
+      - "groene premie"
+      - "prijsverschil met fossiel"
+      - "CO2-prijs"
+      - "groen inkopen"
+      - "green premium"
+      - "cost parity"
+      - "green public procurement"
+      - "offtake agreement"
+      - "Bio-based Europe Alliance"
+    geen_bewijs:
+      - "Een hogere kostprijs zonder vergelijking met fossiel is geen bewijs."
+      - "Een aangekondigde afnamegarantie is nog geen gerealiseerde afname."
+    ja_als: "De bron meldt dat biobased producten moeilijk concurreren met fossiel door prijs of onzichtbare duurzaamheidswaarde, of dat dit verandert."
+    nee_als: "De bron noemt een biobased product of prijs, zonder vergelijking met fossiel of iets over de zichtbare duurzaamheidswaarde."
+    grensgevallen:
+      - situatie: "Een producent van biobased flessen zegt dat zijn flessen twee keer zo duur zijn als PET-flessen."
+        antwoord: ja
+        waarom: "De bron noemt een prijsnadeel tegenover een fossiel alternatief."
+      - situatie: "Een bedrijf lanceert een nieuw biobased verpakkingsmateriaal."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron vergelijkt niet met fossiel."
+      - situatie: "De overheid verplicht een minimumaandeel biobased plastic bij haar eigen inkoop."
+        antwoord: ja
+        waarom: "Een maatregel maakt concurreren met fossiel makkelijker door vraag te creëren."
+      - situatie: "De heffing op fossiel plastic stijgt, waardoor biobased plastic concurrerender wordt."
+        antwoord: ja
+        waarom: "Het prijsverschil met fossiel wordt kleiner."
+      - situatie: "Een biobased bedrijf haalt 20 miljoen euro op."
+        antwoord: nee
+        waarom: "Dit gaat over financiering, niet over prijs tegenover fossiel."
+    verergert_als:
+      - "Het prijsverschil met fossiel wordt groter, bijvoorbeeld door goedkopere fossiele grondstoffen."
+      - "Duurzaamheidsvoordelen worden minder zichtbaar of minder beloond."
+    verbetert_als:
+      - "Het prijsverschil wordt kleiner, bijvoorbeeld door een CO2-prijs of lagere productiekosten."
+      - "Overheden of bedrijven nemen biobased producten af via inkoop of afnamegaranties."
+      - "Een label of norm maakt de duurzaamheidswaarde zichtbaar voor kopers."
+    instrumenten:
+      - naam: "Bio-based Europe Alliance"
+        relatie: "adresseert: EU-initiatief dat producenten koppelt aan grote afnemers; doel is 10 miljard euro aan afnameverplichtingen in 2030."
+        in_set: false
+      - naam: "Inkoopprogramma overheid (launching customer)"
+        relatie: "adresseert: voorgestelde aanpak, bestaat nog niet; de overheid creëert vraag als launching customer."
+        in_set: false
+    transitie: [SYS-01, PR-07]
+    mogelijke_rvo_rol: "RVO voert verschillende regelingen uit op biobased thema's. Een genoemde optie is vraag creëren met inkoopprogramma's, met de overheid als launching customer."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Prijsnadeel t.o.v. fossiele alternatieven: bio-based producten zijn  vaak duurder dan fossiele alternatieven en de maatschappelijke/duurzaamheidsvoordelen niet altijd zichtbaar voor consumenten.\n\nEr zijn verschillende regelingen die RVO uitvoert op bio-based thema’s.  Zolang fossiele alternatieven goedkoper zijn wordt het moeilijk om te concurreren.\n\nLeg inkoopprogramma’s vast (overheid als launcing customer) om vraag te creëren"
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+      - "De instrumentrelaties zijn te beoordelen hypothesen uit de seed, geen instrumentfit."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW5
+    naam: "Beperkte demonstratiesteun voor primaire suikers veroorzaakt een opschalingsgat"
+    omschrijving: "Veel witte-biotechprocessen in de demonstratiefase zijn nog afhankelijk van primaire suikers. Demonstratiesteun in biobased regelingen is vaak beperkt tot projecten op rest- en afvalstromen. Daardoor ontstaat een financieringsgat tussen pilot en marktintroductie."
+    domein: wit
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [NL]
+    getroffen_actoren:
+      - "bedrijven met witte-biotechprocessen op primaire suikers"
+    belemmerde_activiteit:
+      - "demonstratie"
+      - "stap van pilot naar marktintroductie"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "demonstratiesubsidie"
+      - "alleen voor reststromen"
+      - "primaire suikers"
+      - "suikerbieten als grondstof"
+      - "subsidievoorwaarden voor grondstoffen"
+      - "demonstration funding"
+      - "first-generation sugars"
+      - "waste-based feedstock only"
+      - "sugar-based feedstock excluded"
+    geen_bewijs:
+      - "Een financieringsgat tussen pilot en markt zonder beperking tot reststromen is geen bewijs."
+      - "Steun voor een project op reststromen alleen bewijst niet dat primaire suikers zijn uitgesloten."
+    ja_als: "De bron meldt dat demonstratiesteun processen op primaire suikers uitsluit, of dat die voorwaarde verandert."
+    nee_als: "De bron noemt demonstratiesteun of suikers, zonder dat een regeling processen op primaire suikers uitsluit."
+    grensgevallen:
+      - situatie: "Een fermentatiebedrijf krijgt geen demonstratiesubsidie, omdat zijn proces op suiker uit suikerbieten draait."
+        antwoord: ja
+        waarom: "De steun sluit een proces op primaire suikers uit."
+      - situatie: "Een bedrijf krijgt demonstratiesubsidie voor een proces op groente-, fruit- en tuinafval."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron zegt niets over uitsluiting van primaire suikers."
+      - situatie: "Een regeling staat voortaan ook demonstratieprojecten op primaire suikers toe."
+        antwoord: ja
+        waarom: "De voorwaarde verandert."
+      - situatie: "Een witte-biotechstartup vindt geen investeerder voor zijn demofabriek."
+        antwoord: nee
+        waarom: "Dit is een financieringsgat zonder beperking tot reststromen."
+    verergert_als:
+      - "Meer regelingen beperken demonstratiesteun tot rest- en afvalstromen."
+      - "Projecten op primaire suikers stoppen of wijken uit door gebrek aan demonstratiesteun."
+    verbetert_als:
+      - "Demonstratiesteun gaat ook open voor processen op primaire suikers."
+      - "Er komt andere financiering voor de stap van pilot naar markt voor deze processen."
+    instrumenten:
+      - naam: "Biobased demonstratieregelingen (niet gespecificeerd)"
+        relatie: "veroorzaakt: demonstratiesteun is vaak beperkt tot rest- en afvalstromen; de regelingen zijn niet bij naam genoemd."
+        in_set: false
+    transitie: [SYS-02, PR-01]
+    mogelijke_rvo_rol: "Geen of onduidelijke rol voor RVO."
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Demonstratie en opschaling van witte-biotechprocessen stagneert, omdat veel technologieën in deze fase nog afhankelijk zijn van primaire suikers, terwijl demonstratiesteun in biobased regelingen vaak is beperkt tot projecten op basis van rest- en afvalstromen, waardoor een financieringsgat ontstaat tussen pilot en marktintroductie.\n\nGeen of onduidelijke rol voor RVO."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+      - "De bron noemt de biobased demonstratieregelingen niet bij naam."
+      - "De instrumentrelatie is een te beoordelen hypothese uit de seed, geen instrumentfit."
+      - "De seed geeft mechanisme 'regel'. Het gevolg is een financieringsgat, dus ook 'geld' is mogelijk."
+    herkomst:
+      bron: [mogelijke_rvo_rol, bron]
+      kaart: [naam, omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW6
+    naam: "Versnipperde regelingen en lastige combinatie van financiering belemmeren opschaling"
+    omschrijving: "Marktpartijen vinden financiering op lagere TRL-niveaus voldoende beschikbaar, publiek en privaat. Aandachtspunten zijn de versnippering van regelingen en de stapelbaarheid van financiering."
+    domein: wit
+    matchbaar: true
+    mechanisme: [organization]
+    niveau: [NL]
+    getroffen_actoren:
+      - "marktpartijen die financiering combineren"
+    belemmerde_activiteit:
+      - "financiering uit meerdere regelingen combineren"
+    getroffen_fase: {waarde: [verkennen, ontwikkelen], value_state: CONFLICT, noot: "De bron spreekt over lagere TRL-niveaus. De naam uit de seed noemt opschaling."}
+    herkenning:
+      - "versnipperde regelingen"
+      - "subsidies stapelen"
+      - "staatssteunregels"
+      - "subsidiedoolhof"
+      - "één loket"
+      - "fragmented funding"
+      - "stacking of aid"
+      - "blended finance"
+      - "funding fragmentation"
+    geen_bewijs:
+      - "Een tekort aan geld alleen is geen versnippering."
+      - "Het bestaan van meerdere regelingen alleen bewijst geen versnippering."
+    ja_als: "De bron meldt dat versnipperde regelingen of het combineren van financiering bedrijven hinderen, of dat dit verandert."
+    nee_als: "De bron noemt een regeling of financiering, zonder versnippering of moeite met combineren."
+    grensgevallen:
+      - situatie: "Een startup mag twee subsidies niet stapelen door de staatssteunregels."
+        antwoord: ja
+        waarom: "Het combineren van financiering lukt niet."
+      - situatie: "Een bedrijf krijgt een subsidie van de provincie voor zijn pilot."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar één subsidie zegt niets over versnippering."
+      - situatie: "Het ministerie voegt drie biobased regelingen samen in één loket."
+        antwoord: ja
+        waarom: "De versnippering verandert."
+      - situatie: "Een scale-up vindt geen investeerder voor zijn fabriek."
+        antwoord: nee
+        waarom: "Dit is geldgebrek, geen versnippering."
+    verergert_als:
+      - "Er komen meer losse regelingen met eigen voorwaarden bij."
+      - "Regels voor het stapelen van financiering worden strenger."
+    verbetert_als:
+      - "Regelingen worden samengevoegd of op elkaar afgestemd."
+      - "Combineren of stapelen van financiering wordt makkelijker."
+    instrumenten:
+      - naam: "Harmonisatie NWO Take-off ↔ RVO-instrumenten"
+        relatie: "adresseert: voorgestelde afstemming van fundamentele en valorisatie-instrumenten van NWO en RVO; bestaat nog niet."
+        in_set: false
+    transitie: [SYS-02]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol. De seed noemt RVO als financier."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Financiële ondersteuningsinstrumenten op lagere TRL niveaus zijn volgens marktpartijen voldoende beschikbaar (zowel publiek als privaat). Aandachtspunt hierbij is de fragmentatie van regelingen, en de ‘stapelbaarheid’ van financiering"
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+      - "De bron stelt niet dat geldgebrek in geen enkel geval een rol speelt."
+      - "De bron koppelt versnippering aan instrumenten op lagere TRL-niveaus. Het verband met opschaling komt uit de seed."
+      - "De instrumentrelatie is een te beoordelen hypothese uit de seed, geen instrumentfit."
+    herkomst:
+      bron: [bron]
+      kaart: [naam, omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW7
+    naam: "Hoog technologisch en financieel risico tot het investeringsbesluit houdt private investeerders weg"
+    omschrijving: "Chemie en materialen kennen complexe, wereldwijde waardeketens en markten met grote volumes. Opschaling naar het definitieve investeringsbesluit (FID) en daarna vraagt hoge investeringen. Ook de technologische en marktrisico's zijn groot. Private investeerders stappen daardoor moeilijk in."
+    domein: wit
+    matchbaar: true
+    mechanisme: [money]
+    niveau: {value_state: NOT_APPLICABLE, noot: "De seed geeft het niveau als 'n.v.t.'."}
+    getroffen_actoren:
+      - "biobased initiatieven in chemie en materialen"
+      - "private investeerders"
+    belemmerde_activiteit:
+      - "opschalen naar het investeringsbesluit (FID)"
+      - "private investeringen aantrekken"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "investeringsbesluit uitgesteld"
+      - "eerste commerciële fabriek"
+      - "investeerders terughoudend"
+      - "technologisch risico"
+      - "final investment decision"
+      - "first-of-a-kind"
+      - "FOAK"
+      - "de-risking"
+      - "loan guarantee"
+    geen_bewijs:
+      - "Een genomen investeringsbesluit alleen bewijst geen kleiner risico in de sector."
+      - "Geld voor onderzoek in een vroege fase zegt niets over opschaling naar het investeringsbesluit."
+    ja_als: "De bron meldt dat technologisch of marktrisico investeerders weghoudt bij opschaling van biobased chemie of materialen, of dat dit verandert."
+    nee_als: "De bron noemt een investering of fabriek in biobased chemie of materialen, zonder risico dat investeerders tegenhoudt."
+    grensgevallen:
+      - situatie: "Een producent van biobased chemicaliën stelt zijn investeringsbesluit uit, omdat investeerders de technologie te riskant vinden."
+        antwoord: ja
+        waarom: "Technologisch risico houdt investeerders weg."
+      - situatie: "Een bedrijf neemt het investeringsbesluit voor een fabriek voor biobased nylon."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen risico dat investeerders tegenhoudt."
+      - situatie: "De EU biedt garanties die het risico van eerste biobased fabrieken voor investeerders verlagen."
+        antwoord: ja
+        waarom: "Het risico voor investeerders verandert."
+      - situatie: "Een kweekvleesbedrijf vindt geen investeerder voor zijn fabriek."
+        antwoord: nee
+        waarom: "Dit gaat over voedsel, niet over chemie of materialen."
+    verergert_als:
+      - "Investeerders trekken zich terug uit biobased opschaling of stellen besluiten uit."
+      - "De verwachte investeringen of risico's voor eerste fabrieken nemen toe."
+    verbetert_als:
+      - "Garanties, leningen of publiek kapitaal verlagen het risico voor private investeerders."
+      - "Afnamegaranties maken de businesscase zekerder."
+    instrumenten:
+      - naam: "Bio-based Europe Alliance"
+        relatie: "adresseert: EU-initiatief voor afnameverplichtingen; gegarandeerde afname kan investeringen in productie financierbaar maken."
+        in_set: false
+    transitie: [SYS-03]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol voor RVO bij dit knelpunt."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Knelpunten bij opschaling\n\nHoog technologisch en financieel risico. Chemie en materialen sectoren karakteriseren zich door complexe, globale waardeketens, en door ‘downstream’ markten met grote volumes. Voor biobasedinitatieven betekent dit dat de benodigde investeringen voor opschaling naar FID en daarna hoog zijn, terwijl door het innovatieve karakter ook de technologische risico’s en de marktrisico’s groot zijn. Private investeerders stappen daardoor moeilijk in."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+      - "De instrumentrelatie is een te beoordelen hypothese uit de seed, geen instrumentfit."
+    herkomst:
+      bron: [bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW8
+    naam: "Ontbrekende infrastructuur en waardeketens remmen biobased productie"
+    omschrijving: "Biobased productie vraagt nieuwe waardeketens met grondstofleveranciers, logistiek, verwerking en eindgebruikers. Ook is gedeelde infrastructuur nodig, zoals bioraffinage, CO₂-afvang en utilities. Individuele bedrijven kunnen dat niet of moeilijk alleen opbouwen."
+    domein: wit
+    matchbaar: true
+    mechanisme: [physical]
+    niveau: [NL]
+    getroffen_actoren:
+      - "individuele biobased bedrijven"
+    belemmerde_activiteit:
+      - "opbouwen van waardeketens"
+      - "opbouwen van gedeelde infrastructuur"
+    getroffen_fase: [opschalen]
+    herkenning:
+      - "gedeelde infrastructuur"
+      - "ketenpartners ontbreken"
+      - "CO2-leiding"
+      - "gedeelde bioraffinage"
+      - "shared infrastructure"
+      - "missing value chain"
+      - "industrial symbiosis"
+      - "open-access facility"
+      - "CO2 transport infrastructure"
+    geen_bewijs:
+      - "Een samenwerkingsverband of intentieverklaring alleen bewijst geen gebouwde infrastructuur."
+      - "Een trage aansluiting op stroom of water is geen ontbrekende keten."
+    ja_als: "De bron meldt dat gedeelde infrastructuur of ketenpartners voor biobased productie ontbreken, of dat dit verandert."
+    nee_als: "De bron noemt een fabriek of samenwerking, zonder ontbrekende gedeelde infrastructuur of ketenpartners."
+    grensgevallen:
+      - situatie: "Biobased bedrijven in een havengebied kunnen niet opschalen, omdat een gedeelde CO2-leiding ontbreekt."
+        antwoord: ja
+        waarom: "Gedeelde infrastructuur ontbreekt."
+      - situatie: "Een bedrijf bouwt een eigen fabriek voor biobased chemicaliën."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen ontbrekende gedeelde infrastructuur."
+      - situatie: "Bedrijven en een havenbedrijf bouwen samen een gedeelde bioraffinaderij."
+        antwoord: ja
+        waarom: "Gedeelde infrastructuur wordt opgebouwd."
+      - situatie: "Een fermentatiefabriek wacht drie jaar op een zwaardere netaansluiting."
+        antwoord: nee
+        waarom: "Dit is trage levering van stroom, geen ontbrekende keten."
+    verergert_als:
+      - "Een gezamenlijk project voor infrastructuur of een keten stopt of loopt vertraging op."
+      - "Ketenpartners, zoals grondstofleveranciers of afnemers, haken af."
+    verbetert_als:
+      - "Bedrijven of overheden bouwen gedeelde infrastructuur voor biobased productie."
+      - "Er ontstaan nieuwe ketens met leveranciers, verwerkers en afnemers."
+    instrumenten: []
+    transitie: [SYS-03]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol voor RVO bij dit knelpunt."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Knelpunten bij opschaling\n\nOntbrekende infrastructuur en waardeketen. Biobased productie vraagt om nieuwe waardeketens (grondstofleveranciers, logistiek, verwerking, eindgebruikers) en gedeelde infrastructuur (bioraffinage, CO₂-afvang, utilities). Individuele bedrijven kunnen die niet of moeilijk alleen opbouwen."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+    herkomst:
+      bron: [bron]
+      kaart: [omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [naam, getroffen_actoren, belemmerde_activiteit, getroffen_fase, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW9
+    naam: "De juridische afvalstatus belemmert de inzet van reststromen"
+    omschrijving: "De juridische status 'afval' belemmert de inzet van reststromen. Marktpartijen voelen zich door overheden onvoldoende geholpen bij het verkrijgen van de status 'einde afval' voor grondstoffen of producten."
+    domein: wit
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [EU, NL]
+    getroffen_actoren:
+      - "marktpartijen die reststromen willen inzetten"
+    belemmerde_activiteit:
+      - "reststromen als grondstof inzetten"
+      - "de status 'einde afval' verkrijgen"
+    getroffen_fase: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen fase."}
+    herkenning:
+      - "afvalstatus"
+      - "einde-afvalstatus"
+      - "bijproductstatus"
+      - "reststroom mag niet worden gebruikt"
+      - "Kaderrichtlijn afvalstoffen"
+      - "end-of-waste"
+      - "by-product status"
+      - "waste status"
+      - "Waste Framework Directive"
+    geen_bewijs:
+      - "Het gebruik van een reststroom alleen bewijst geen probleem met de afvalstatus."
+      - "Een duurzaamheidseis voor grondstoffen is iets anders dan de afvalstatus."
+    ja_als: "De bron meldt dat de juridische afvalstatus de inzet van een reststroom belemmert, of dat die status of procedure verandert."
+    nee_als: "De bron noemt het gebruik van een reststroom, zonder dat de afvalstatus een rol speelt."
+    grensgevallen:
+      - situatie: "Een startup wacht twee jaar op een besluit over einde afval voor zijn grondstof uit tuinafval."
+        antwoord: ja
+        waarom: "De procedure voor einde afval remt de inzet van een reststroom."
+      - situatie: "Een fermentatiebedrijf gebruikt reststromen uit de aardappelindustrie als grondstof."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar de bron noemt geen probleem met de afvalstatus."
+      - situatie: "De EU stelt criteria vast waardoor een reststroom niet langer als afval geldt."
+        antwoord: ja
+        waarom: "De afvalstatus verandert."
+      - situatie: "Een bedrijf mag suikers niet gebruiken door duurzaamheidseisen."
+        antwoord: nee
+        waarom: "Dit is een duurzaamheidseis, geen afvalstatus."
+    verergert_als:
+      - "De procedure voor einde afval duurt langer of wordt strenger."
+      - "Meer reststromen krijgen of houden de status afval."
+    verbetert_als:
+      - "Er komen criteria of besluiten voor einde afval of bijproduct."
+      - "Overheden helpen bedrijven sneller bij de aanvraag voor einde afval."
+    instrumenten: []
+    transitie: [SYS-02, PR-01]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol voor RVO bij dit knelpunt."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Beleid en regelgeving beperken gebruik van duurzame grondstoffen\n\nDe juridische status ‘afval’ belemmert inzet van reststromen.\n\nMarktpartijen voelen zich onvoldoende gefaciliteerd door overheden bij het verkrijgen van ‘einde afvalstatus’ voor grondstoffen of producten"
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+    herkomst:
+      bron: [bron]
+      kaart: [naam, omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum, onbekendheden]
+      voorstel_agent: [getroffen_actoren, belemmerde_activiteit, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."
+  - id: KW10
+    naam: "Strenge duurzaamheidseisen sluiten grondstoffen uit"
+    omschrijving: "Strenge duurzaamheidseisen aan biogrondstoffen beperken het gebruik van bepaalde grondstoffen, zoals suikers."
+    domein: wit
+    matchbaar: true
+    mechanisme: [regulatory]
+    niveau: [EU, NL]
+    getroffen_actoren: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen getroffen actoren."}
+    belemmerde_activiteit:
+      - "gebruik van bepaalde biogrondstoffen, zoals suikers"
+    getroffen_fase: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen fase."}
+    herkenning:
+      - "duurzaamheidseisen"
+      - "duurzaamheidscriteria"
+      - "voedsel- en voedergewassen uitgesloten"
+      - "certificering van biomassa"
+      - "sustainability criteria"
+      - "RED III"
+      - "EU taxonomy"
+      - "food and feed crops"
+      - "ILUC"
+    geen_bewijs:
+      - "Een duurzaamheidscertificaat voor een grondstof alleen bewijst geen beperking."
+      - "Een tekort aan biomassa zonder genoemde eis is geen bewijs."
+    ja_als: "De bron meldt dat duurzaamheidseisen het gebruik van een biogrondstof, zoals suiker, beperken of uitsluiten, of dat die eisen veranderen."
+    nee_als: "De bron noemt duurzaamheid of certificering van grondstoffen, zonder eis die het gebruik beperkt."
+    grensgevallen:
+      - situatie: "Een biobased bedrijf mag suikerbieten niet meer gebruiken door nieuwe EU-duurzaamheidseisen."
+        antwoord: ja
+        waarom: "Een duurzaamheidseis sluit een grondstof uit."
+      - situatie: "Een bedrijf krijgt een duurzaamheidscertificaat voor zijn grondstof."
+        antwoord: nee
+        waarom: "Lijkt te passen, maar een certificaat beperkt het gebruik niet."
+      - situatie: "De EU versoepelt de duurzaamheidseisen voor suikers in biobased chemie."
+        antwoord: ja
+        waarom: "De eisen veranderen."
+      - situatie: "Een bioraffinaderij vindt te weinig duurzaam hout."
+        antwoord: nee
+        waarom: "Dit is een tekort in het aanbod, geen eis."
+    verergert_als:
+      - "Duurzaamheidseisen sluiten meer grondstoffen uit of worden strenger."
+      - "Bedrijven moeten een proces stoppen of omzetten, omdat een grondstof niet meer mag."
+    verbetert_als:
+      - "Duurzaamheidseisen worden aangepast, zodat meer grondstoffen mogen."
+      - "Er komt een duidelijke route om aan te tonen dat een grondstof duurzaam is."
+    instrumenten: []
+    transitie: [SYS-02]
+    mogelijke_rvo_rol: {value_state: NOT_SPECIFIED, noot: "De bron noemt geen rol voor RVO bij dit knelpunt."}
+    bron:
+      document: pptx-knelpunten
+      plek: "slide 8"
+      passage: "Beleid en regelgeving beperken gebruik van duurzame grondstoffen\n\nStrenge duurzaamheidseisen aan biogrondstoffen stellen beperkingen aan gebruik van bepaalde grondstoffen, bijvoorbeeld suikers."
+    peildatum: 2026-09-07
+    onbekendheden:
+      - "Dit is de knelpuntduiding uit de presentatie, geen onafhankelijke controle van actuele regelingen of alle projecten."
+      - "De seed stelt dat dit knelpunt KW5 voedt en een andere oplossing vraagt dan KW9. De bron legt die verbanden niet."
+    herkomst:
+      bron: [bron]
+      kaart: [naam, omschrijving, domein, matchbaar, mechanisme, niveau, instrumenten, peildatum]
+      voorstel_agent: [belemmerde_activiteit, herkenning, geen_bewijs, ja_als, nee_als, grensgevallen, verergert_als, verbetert_als, transitie, onbekendheden]
+    review:
+      status: concept
+      opmerking: "Seedstatus test_assumption; nog niet door een specialist beoordeeld."

@@ -1,0 +1,195 @@
+# Domeinlens biotech (groen en wit)
+#
+# Rol: koppelt een biotechsignaal aan de transitiekaart (../transitiekaart.yaml, transitiekaart-v4).
+# Keten: innovatie (TF of IN) > mechanisme (BM) > mogelijke opgaven (RVO-opgave, deelopgave).
+# De technologieen hieronder zijn de innovaties van het type technologisch (transitiekaart, innovatietypen en deel 6).
+# De innovaties (IN) zijn de startlijst voor de vier andere typen: sociaal, consument, financieel en business, beleid.
+# Beide lijsten groeien uit de signalen; de specialist voegt samen en benoemt (besluit_productontwerper 2026-10-07 en 2026-11-09).
+# Opgave-ID's volgen de Kompasfiguur (7 oktober 2026): LV-04 land- en tuinbouw, LV-05 visserij, LV-06 landgebruik en water.
+# De lens noemt geen richting; die volgt per signaal uit de bron.
+# Herkomst: alles is voorstel van een agent (review_status: concept).
+# trefwoorden: alleen voor code, nooit bewijs.
+
+lens: biotech
+versie: 2.5-concept
+peildatum: 2026-11-09
+review_status: concept
+transitiekaart: ../../transitiekaart.yaml
+
+scope:
+  binnen: [groene biotech, witte biotech voor voedsel en diervoer, diergezondheid zonder vaccins]
+  buiten: [rode biotech, humane farma, vaccins]   # besluit productontwerper, 4 okt 2026
+  open: [biobased chemie en materialen]          # besluit nog open; hoort bij EC-03 en KE-07
+
+primaire_transities: [LV, EC]   # KE alleen via KE-01 en KE-07
+
+mechanismen:
+  BM-01: Vervanging van een dierlijk product
+  BM-02: Vervanging van een chemische input
+  BM-03: Efficiëntere benutting van nutriënten, water of energie
+  BM-04: Minder emissie bij de bron
+  BM-05: Robuustere plant of dier
+  BM-06: Reststroom naar hoogwaardig gebruik
+  BM-07: Verspilling voorkomen
+  BM-08: Betere samenstelling of voedingswaarde
+  BM-09: Productie los van land
+  BM-10: Nieuwe grondstof- of verdienketen
+  BM-11: Meten en diagnostiek
+  BM-12: Optimalisatie van het bestaande systeem
+
+technologieen:
+  - {id: TF-01, kleur: groen, naam: Nieuwe veredeling en NGT, bm: [BM-05, BM-02],
+     opgaven: [LV-01, LV-06, LV-03, EC-07],
+     tegenvraag: "Komt het ras in de teelt en daalt het middelengebruik? Ontstaat concentratie door octrooien (PR-05)?",
+     trefwoorden: [NGT, CRISPR, genoombewerking, veredeling, resistent ras, gene editing, drought tolerant, genome editing, gene-edited,
+                   new genomic techniques, nieuwe genomische technieken, precision breeding, plant breeding]}
+  - {id: TF-02, kleur: groen, naam: Biologische gewasbescherming, bm: [BM-02],
+     opgaven: [LV-06, LV-03],
+     tegenvraag: "Vervangt het chemie of vult het aan? Hoe lang duurt de toelating (SYS-02)?",
+     trefwoorden: [biopesticide, groene gewasbescherming, feromoon, biocontrol, RNAi spray, biological control agent]}
+  - {id: TF-03, kleur: groen, naam: "Biostimulant, biomeststof en bodemmicrobioom", bm: [BM-02, BM-03],
+     opgaven: [LV-06, LV-03, KE-01, LV-01],
+     tegenvraag: "Is het effect in het veld gemeten?",
+     trefwoorden: [biostimulant, biomeststof, stikstofbindende bacterie, mycorrhiza, biofertilizer, microbial inoculant]}
+  - {id: TF-04, kleur: groen, naam: Voer- en pensbiotech, bm: [BM-04, BM-03, BM-12],
+     opgaven: [KE-01, LV-03, LV-04],
+     tegenvraag: "Houdt deze optimalisatie een onduurzame veestapel in stand?",
+     trefwoorden: [methaanremmer, voeradditief, pens, fytase, 3-NOP, methane inhibitor]}
+  - {id: TF-05, kleur: groen, naam: Diergezondheid zonder vaccins, bm: [BM-05, BM-11],
+     opgaven: [LV-04],
+     tegenvraag: "Valt dit binnen de scope? Vaccins vallen erbuiten.",
+     trefwoorden: [diagnostiek dier, probiotica, antibiotica-alternatief]}
+  - {id: TF-06, kleur: groen, naam: "Nieuwe gewassen voor eiwit, vezel of biobased", bm: [BM-10],
+     opgaven: [LV-01, LV-04, LV-06, LV-02, EC-03],
+     tegenvraag: "Concurreert het met voedsel om land (PR-03)?",
+     trefwoorden: [eiwitgewas, vezelgewas, nieuwe teelt, protein crop]}
+  - {id: TF-07, kleur: wit, naam: "Fermentatie-eiwit: precisiefermentatie", bm: [BM-01, BM-09],
+     opgaven: [LV-01, KE-01, LV-04, EC-01, EC-07],
+     tegenvraag: "Vervangt het dierlijk eiwit? Wat zijn suiker- en energiebron? Is er prijspariteit? Welke toelating per molecuul?",
+     trefwoorden: [precisiefermentatie, precision fermentation, precision-fermented, diervrije zuivel, animal-free dairy, lactoferrine, lactoferrin,
+                   animal-free protein, recombinant protein, fermentation-derived],
+     noot: "Een aangepaste microbe maakt één molecuul (zoals caseïne of wei-eiwit) als ingrediënt. Familie fermentatie-eiwit, met TF-16. Bron: GFI, gfi.org/fermentation."}
+  - {id: TF-16, kleur: wit, naam: "Fermentatie-eiwit: biomassafermentatie", bm: [BM-01, BM-09],
+     opgaven: [LV-01, KE-01, LV-04, EC-01, EC-07],
+     tegenvraag: "Vervangt het dierlijk eiwit of voer? Wat zijn grondstof en energiebron? Is er prijspariteit?",
+     trefwoorden: [biomassafermentatie, biomass fermentation, biomassa fermentatie, mycoproteïne, mycoprotein, eencellig eiwit, single-cell protein,
+                   microbial protein, gasfermentatie, gas fermentation],
+     noot: "De microbe zelf is het product (mycoproteïne, eencellig eiwit, gasfermentatie). Familie fermentatie-eiwit, met TF-07. Bron: GFI, gfi.org/fermentation."}
+  - {id: TF-08, kleur: wit, naam: Cellulaire landbouw en plantcelkweek, bm: [BM-01, BM-09],
+     opgaven: [LV-01, LV-04, KE-01, EC-07],
+     tegenvraag: "Hoe zijn energie-LCA, kosten, toelating en acceptatie (PR-12)?",
+     trefwoorden: [kweekvlees, cellulaire landbouw, plantcelkweek, cultivated meat, cell culture, cultured meat, cultivated seafood,
+                   cultivated fat, cell-cultured, lab-grown meat, plant cell culture, plant cell suspension, cell-based ingredients]}
+  - {id: TF-09, kleur: wit, naam: "Reststromen, bioraffinage en insecten", bm: [BM-06, BM-10],
+     opgaven: [LV-01, EC-03, EC-05, LV-04],
+     tegenvraag: "Verdringt het bodemvoeding of een hoogwaardiger gebruik?",
+     trefwoorden: [reststroom, bioraffinage, insecten, graseiwit, upcycling, side stream, reststromen verwerking, circulaire verwerking,
+                   upcycled ingredients]}
+  - {id: TF-10, kleur: wit, naam: Enzymen en microben in verwerking en conservering, bm: [BM-07, BM-08, BM-12],
+     opgaven: [LV-01, EC-05],
+     tegenvraag: "Is dit alleen optimalisatie van bestaand aanbod?",
+     trefwoorden: [enzym, conservering, biopreservation, food processing]}
+  - {id: TF-11, kleur: wit, naam: Mest- en nutriëntenbiotech, bm: [BM-06, BM-04, BM-12],
+     opgaven: [LV-03, LV-06, KE-01],
+     tegenvraag: "Maakt het een te grote veestapel houdbaar?",
+     trefwoorden: [mestvergisting, nutriëntenterugwinning, struviet, biogas]}
+  - {id: TF-12, kleur: wit, naam: Algen en zeewier, bm: [BM-01, BM-10],
+     opgaven: [LV-01, LV-05, EC-03],
+     tegenvraag: "Zijn schaal en prijs bekend?",
+     trefwoorden: [microalgen, zeewierteelt, microalgae, seaweed, spirulina, chlorella]}
+  - {id: TF-13, kleur: wit, naam: Biobased chemie en materialen, bm: [BM-09, BM-10],
+     opgaven: [EC-03, KE-07, LV-02], scope: open,
+     tegenvraag: "Welke fossiele grondstof wordt vervangen, en concurreert de biomassa met voedsel?",
+     trefwoorden: [biobased chemie, bioplastic, biomanufacturing, biopolymeer]}
+  - {id: TF-14, kleur: ondersteunend, naam: "Opschalingscapaciteit, stamontwerp en bioproces", bm: [],
+     opgaven: [EC-07, EC-02, EC-01],
+     tegenvraag: "Gaat het om capaciteit in Nederland, of wijken bedrijven uit naar het buitenland?",
+     trefwoorden: [pilotfabriek, demofabriek, CDMO, stamontwerp, scale-up, bioprocess]}
+  - {id: TF-15, kleur: wit, naam: Fermentatie van vetten en andere ingrediënten, bm: [BM-09, BM-02],
+     opgaven: [LV-01, LV-03, EC-05],
+     tegenvraag: "Welke tropische of chemische grondstof wordt vervangen, en met welk volume?",
+     trefwoorden: [fermentatievet, palmolievervanger, kleurstof uit gist, zoetstof uit fermentatie],
+     noot: "Nieuw op 5 okt; gevonden in de schets (NoPalm Ingredients)."}
+  - {id: TF-17, kleur: ondersteunend, naam: "AI-ondersteund eiwit- en enzymontwerp", bm: [],
+     opgaven: [EC-07, EC-04, EC-01],
+     tegenvraag: "Leidt het ontwerp tot een product of proces in Nederland, of blijft het bij software en octrooien in het buitenland?",
+     trefwoorden: [protein design, AI protein design, enzyme design, enzyme engineering, protein language model, de novo protein],
+     noot: "Scope twee specialisten (28 okt 2026), voorbeeld Cradle. Ondersteunend: het ontwerp dient andere technologieën en telt niet mee bij de plaatsing. Opgaven: voorstel agent, controle productontwerper."}
+  - {id: TF-18, kleur: groen, naam: "Moleculaire farming: eiwit uit de plant als fabriek", bm: [BM-01, BM-10],
+     opgaven: [LV-01, LV-04, EC-07],
+     tegenvraag: "Is de opbrengst per hectare en de zuivering rendabel, en is de teelt binnen of buiten de kas toegestaan?",
+     trefwoorden: [molecular farming, plant molecular farming, molecular pharming, plant-made protein],
+     noot: "Scope twee specialisten (28 okt 2026). Een gewas maakt een dierlijk eiwit (zoals caseïne) als ingrediënt. Opgaven: voorstel agent, controle productontwerper."}
+
+# Innovaties van de andere vier typen (transitiekaart, innovatietypen). Startlijst, voorstel 9 november 2026.
+# Per item: type uit de transitiekaart, opgaven waar de innovatie onder kan vallen, trefwoorden alleen voor code.
+# Een innovatie die hier nog niet staat, komt via het venster Nieuwe innovatie (Onder de radar) en een wijziging van deze lijst.
+innovaties:
+  - {id: IN-01, type: consument, naam: Hybride producten van dierlijk en plantaardig of gekweekt, opgaven: [LV-01],
+     trefwoorden: [hybride product, hybride vlees, hybrid product, hybrid meat, blended meat, blend van plantaardig en dierlijk, deels plantaardig],
+     herkomst: voorstel}
+  - {id: IN-02, type: consument, naam: Plantaardig aanbod in retail en horeca, opgaven: [LV-01],
+     trefwoorden: [plantaardig assortiment, plantaardig schap, schap, supermarkt, retail, horeca, menukaart, plant-based range, plant-based menu,
+                   plant-based launch, foodservice, catering, eiwitverhouding],
+     herkomst: voorstel}
+  - {id: IN-03, type: consument, naam: Voedselomgeving en keuzearchitectuur, opgaven: [LV-01],
+     trefwoorden: [voedselomgeving, keuzearchitectuur, nudging, nudge, choice architecture, food environment, default optie, standaardkeuze,
+                   plantaardig als standaard, plant-based by default, etikettering, labeling],
+     herkomst: voorstel}
+  - {id: IN-04, type: financieel_en_business, naam: True pricing en externe kosten in de prijs, opgaven: [LV-04, LV-01],
+     trefwoorden: [true pricing, true price, echte prijs, externe kosten, verborgen kosten, true cost accounting, true cost, beprijzing, vleestaks, meat tax],
+     herkomst: voorstel}
+  - {id: IN-05, type: financieel_en_business, naam: Nieuwe verdienmodellen en ketencontracten, opgaven: [LV-04, LV-01],
+     trefwoorden: [verdienmodel, ketencontract, afnamecontract, langjarig contract, vaste prijs, offtake agreement, business model, revenue model,
+                   licentiemodel, licensing, contractteelt, joint venture, ketensamenwerking],
+     herkomst: voorstel}
+  - {id: IN-06, type: financieel_en_business, naam: Impact- en transitiefinanciering, opgaven: [LV-04, LV-01],
+     trefwoorden: [impactfonds, impact fund, transitiefonds, transitiefinanciering, blended finance, garantiefonds, groene obligatie, green bond,
+                   transitiekrediet, investeringsfonds voor de transitie],
+     herkomst: voorstel}
+  - {id: IN-07, type: beleid, naam: Regelgevingspilots en sandboxen voor novel foods, opgaven: [LV-01],
+     trefwoorden: [sandbox, regulatory sandbox, regelgevingspilot, proeftuin, experimenteerruimte, pilotregime, pre-market tasting, proeverij toelating],
+     herkomst: voorstel}
+  - {id: IN-08, type: beleid, naam: Toelatingsroutes voor novel food en NGT, opgaven: [LV-01, LV-04],
+     trefwoorden: [toelatingsroute, toelatingsprocedure, novel food procedure, EFSA-beoordeling, EFSA opinion, pre-market approval, marktautorisatie,
+                   market authorisation, NGT-verordening, NGT regulation, GRAS, wederzijdse erkenning],
+     herkomst: voorstel}
+  - {id: IN-09, type: beleid, naam: Overheidscampagnes en inkoopbeleid voor duurzaam voedsel, opgaven: [LV-01],
+     trefwoorden: [overheidscampagne, publiekscampagne, voorlichtingscampagne, inkoopbeleid, duurzaam inkopen, public procurement, catering overheid,
+                   schoolmaaltijd, school meals, eiwitstrategie, protein strategy, actieplan],
+     herkomst: voorstel}
+  - {id: IN-10, type: sociaal, naam: Voedselcoöperaties en korte ketens, opgaven: [LV-04, LV-02],
+     trefwoorden: [voedselcoöperatie, coöperatie, korte keten, short supply chain, boerderijwinkel, voedselhub, food hub, community supported agriculture,
+                   herenboeren, directe verkoop],
+     herkomst: voorstel}
+  - {id: IN-11, type: sociaal, naam: Burger- en boerencollectieven, opgaven: [LV-02, LV-04, LV-03],
+     trefwoorden: [boerencollectief, agrarisch collectief, burgercollectief, burgerinitiatief, gebiedscoöperatie, gebiedsproces, farmer collective,
+                   citizen initiative, grondcoöperatie, landcoöperatie],
+     herkomst: voorstel}
+
+# Thema's: vaste invalshoeken over de technologieën heen (scope twee specialisten, 28 okt 2026).
+# Een thema is een label op een signaal om op te filteren. Een thema groepeert niets en bepaalt geen plaatsing.
+# knelpunten verwijst naar de ID's in knelpuntenkaart.yaml; trefwoorden alleen voor code, nooit bewijs.
+themas:
+  - {id: TH-01, naam: Knelpunten bij opschaling, knelpunten: [KO2, KO3, KG4, KG5, KW7],
+     trefwoorden: [scale-up, opschaling, pilot plant, pilotfabriek, demo plant, demofabriek, first-of-a-kind, TRL, risicokapitaal, venture debt]}
+  - {id: TH-02, naam: Wet- en regelgeving en Novel Food, knelpunten: [KO1, KG1, KG2, KG3],
+     trefwoorden: [novel food, toelating, approval, EFSA, NGT regulation, regelgeving, regulation, GRAS notice, Singapore Food Agency, vergunning]}
+  - {id: TH-03, naam: Private marktdynamiek en kapitaalstromen, knelpunten: [KO3, KW7],
+     trefwoorden: [raises, funding, series a, series b, investment, investering, acquisition, overname, bankruptcy, faillissement, IPO]}
+  - {id: TH-04, naam: Internationale context en bedrijfsvlucht, knelpunten: [],
+     trefwoorden: [relocates, relocation, verhuist, vertrekt, moves to, leaves Europe, US expansion, China, Singapore, EU Biotech Act],
+     noot: "Geen knelpunt in de knelpuntenkaart. Een knelpunt over vertrek naar VS, China en Singapore vraagt eerst een bron (UNKNOWN)."}
+  - {id: TH-05, naam: Match met RVO-instrumentarium, knelpunten: [],
+     trefwoorden: [subsidie, subsidy, regeling, WBSO, MIT-regeling, DEI+, Biotech Booster, Groeifonds, EIC Accelerator, Horizon Europe],
+     noot: "De inhoudelijke match loopt via instrumentenkaart.yaml; dit thema markeert alleen dat een signaal een instrument noemt."}
+  - {id: TH-06, naam: Biosecurity in biomanufacturing, knelpunten: [],
+     trefwoorden: [biosecurity, biosafety, bioveiligheid, dual use, DNA synthesis screening, biocontainment],
+     noot: "Scopedefinitie productontwerper (29 okt 2026). Geen knelpunt in de knelpuntenkaart."}
+  - {id: TH-07, naam: Markttoetreding en consumentenacceptatie, knelpunten: [KG2, KG6],
+     trefwoorden: [consumentenacceptatie, consumer acceptance, consumer perception, markttoetreding, market entry, market launch, marktintroductie,
+                   price parity, prijspariteit, smaaktest, taste test],
+     noot: "Scopedefinitie productontwerper (29 okt 2026)."}
+
+knelpunten: knelpuntenkaart.yaml    # bestaande kaart, ID's KG, KO, KW
+instrumenten: instrumentenkaart.yaml  # contextkaart-v1; de markdown in docs/reference is naslag

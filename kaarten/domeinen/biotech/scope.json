@@ -1,0 +1,623 @@
+{
+  "version": "1.3",
+  "domain": "biotech_food",
+  "description": "Declaratieve scope voor voedsel- en biobased-biotechnologie.",
+  "provenance": {
+    "source": "biotech-radarV3 config/biotech_food/scope.yaml",
+    "commit": "fb786e1",
+    "sha256": "3d9a992de5f96ba68674210219f33fe4ed7d3a4121157b73dc493f6940a550c6",
+    "note": "Versie 1.0 is een letterlijke omzetting van V3 naar JSON. Versie 1.1 (20 okt 2026, akkoord productontwerper) voegt de categorie biotech_regulation en de route policy_source_biotech toe, zodat EU- en NL-beleid over biotech binnen scope valt. Wijzig termen alleen met een nieuwe versie en specialistreview. Versie 1.2 (28 okt 2026, akkoord productontwerper) verbreedt de scope naar witte en groene biotech (scope twee specialisten): extra kerntermen per technologie, de categorie groen_wit_tech (alleen binnen scope met een voedselanker of een groen anker en zonder medische term), de categorie groen_anker (gewas, zaad, vee, aquacultuur, bodem; telt alleen samen met groen_wit_tech, zodat algemene teeltartikelen niet op twijfel komen), en extra beleids- en markttermen. Onderbouwing: analyse/scope-transitie/plan-bronnen-en-woorden-witte-groene-biotech.md in de projectmap. Versie 1.3 (29 okt 2026, akkoord productontwerper) volgt de scopedefinitie van productontwerper (Nederlandse voedseltransitie, nadruk op de verwerkende foodsector): kerntermen voor biomassafermentatie en cell-based ingredients, groene en witte biotech(nologie), biotech-soevereiniteit en NGT bij groen_wit_tech (alleen met voedselanker), beleidstermen (biobased economy, sleuteltechnologie), de categorieën verwerking, markt_acceptatie en biosecurity, en routes die techniek met een Nederlands woord, met verwerking, met markttoetreding of acceptatie, of met biosecurity binnen de scope brengen. Onderbouwing: analyse/scope-transitie/plan-bronnen-en-woorden-witte-groene-biotech.md in de projectmap."
+  },
+  "rescore_version": "1.0",
+  "rescore_note": "Artikelen in de eigen inname worden opnieuw beoordeeld als deze waarde verandert, niet bij iedere nieuwe versie. Herbeoordelen geeft een nieuwe bronversie en dus een nieuwe signaalkaart.",
+  "title_only_categories": [
+    "biotech_regulation"
+  ],
+  "title_only_note": "Deze categorieën zoeken alleen in de titel. Een webpagina van de Commissie noemt biotech vaak in het menu.",
+  "categories": {
+    "self_sufficient": [
+      "precision fermentation",
+      "precisiefermentatie",
+      "cellular agriculture",
+      "cultivated meat",
+      "cultivated food",
+      "cultivated coffee",
+      "kweekvlees",
+      "cell-cultivated",
+      "cell-based food",
+      "cell-based foods",
+      "mycoprotein",
+      "mycoproteïne",
+      "microbial protein",
+      "single-cell protein",
+      "plant cell culture",
+      "plant cell-cultivated",
+      "novel protein",
+      "novel proteins",
+      "voedseltransitie",
+      "eiwittransitie",
+      "food biotechnology",
+      "food biotech",
+      "biobased ingredient",
+      "biobased ingredients",
+      "biobased ingrediënt",
+      "biobased ingrediënten",
+      "precision-fermented",
+      "animal-free dairy",
+      "animal-free protein",
+      "lactoferrin",
+      "cultured meat",
+      "cultivated seafood",
+      "cultivated fat",
+      "cell-cultured",
+      "lab-grown meat",
+      "gas fermentation",
+      "gasfermentatie",
+      "plant cell suspension",
+      "air protein",
+      "molecular farming",
+      "plant molecular farming",
+      "new genomic techniques",
+      "nieuwe genomische technieken",
+      "precision breeding",
+      "cell-based ingredient",
+      "cell-based ingredients"
+    ],
+    "core_tech": [
+      "groene biotechnologie",
+      "witte biotechnologie",
+      "green biotechnology",
+      "white biotechnology",
+      "plant biotechnology",
+      "new genomic techniques",
+      "NGT",
+      "metabolic engineering",
+      "strain engineering",
+      "fermentation",
+      "fermentatie",
+      "fermentatielijn",
+      "biomass fermentation",
+      "biomassafermentatie",
+      "solid state fermentation",
+      "biomanufacturing",
+      "enzyme production",
+      "enzymproductie",
+      "plant cell cultivation",
+      "biomassa fermentatie"
+    ],
+    "groen_wit_tech": [
+      "recombinant protein",
+      "fermentation-derived",
+      "cell culture media",
+      "microalgae",
+      "microalgen",
+      "spirulina",
+      "chlorella",
+      "bioreactor",
+      "protein design",
+      "enzyme engineering",
+      "enzyme design",
+      "protein language model",
+      "mycelium",
+      "plant-made",
+      "gene editing",
+      "genome editing",
+      "gene-edited",
+      "genome-edited",
+      "crispr",
+      "veredeling",
+      "plant breeding",
+      "biocontrol",
+      "biopesticide",
+      "biostimulant",
+      "biofertilizer",
+      "methane inhibitor",
+      "3-NOP",
+      "seaweed",
+      "zeewier",
+      "groene biotechnologie",
+      "witte biotechnologie",
+      "green biotechnology",
+      "white biotechnology",
+      "plant biotechnology",
+      "NGT",
+      "metabolic engineering",
+      "biobased verwerking",
+      "groene biotech",
+      "witte biotech",
+      "biotech-soevereiniteit",
+      "biotech sovereignty"
+    ],
+    "groen_anker": [
+      "crop",
+      "crops",
+      "gewas",
+      "gewassen",
+      "seed company",
+      "seed sector",
+      "seeds",
+      "zaad",
+      "livestock",
+      "vee",
+      "aquaculture",
+      "aquacultuur",
+      "soil",
+      "bodem"
+    ],
+    "verwerking": [
+      "verwerkende industrie",
+      "verwerkende foodindustrie",
+      "voedingsmiddelenindustrie",
+      "voedingsindustrie",
+      "food processing",
+      "food manufacturer",
+      "food manufacturers",
+      "ingredient manufacturer",
+      "reststromen",
+      "reststroom",
+      "side streams",
+      "side stream",
+      "upcycling",
+      "upcycled",
+      "circulaire verwerking",
+      "valorisatie"
+    ],
+    "markt_acceptatie": [
+      "consumentenacceptatie",
+      "consumer acceptance",
+      "consumer perception",
+      "markttoetreding",
+      "market entry",
+      "market launch",
+      "marktintroductie",
+      "price parity",
+      "prijspariteit",
+      "smaaktest",
+      "taste test"
+    ],
+    "biosecurity": [
+      "biosecurity",
+      "biosafety",
+      "bioveiligheid",
+      "dual use",
+      "dual-use",
+      "DNA synthesis screening",
+      "biocontainment"
+    ],
+    "food_anchor": [
+      "food",
+      "voedsel",
+      "protein",
+      "proteins",
+      "eiwit",
+      "eiwitten",
+      "ingredient",
+      "ingredients",
+      "ingrediënt",
+      "ingrediënten",
+      "agriculture",
+      "landbouw",
+      "agri",
+      "feed",
+      "veevoer",
+      "dairy",
+      "zuivel",
+      "meat",
+      "vlees",
+      "fish",
+      "vis",
+      "biobased",
+      "bio-based",
+      "biomassa",
+      "biomass",
+      "reststromen",
+      "side streams",
+      "residual streams",
+      "circulair",
+      "circular",
+      "valorisatie",
+      "valorisation",
+      "valorization"
+    ],
+    "market_signal": [
+      "raises",
+      "raised",
+      "funding",
+      "funded",
+      "series a",
+      "series b",
+      "seed round",
+      "venture",
+      "investment",
+      "investeert",
+      "investering",
+      "ophalen",
+      "scale-up",
+      "scaling",
+      "opschaling",
+      "pilot plant",
+      "pilotfabriek",
+      "demo plant",
+      "demofabriek",
+      "factory",
+      "fabriek",
+      "production line",
+      "fermentatielijn",
+      "retrofit",
+      "acquisition",
+      "acquired",
+      "overname",
+      "bankruptcy",
+      "bankrupt",
+      "faillissement",
+      "relocates",
+      "relocation",
+      "verhuist",
+      "vertrekt",
+      "capacity",
+      "capaciteit",
+      "partnership",
+      "partnerschap",
+      "moves to",
+      "headquarters",
+      "US expansion",
+      "leaves Europe"
+    ],
+    "policy": [
+      "biotech booster",
+      "rapport wennink",
+      "national biotechnology strategy",
+      "farm-to-fork",
+      "novel food",
+      "biotech soevereiniteit",
+      "biotechnology act",
+      "biotech act",
+      "EU Biotech Act",
+      "NGT regulation",
+      "novel food approval",
+      "Singapore Food Agency",
+      "GRAS notice",
+      "GRAS status",
+      "biobased economy",
+      "sleuteltechnologie",
+      "enabling technology",
+      "groene biotech beleid",
+      "witte biotech beleid",
+      "Farm to Fork"
+    ],
+    "nl_relevance": [
+      "netherlands",
+      "nederland",
+      "nederlands",
+      "nederlandse",
+      "dutch",
+      "wageningen",
+      "delft",
+      "eindhoven",
+      "rotterdam",
+      "amsterdam",
+      "leiden",
+      "utrecht",
+      "groningen",
+      "twente",
+      "brabant",
+      "limburg",
+      "rvo",
+      "biotech booster",
+      "meatable",
+      "mosa meat",
+      "the protein brewery",
+      "vivici",
+      "farmless",
+      "revyve",
+      "nopalm ingredients",
+      "fumi ingredients",
+      "rival foods",
+      "those vegan cowboys",
+      "upstream foods",
+      "protifarm",
+      "corbion",
+      "dsm-firmenich",
+      "cosun",
+      "avebe"
+    ],
+    "exclusions": [
+      "oncology",
+      "oncologie",
+      "clinical trial",
+      "clinical trials",
+      "klinische studie",
+      "klinische studies",
+      "drug discovery",
+      "geneesmiddelenontwikkeling",
+      "pharma",
+      "pharmaceutical",
+      "farmaceutisch",
+      "vaccine",
+      "vaccines",
+      "vaccin",
+      "vaccins",
+      "gene therapy",
+      "cell therapy",
+      "CAR-T",
+      "patient",
+      "patiënten",
+      "disease treatment"
+    ],
+    "hard_exclusions": [
+      "clinical specimen",
+      "clinical specimens",
+      "human clinical",
+      "antimicrobial susceptibility",
+      "immune homeostasis",
+      "serum biochemistry",
+      "gastrointestinal enzyme",
+      "systematic literature review",
+      "rvo roept",
+      "rvo vraagt bedrijven",
+      "rvo-oproep",
+      "rijksdienst voor ondernemend nederland roept",
+      "rijksdienst voor ondernemend nederland vraagt"
+    ],
+    "source_exclusions": [
+      "rvo",
+      "rvo_nl",
+      "rijksdienst_voor_ondernemend_nederland",
+      "frontiers_microbiology"
+    ],
+    "biotech_regulation": [
+      "biotechnology",
+      "biotechnologie",
+      "biotech",
+      "genetically modified",
+      "genetisch gemodificeerd",
+      "gmo",
+      "gmos",
+      "ggo",
+      "new genomic techniques",
+      "nieuwe genomische technieken",
+      "ngt",
+      "gene editing",
+      "genome editing",
+      "genbewerking",
+      "crispr",
+      "novel food",
+      "novel foods",
+      "bioeconomy",
+      "bio-economy",
+      "bio-economie",
+      "biobased",
+      "bio-based",
+      "fermentation",
+      "fermentatie",
+      "biomanufacturing",
+      "biocontrol",
+      "biopesticide",
+      "biopesticides",
+      "biostimulant",
+      "biostimulants",
+      "plant reproductive material",
+      "protein action plan",
+      "eiwitactieplan",
+      "alternative protein",
+      "alternative proteins",
+      "cultivated meat",
+      "kweekvlees",
+      "protein system",
+      "eiwitsysteem",
+      "agri-food innovation"
+    ]
+  },
+  "routes": [
+    {
+      "name": "nl_self_sufficient_food_biotech",
+      "when": {
+        "nl_relevance": ">=1",
+        "self_sufficient": ">=1"
+      },
+      "score": 0.9,
+      "status": "in_scope"
+    },
+    {
+      "name": "nl_company_food_transition_movement",
+      "when": {
+        "nl_relevance": ">=1",
+        "market_signal": ">=1",
+        "food_anchor": ">=1"
+      },
+      "score": 0.86,
+      "status": "in_scope"
+    },
+    {
+      "name": "nl_biotech_market_movement",
+      "when": {
+        "nl_relevance": ">=1",
+        "core_tech": ">=1",
+        "market_signal": ">=1"
+      },
+      "score": 0.84,
+      "status": "in_scope"
+    },
+    {
+      "name": "nl_policy_or_ecosystem_signal",
+      "when": {
+        "nl_relevance": ">=1",
+        "policy": ">=1"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "subsector_standalone",
+      "when": {
+        "self_sufficient": ">=1"
+      },
+      "score": 0.8,
+      "status": "in_scope"
+    },
+    {
+      "name": "policy_source_biotech",
+      "when": {
+        "policy_source": ">=1",
+        "biotech_regulation": ">=1"
+      },
+      "score": 0.6,
+      "status": "in_scope"
+    },
+    {
+      "name": "groen_wit_tech_plus_anchor",
+      "when": {
+        "groen_wit_tech": ">=1",
+        "food_anchor": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "groen_wit_tech_plus_groen_anker",
+      "when": {
+        "groen_wit_tech": ">=1",
+        "groen_anker": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "nl_tech_plus_anchor",
+      "when": {
+        "core_tech": ">=1",
+        "food_anchor": ">=1",
+        "nl_relevance": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.8,
+      "status": "in_scope"
+    },
+    {
+      "name": "tech_plus_verwerking",
+      "when": {
+        "core_tech": ">=1",
+        "verwerking": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "groen_wit_tech_plus_verwerking",
+      "when": {
+        "groen_wit_tech": ">=1",
+        "verwerking": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "markt_acceptatie_kernterm",
+      "when": {
+        "markt_acceptatie": ">=1",
+        "self_sufficient": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.8,
+      "status": "in_scope"
+    },
+    {
+      "name": "markt_acceptatie_tech",
+      "when": {
+        "markt_acceptatie": ">=1",
+        "core_tech": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "markt_acceptatie_groen_wit_tech",
+      "when": {
+        "markt_acceptatie": ">=1",
+        "groen_wit_tech": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "biosecurity_tech",
+      "when": {
+        "biosecurity": ">=1",
+        "core_tech": ">=1",
+        "exclusions": "==0"
+      },
+      "score": 0.7,
+      "status": "in_scope"
+    },
+    {
+      "name": "tech_plus_anchor",
+      "when": {
+        "core_tech": ">=1",
+        "food_anchor": ">=1"
+      },
+      "score": 0.45,
+      "status": "borderline"
+    },
+    {
+      "name": "tech_market_movement",
+      "when": {
+        "core_tech": ">=1",
+        "market_signal": ">=1"
+      },
+      "score": 0.72,
+      "status": "in_scope"
+    },
+    {
+      "name": "anchor_market_movement",
+      "when": {
+        "food_anchor": ">=1",
+        "market_signal": ">=1"
+      },
+      "score": 0.45,
+      "status": "borderline"
+    },
+    {
+      "name": "policy_with_anchor",
+      "when": {
+        "policy": ">=1",
+        "food_anchor": ">=1"
+      },
+      "score": 0.5,
+      "status": "in_scope"
+    },
+    {
+      "name": "tech_only_needs_enrichment",
+      "when": {
+        "core_tech": ">=1",
+        "food_anchor": "==0",
+        "self_sufficient": "==0"
+      },
+      "score": 0.4,
+      "status": "needs_enrichment"
+    },
+    {
+      "name": "weak_food_only",
+      "when": {
+        "food_anchor": ">=1",
+        "core_tech": "==0",
+        "self_sufficient": "==0"
+      },
+      "score": 0.35,
+      "status": "borderline"
+    }
+  ],
+  "thresholds": {
+    "scope_in": 0.5,
+    "enrich_floor": 0.4,
+    "borderline_floor": 0.3
+  },
+  "source_facts": {
+    "policy_source": "Bron met category 'beleid' in bronnen.json. Geen trefwoorden; het bronregister bepaalt dit."
+  }
+}

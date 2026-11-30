@@ -1,0 +1,87 @@
+# Kant-en-klare modelprofielen voor de duiding. Beheer toont ze als keuzelijst bovenaan; de code leest alleen.
+# Een profiel vult alle velden van de stap "context" (Contextduiding). Prijzen zijn EUR per miljoen tokens (USD x wisselkoers).
+# De stap "context" geldt ook voor het briefing-lab, de briefingsamenvatting en het ontwikkelingsconcept.
+# `ongetest`: nog niet gedraaid op de radar; de eerste run laat zien of model en provider het strikte schema volgen.
+
+stap: context
+uitleg: >-
+  Kies een profiel en klik op "Gebruik dit profiel". Dat bewaart een nieuwe modelversie en start geen modelcall.
+  De volgende duiding gebruikt het nieuwe model. Dit profiel geldt ook voor het briefing-lab, de briefingsamenvatting
+  en het concept voor een ontwikkeling.
+tijd_uitleg: "Gemeten tijd: mediaan van geslaagde duidingsruns met één modelaanroep (variant A en A') met dit model en deze provider."
+kosten_uitleg: "Kosten: prijs per miljoen tokens van het profiel. De schatting per duiding rekent met het mediane tokengebruik van eerdere geslaagde duidingen. Alleen het taalmodel; Jev-aanroepen (variant B en C) komen er apart bij."
+
+profielen:
+  - id: huidig-deepinfra
+    label: "DeepSeek V4 Flash 0731 via DeepInfra"
+    toelichting: "Het huidige profiel. DeepInfra is voor dit model de traagste provider (circa 55 tokens per seconde)."
+    ongetest: false
+    velden: &basis
+      provider: OpenRouter
+      provider_route: chat_completions
+      provider_allow_fallbacks: false
+      model_id: deepseek/deepseek-v4-flash-0731
+      provider_slug: deepinfra
+      compatibility_status: compatible
+      supports_json_object: true
+      supports_json_schema: true
+      supports_temperature: true
+      supports_max_tokens: true
+      supports_provider_require_parameters: true
+      input_price_eur_per_million: "0.06"
+      output_price_eur_per_million: "0.18"
+      reasoning_price_eur_per_million: "0"
+      max_input_tokens: 100000
+      max_output_tokens: 10000
+      max_reasoning_tokens: 0
+      currency_rate_eur: "0.8726"
+      surcharge_ratio: "0"
+      timeout_seconds: 90
+      max_retries: 1
+
+  - id: v4-flash-wafer
+    label: "DeepSeek V4 Flash 0731 via Wafer (snel)"
+    toelichting: "Hetzelfde model, een snellere provider (circa 180 tokens per seconde). Zuivere vergelijking: alleen de provider verschilt."
+    ongetest: true
+    velden:
+      <<: *basis
+      provider_allow_fallbacks: true
+      provider_slug: wafer/fast
+      input_price_eur_per_million: "0.13"
+      output_price_eur_per_million: "0.21"
+
+  - id: v41-flash-together
+    label: "DeepSeek V4.1 Flash via Together"
+    toelichting: "Nieuwere versie van dezelfde familie, circa 350 tokens per seconde."
+    ongetest: true
+    velden:
+      <<: *basis
+      provider_allow_fallbacks: true
+      model_id: deepseek/deepseek-v4.1-flash
+      provider_slug: together
+      input_price_eur_per_million: "0.27"
+      output_price_eur_per_million: "1.05"
+
+  - id: haiku-5-5
+    label: "Claude Haiku 5.5 via Anthropic"
+    toelichting: "Ander model, circa 235 tokens per seconde. De invoer gaat naar een Amerikaanse aanbieder: alleen voor openbare bronnen."
+    ongetest: true
+    velden:
+      <<: *basis
+      provider_allow_fallbacks: true
+      model_id: anthropic/claude-haiku-5.5
+      provider_slug: anthropic
+      input_price_eur_per_million: "0.09"
+      output_price_eur_per_million: "0.44"
+
+  - id: gemma-4-31b-gratis
+    label: "Gemma 4 31B (gratis) via Google AI Studio"
+    toelichting: "Open-weights-model, gratis variant. Eén provider en strak begrensd; de aanbieder mag gratis verkeer gebruiken voor modelverbetering. Alleen voor openbare bronnen. Geen strikt JSON-schema, wel JSON-object."
+    ongetest: true
+    velden:
+      <<: *basis
+      model_id: google/gemma-4-31b-it:free
+      provider_slug: google-ai-studio
+      supports_json_schema: false
+      input_price_eur_per_million: "0"
+      output_price_eur_per_million: "0"

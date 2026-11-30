@@ -1,0 +1,80 @@
+# E2E-test van de gebruikersroute in een echte browser.
+# - Flowtest: op werkdagen 's nachts op main, met de hand, en op een PR met het label `tests`.
+#   Eén job: dat kost minder minuten dan parallelle groepen (iedere job heeft eigen opstarttijd en wordt naar boven
+#   afgerond op hele minuten).
+# - Knoppencrawler: op de maandagrun en met de hand (Actions → e2e → Run workflow).
+# Alles draait met demodata en nepmodellen. Er gaat niets naar een modelprovider, VPS of Cloudflare.
+name: e2e
+
+on:
+  # Op een pull request alleen met het label `tests`: bij het toevoegen en daarna bij iedere push.
+  pull_request:
+    branches: [main]
+    types: [labeled, synchronize, reopened]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+    inputs:
+      crawler:
+        description: Draai ook de knoppencrawler
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flowtest:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'tests') ||
+      (github.event.action != 'labeled' && contains(github.event.pull_request.labels.*.name, 'tests'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-new-pipeline.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Zonder --with-deps: het runner-image heeft de bibliotheken voor Chromium al. --with-deps haalt alleen extra
+      # lettertypen via apt, en die spiegel is soms traag (tot 12 minuten).
+      - name: Afhankelijkheden
+        run: |
+          pip install -r requirements-new-pipeline.txt
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install chromium
+      - name: Start PostgreSQL, demodata en Radar
+        run: tests/e2e/start_lokaal.sh
+      - name: Flowtest
+        env:
+          RADAR_E2E_URL: http://127.0.0.1:8130/
+          RADAR_E2E_RESET_CMD: tests/e2e/reset_db.sh
+        run: node --test --test-concurrency=1 --test-reporter=spec tests/e2e/*.e2e.cjs
+      - name: Knoppencrawler
+        if: github.event.schedule == '17 5 * * 1' || inputs.crawler
+        env:
+          RADAR_E2E_URL: http://127.0.0.1:8130/
+          RADAR_E2E_RESET_CMD: tests/e2e/reset_db.sh
+        run: |
+          node tests/e2e/knoppen_crawler.cjs
+          cat .scratch/e2e-knoppen.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Bewaar rapport en serverlog
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-uitslag
+          path: |
+            .scratch/e2e-knoppen.md
+            .scratch/e2e-duidingsvragen.json
+            .scratch/e2e-duidingsvragen.png
+            /var/tmp/radar-e2e/server.log
+          if-no-files-found: ignore
+          include-hidden-files: true

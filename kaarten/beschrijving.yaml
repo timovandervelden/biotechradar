@@ -1,0 +1,113 @@
+# Beschrijving van een ontwikkeling: de opdracht aan het taalmodel en de indeling van de tekst.
+#
+# Lees via src/radar_app/kaartenset.py (pad "beschrijving"). De code in src/radar_app/ontwikkelingen/beschrijving.py
+# bouwt hieruit de opdracht en het schema, en houdt alleen zinnen met een bekende bron.
+# Focus: Nederland eerst, dan Europa; de rest van de wereld is context. De regio per signaal komt uit kaarten/regio.yaml.
+# Een nieuwe versie van deze kaart vraagt een nieuwe procedure: dan schrijft de AI de beschrijvingen opnieuw
+# (nooit over tekst van een medewerker).
+
+kaart: beschrijving
+versie: "1.3-concept"
+peildatum: 2026-11-03
+review_status: concept
+herkomst: voorstel
+
+procedure: development-beschrijving-v3
+
+taak: "Schrijf de beschrijving van deze ontwikkeling uit de signalen en de feiten eronder. Nederland eerst, dan Europa; de rest van de wereld is context."
+
+inleiding: "Schrijf een beschrijving in zeven delen. Ieder deel staat in het veld met de naam hieronder."
+
+# De delen van de tekst, in leesvolgorde. Ieder deel krijgt hoogstens max_zinnen zinnen.
+secties:
+  - id: wat
+    kop: Wat verandert
+    max_zinnen: 3
+    opdracht: "wat verandert er precies en in welke stap van de keten. Twee of drie korte zinnen."
+  - id: in_nederland
+    kop: In Nederland
+    max_zinnen: 4
+    opdracht: "wat Nederlandse bedrijven, overheden of instellingen doen, uit de signalen met regio nl. Noem namen en plaatsen. Twee tot vier zinnen. Zijn er geen signalen met regio nl, schrijf dan één zin dat de signalen nog geen Nederlandse stap noemen, met de ids van de signalen die u wel las."
+  - id: in_europa
+    kop: In Europa
+    max_zinnen: 3
+    opdracht: "wat er elders in Europa gebeurt, uit de signalen met regio europa, ook Europese regels en toelatingen. Twee of drie zinnen. Laat leeg als er geen zijn."
+  - id: elders
+    kop: Elders, als context
+    max_zinnen: 2
+    opdracht: "wat er buiten Europa gebeurt, uit de signalen met regio wereld, alleen als achtergrond voor Nederland en Europa. Hoogstens twee zinnen."
+  - id: partijen
+    kop: Betrokken partijen
+    max_zinnen: 3
+    opdracht: "welke bedrijven, overheden en instellingen de stap zetten en welke rol zij hebben: bouwt, financiert, levert, keurt of koopt. Nederlandse partijen eerst. Twee of drie zinnen."
+  - id: hoe_ver
+    kop: Hoe ver het is
+    max_zinnen: 3
+    opdracht: "hoe ver het is (aangekondigd, gerealiseerd, pilot, productie, toelating, TRL) en het tijdpad. Eerst Nederland en Europa."
+  - id: cijfers
+    kop: Cijfers en omvang
+    max_zinnen: 3
+    opdracht: "bedragen, volumes, aantallen en data die de signalen noemen. Eerst de Nederlandse en Europese cijfers."
+
+# Regels voor de hele tekst.
+regels:
+  - "Ieder signaal in de invoer heeft een regio: nl, europa, wereld of onbekend. De signalen staan in die volgorde."
+  - "Gebruik alleen wat in de signalen en de feiten staat; de feiten zijn uit de signaalkaarten geteld."
+  - "Iedere zin noemt de signaal-ids waarop zij steunt."
+  - "Zet wat de verandering tegenspreekt of nuanceert apart onder tegenbewijs, ook met ids."
+  - "Noem onder onbekend wat de signalen niet zeggen en voor een lezer bij RVO wel telt."
+  - "Schrijf in normaal Nederlands, zonder jargon en zonder oordeel. Geen beleidsadvies, geen instrument, geen conclusie over wat RVO moet doen."
+  - "Noem bedrijven en plaatsen zoals de signalen ze noemen."
+  - "Laat een deel leeg als de signalen er niets over zeggen. Verzin niets."
+
+# De duiding van een ontwikkeling: wat zij betekent in de transitie en voor RVO, in zes onderdelen. Het taalmodel schrijft haar
+# na de beschrijving, uit de blokken van de ontwikkelkaart die ieder onderdeel noemt (ids uit kaarten/briefing.yaml, blokken; de
+# haakjes uit de transitiekaart zijn ook blokken). De briefing kopieert deze tekst en schrijft haar niet zelf. Iedere zin wijst naar
+# een signaal of een kaartverwijzing uit de invoer; een zin zonder bekende verwijzing valt weg. De naam van onderdeel 6 is voorlopig.
+duiding:
+  procedure: development-duiding-tekst-v4
+  taak: "Schrijf de duiding van deze ontwikkeling: wat zij betekent in de transitie en voor RVO. Alleen uit de blokken in de invoer."
+  inleiding: "Schrijf zeven onderdelen. Ieder onderdeel staat in het veld met de naam hieronder en bestaat uit losse zinnen met refs. Bij ieder onderdeel staat uit welke blokken het put."
+  onderdelen:
+    - id: plek
+      kop: Wat dit betekent voor de transitie
+      max_zinnen: 3
+      blokken: [plek, fase, richting, gebeurtenissen, technologie]
+      opdracht: "1 tot 3 zinnen, de relevantie eerst. Wat deze ontwikkeling verandert in de transitie: het onderdeel (productie, consumptie of keten) en de kant uit het blok plek, met de telling van gebeurtenissen die dat draagt. Of het een echte verandering is of meer van hetzelfde: het oordeel van Jev over de kant, en een botsing met de kant van de fase als het blok die noemt. Waar het staat: de fase met haar betekenis, in één zin."
+    - id: doelen
+      kop: Bijdrage aan de doelen
+      max_zinnen: 3
+      blokken: [doelen, opgave, opgaven]
+      opdracht: "1 tot 3 zinnen. De twee of drie doelen uit het blok doelen waar dit het meest aan raakt, met jaartal, en of de signalen het doel dichterbij of verder weg brengen. Welke doelstelling van de transitie het dient en welke blijft liggen (de score per bak in het blok doelen)."
+    - id: bewijs
+      kop: Wat het bewijst en niet
+      max_zinnen: 3
+      blokken: [bijdrage, grenzen, technologie]
+      opdracht: "1 tot 3 zinnen. Welke bewijspunten de signalen tonen (blok bijdrage) en welke niet. Welke conclusie niet mag: wat het blok grenzen uitsluit en de tegenvraag van de technologie."
+    - id: stokt
+      kop: Wat remt, en wat er al is
+      max_zinnen: 3
+      blokken: [nodig, knelpunt, wat_stopt, regeling, witte_vlekken]
+      opdracht: "1 tot 3 zinnen, concreet. Wat partijen het meest nodig hebben, met de telling, en wat stopt of uitstelt (blokken nodig, knelpunt, wat_stopt); alleen een soort met knelpunt true heet knelpunt. Daartegenover wat er al is: de regeling die aansluit bij naam, met status en loket, en waar het instrumentarium een gat laat (blok regeling, witte vlek met past true, beschreven met haar tekst). Geen algemene zinnen over 'opschaling is lastig'."
+    - id: beleid
+      kop: Toets aan het beleid
+      max_zinnen: 3
+      blokken: [beleid]
+      opdracht: "0 tot 3 zinnen, alleen uit het blok beleid. Per kernpunt één zin: uit welk document het komt, wat het kernpunt wil en of de ontwikkeling ermee in lijn loopt of ermee schuurt, met de kaartverwijzing van het kernpunt. Eerst spanning, dan in lijn. Zonder kernpunt in het blok: leeg."
+    - id: samenhang
+      kop: Samenhang
+      max_zinnen: 3
+      blokken: [opgaven, technologie]
+      opdracht: "1 tot 3 zinnen. Welke andere opgaven de ontwikkeling raakt en in welke richting (blok opgaven). Wat de technologie in het systeem verandert (mechanismen in het blok technologie)."
+    - id: rvo
+      kop: Duiding voor RVO
+      label: interpretatie
+      max_zinnen: 3
+      blokken: [impact, overheidstaken, uitgangspunten, witte_vlekken, veranderingen_rvo, regeling]
+      opdracht: "2 tot 3 zinnen, concreet en stellig; het label interpretatie zegt al dat dit een afleiding is, dus begin niet iedere zin met 'mogelijk'. Zin 1: wat dit voor RVO betekent, in de termen van de kaart: welke overheidstaak hier aan de orde is (blok overheidstaken) en op welk vlak van het handelingsperspectief (blok impact), met de reden uit de signalen. Zin 2: wat RVO al in handen heeft of mist: de regeling bij naam met haar status, of het gat (blokken regeling, witte_vlekken), en welke verandering bij RVO de kaart daarbij noemt (blok veranderingen_rvo). Zin 3, alleen als de blokken er aanleiding toe geven: de vraag die dit oproept voor het gesprek met de opdrachtgever, of een uitgangspunt van de bak dat onder druk staat. Geen beleidsadvies en geen subsidieadvies: zeg wat speelt, niet wat RVO moet doen."
+  regels:
+    - "Iedere zin heeft refs: signaalnummers (getal) of kaartverwijzingen (tekst) uit de invoer. Een zin zonder bekende ref valt weg."
+    - "Noem nergens een code in de tekst: geen ref, geen id en geen afkorting uit de kaarten, zoals WV-02, OV-08, HP-2.3, TF-07, VT-EIWIT of PR-03. Schrijf altijd uit wat je bedoelt."
+    - "Alleen de invoer. Geen algemene kennis als feit. Herkomst voorstel: schrijf 'volgens het voorstel'."
+    - "De lezer is een opgavemanager bij RVO, zonder diepe biotechkennis. Zinnen van hoogstens 20 woorden, actieve vorm, één boodschap per zin."
+    - "Zegt de invoer niets specifieks over een onderdeel, laat het onderdeel dan leeg. Verzin niets."

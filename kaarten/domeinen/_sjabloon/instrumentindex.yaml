@@ -1,0 +1,30 @@
+# Sjabloon voor de instrumentindex van een nieuw domein: het voorfilter voor de duiding
+#
+# Kopieer dit bestand naar kaarten/domeinen/<domein>/instrumentindex.yaml en noem het in kaarten/kaartenset.yaml onder kaarten.instrumentindex.
+# De index koppelt de instrumentenkaart in deze map aan de transitiekaart en de lens. Voorwaarden en bronnen staan op de instrumentenkaart.
+# Code rangschikt met de index welke instrumenten Jev toetst. Een trefwoord uit herkenning bewijst niets.
+# load_kaartenset controleert: dezelfde id's als de instrumentenkaart, soort uit transitiekaart.instrumentsoorten,
+# fase uit innovatiefase_naar_instrument, technologie uit de lens, opgaven uit de transitiekaart.
+
+index: instrumentindex
+versie: "0.1-concept"
+peildatum: <jjjj-mm-dd>
+review_status: concept
+herkomst: voorstel
+transitiekaart: ../../transitiekaart.yaml
+instrumentenkaart: instrumentenkaart.yaml
+
+innovatiefase_naar_instrument:   # fase van de innovatie (signaal) > fase en activiteit op de instrumentenkaart
+  <fase van het signaal>: {fase: <fase op de instrumentenkaart>, activiteit: [<activiteit>]}
+
+knelpuntmechanisme_naar_instrumentsoort:   # mechanisme van een knelpunt > instrumentsoorten (IS-...) uit de transitiekaart
+  <mechanisme>: [<IS-...>]
+
+instrumenten:   # één regel per instrument op de instrumentenkaart; technologie: TF uit de lens of alle; opgaven: ID's of alle
+  - {id: <id op de instrumentenkaart>, kort: <korte naam>, soort: <IS-...>, loket: <ja, consortium of nee>, status: <status>, fase: [<fase>], activiteit: [<activiteit>], technologie: alle, opgaven: alle, herkenning: [<naam zoals een bron die schrijft>]}
+
+buiten_kaart:   # wel herkennen, niet beoordelen: staat niet op de instrumentenkaart
+  - {naam: <instrument>, soort: <IS-...>, herkenning: [<naam zoals een bron die schrijft>]}
+
+regels:
+  - <regel voor het voorfilter>

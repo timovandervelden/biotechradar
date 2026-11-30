@@ -1,0 +1,30 @@
+# Snelle controles bij iedere pull request: ruff en de kaartcheckers (ca. 1 minuut).
+# De zware tests (unittests, e2e) draaien niet per push; zie unittests.yml en e2e.yml.
+# Lokaal: scripts/check_all.sh --snel
+name: lint
+
+on:
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-new-pipeline.txt
+      - run: pip install ruff==0.17.0 -r requirements-new-pipeline.txt
+      - run: scripts/check_all.sh --snel

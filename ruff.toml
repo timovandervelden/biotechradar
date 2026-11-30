@@ -1,0 +1,20 @@
+# Lint voor fouten die gedrag raken. Draai lokaal: ruff check .
+# Stap 2 uit de nulmeting met poteto-mode (analyse/nulmeting-poteto-mode.md).
+target-version = "py311"
+extend-exclude = ["prototypes", "instrument-check-testkit", "functions"]
+
+[lint]
+# F: pyflakes, E9: syntaxfouten, B: bugbear, BLE: blinde except, S110: try-except-pass.
+select = ["F", "E9", "B", "BLE", "S110"]
+ignore = [
+  "B905",  # zip(strict=) wijzigt gedrag; apart per aanroep beoordelen.
+  "B023",  # lambdas in deze code worden binnen dezelfde ronde aangeroepen.
+]
+
+[lint.per-file-ignores]
+# Wordt nu door de bronnen-thread aangepast; meenemen na die merge.
+"src/radar_app/daily_intake.py" = ["BLE001"]
+"src/radar_app/storage_sources.py" = ["B007"]
+"src/radar_app/own_intake.py" = ["F401"]
+"src/radar_app/storage_daily_intake.py" = ["F541"]
+"tests/**" = ["B017"]

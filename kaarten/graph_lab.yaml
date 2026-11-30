@@ -1,0 +1,470 @@
+# Graph-lab: soorten knopen, relaties, gaten en voorbeeldvragen voor de proefpagina /graph-lab.
+#
+# Lees via src/radar_app/kaartenset.py (pad "graph_lab"). De code bouwt de graaf uit het bedrijfsmodel
+# (signaalkaarten met Nederlandse betrokkenheid) en de kaarten. Alleen lezen, geen model.
+# Iedere relatie-id en ieder gat-id heeft een bouwer in src/radar_app/graph_lab.py. Een id zonder bouwer is een fout.
+
+kaart: graph_lab
+versie: "0.1-concept"
+peildatum: 2026-10-21
+review_status: concept
+herkomst: voorstel
+
+titel: Bedrijven en innovaties
+intro: >-
+  Alle bedrijven en innovaties in de radar, bekeken vanuit één opgave. Kies een opgave en een vraag. De graaf toont dan
+  alleen de bedrijven, innovaties, ontwikkelingen en knelpunten die bij die opgave en die vraag horen. Alleen lezen; er is geen modelaanroep.
+
+# De soort die de pagina telt ("12 van 271 bedrijven in beeld"); een vraag kan met `telt` een andere soort tellen.
+hoofdsoort: bedrijf
+
+# De keuzelijst boven de vragen. Iedere knoop van deze soort is een optie; het aantal telt de hoofdsoort-knopen die
+# via de keten `telling` bereikbaar zijn. Een vraag met focus "{keuze}" start bij de gekozen knoop.
+keuze:
+  soort: opgave
+  label: Opgave
+  telling: [deelopgave_opgave, ontwikkeling_deelopgave, bedrijf_ontwikkeling]
+
+soorten:
+  - {id: bedrijf, label: Bedrijf of organisatie, meervoud: bedrijven, uitleg: "Organisatie met Nederlandse betrokkenheid in minstens één signaalkaart."}
+  - {id: technologie, label: Innovatie, meervoud: innovaties, uitleg: "Technologie of innovatie zoals de signaalkaart haar noemt, bij een Nederlands bedrijf."}
+  - {id: ontwikkeling, label: Ontwikkeling, meervoud: ontwikkelingen, uitleg: "Ontwikkeling met status akkoord of voorstel. Gestippeld: nog een voorstel."}
+  - {id: soort_technologie, label: Soort technologie, meervoud: soorten technologie, uitleg: "Soort technologie (TF) uit de domeinlens biotech."}
+  - {id: deelopgave, label: Deelopgave, meervoud: deelopgaven, uitleg: "Deelopgave uit de verandertheorie, getoetst op de ontwikkeling (Jev stelt voor, de mens bevestigt)."}
+  - {id: opgave, label: Opgave, meervoud: opgaven, uitleg: "Opgave uit het Kompas, met haar deelopgaven uit de transitiekaart."}
+  - {id: knelpunt, label: Knelpunt, meervoud: knelpunten, uitleg: "Knelpunt uit de knelpuntenkaart. De koppeling loopt via de soort gebeurtenis en is een voorstel."}
+  - {id: instrument, label: Instrument, meervoud: instrumenten, uitleg: "Instrument dat de knelpuntenkaart bij het knelpunt noemt. Of het bedrijf het gebruikt, staat niet in de radar."}
+
+herkomsten:
+  bron: Uit de signaalkaart
+  kaart: Uit de kaarten
+  afgeleid: Afgeleid, niet in de bron
+
+# Koppen en vaste zinnen op de pagina. In_beeld krijgt {n} en {totaal} uit de code.
+teksten:
+  voorbeelden: Kies een vraag
+  wat_je_ziet: Wat je ziet
+  bolletjes: Bolletjes
+  lijnen: Lijnen
+  gaten: Wat ontbreekt
+  alle_gaten: Alle gaten in de data
+  in_beeld: "{n} van {totaal} {wat} in beeld"
+  zoek: Zoek een naam
+  alles: Alles tonen
+  midden: Zet in het midden
+  terug: Terug naar de uitleg
+  klik: Klik op een bolletje voor de bron en de buren.
+  lijn_kop: Wat betekent deze lijn?
+  geen_signalen: "Geen signaal aan deze lijn. De bron geeft alleen het aantal."
+  niet_beschikbaar: Deze knoop staat niet in de huidige data.
+  leeg: Geen bedrijven bij deze vraag en deze opgave. Kies een andere opgave of vraag.
+
+# Ontwikkelingen met deze status komen in de graaf.
+ontwikkeling_status: [accepted, proposed]
+
+# Kandidaat-knelpunt per soort gebeurtenis, voor beide grafen. Voorstel: de specialist bevestigt of verwerpt. Regel R3 van de
+# knelpuntenkaart blijft gelden: één bedrijf is een waarneming, geen structureel knelpunt.
+gebeurtenis_knelpunt:
+  regulatory: KO1
+  financing: KO3
+  facility_announcement: KG4
+  launch: KG6
+  acquisition: KG6
+
+# De grafen op de proefpagina, in de volgorde van de keuzeknoppen. De tweede staat onder `nieuwkomers`.
+grafen:
+  - {id: relaties, label: Bedrijven en innovaties}
+  - {id: nieuwkomers, label: Nieuwkomers}
+
+# lijntekst: korte tekst bij de lijn in het beeld. kleur: kleur van de lijn.
+relaties:
+  - id: bedrijf_technologie
+    label: Bedrijf en technologie
+    lijntekst: noemt technologie
+    kleur: "#154273"
+    uitleg: Het bedrijf en de technologie staan in dezelfde gebeurtenis van een signaalkaart.
+    van: bedrijf
+    naar: technologie
+    herkomst: bron
+    standaard_aan: true
+  - id: samen_in_gebeurtenis
+    label: Samen in een gebeurtenis
+    lijntekst: samen in bericht
+    kleur: "#9fb1c1"
+    uitleg: "Twee Nederlandse bedrijven staan in dezelfde gebeurtenis. De lijn zegt niet wat ze samen doen. Per paar telt de code hoogstens 5 gebeurtenissen."
+    van: bedrijf
+    naar: bedrijf
+    herkomst: bron
+    standaard_aan: true
+  - id: financiert
+    label: Financiert
+    lijntekst: financiert
+    kleur: "#a90061"
+    uitleg: "In een financieringsronde is het ene bedrijf investeerder en het andere geen investeerder. De pijl wijst naar de ontvanger. Per paar telt de code hoogstens 5 gebeurtenissen."
+    van: bedrijf
+    naar: bedrijf
+    herkomst: bron
+    standaard_aan: true
+  - id: investeert_samen
+    label: Investeert samen
+    lijntekst: investeert samen met
+    kleur: "#d77aa8"
+    uitleg: "Twee investeerders in dezelfde financieringsronde. Ze financieren elkaar niet. Per paar telt de code hoogstens 5 gebeurtenissen."
+    van: bedrijf
+    naar: bedrijf
+    herkomst: bron
+    standaard_aan: false
+  - id: bedrijf_ontwikkeling
+    label: Bedrijf en ontwikkeling
+    lijntekst: draagt ontwikkeling
+    kleur: "#2f7d4f"
+    uitleg: "Een signaal met het bedrijf hoort bij de ontwikkeling. De plaatsing is akkoord (mens) of een voorstel."
+    van: bedrijf
+    naar: ontwikkeling
+    herkomst: bron
+    standaard_aan: true
+  - id: technologie_ontwikkeling
+    label: Technologie en ontwikkeling
+    lijntekst: hoort bij ontwikkeling
+    kleur: "#6fae84"
+    uitleg: Een signaal met de technologie hoort bij de ontwikkeling.
+    van: technologie
+    naar: ontwikkeling
+    herkomst: bron
+    standaard_aan: true
+  - id: technologie_soort
+    label: Technologie en soort
+    lijntekst: valt onder soort
+    kleur: "#4bcee7"
+    uitleg: "De term of een andere naam van de technologie bevat een trefwoord van de soort uit de domeinlens. Een trefwoord is geen bewijs."
+    van: technologie
+    naar: soort_technologie
+    herkomst: kaart
+    standaard_aan: true
+  - id: soort_opgave
+    label: Soort en opgave
+    lijntekst: raakt opgave
+    kleur: "#1d9bb8"
+    uitleg: De domeinlens koppelt de soort technologie aan de opgave.
+    van: soort_technologie
+    naar: opgave
+    herkomst: kaart
+    standaard_aan: true
+  - id: bedrijf_technologie_via_ontwikkeling
+    label: Bedrijf en technologie via ontwikkeling
+    lijntekst: mogelijk technologie
+    kleur: "#a90061"
+    uitleg: "Afgeleid, niet in de bron. Het bedrijf heeft geen technologie in een gebeurtenis, maar hoort bij dezelfde ontwikkeling als de technologie."
+    van: bedrijf
+    naar: technologie
+    herkomst: afgeleid
+    standaard_aan: false
+  - id: ontwikkeling_deelopgave
+    label: Ontwikkeling en deelopgave
+    lijntekst: raakt deelopgave
+    kleur: "#154273"
+    uitleg: "De ontwikkeling is getoetst op de transitiekaart. Het gewicht is de kans (0 tot 10). Jev stelt voor, de mens bevestigt."
+    van: ontwikkeling
+    naar: deelopgave
+    herkomst: bron
+    standaard_aan: true
+  - id: deelopgave_opgave
+    label: Deelopgave en opgave
+    lijntekst: hoort bij opgave
+    kleur: "#0b2a4a"
+    uitleg: De transitiekaart zet de deelopgave uit de verandertheorie onder een opgave uit het Kompas.
+    van: deelopgave
+    naar: opgave
+    herkomst: kaart
+    standaard_aan: true
+  - id: bedrijf_knelpunt
+    label: Bedrijf en knelpunt
+    lijntekst: mogelijk geremd door
+    kleur: "#a90061"
+    uitleg: "Afgeleid, niet in de bron: de soort gebeurtenis van het bedrijf past bij het mechanisme van het knelpunt. Voorstel; één bedrijf is een waarneming."
+    van: bedrijf
+    naar: knelpunt
+    herkomst: afgeleid
+    standaard_aan: false
+  - id: knelpunt_instrument
+    label: Knelpunt en instrument
+    lijntekst: adresseert
+    kleur: "#d77aa8"
+    uitleg: De knelpuntenkaart noemt dit instrument bij het knelpunt.
+    van: knelpunt
+    naar: instrument
+    herkomst: kaart
+    standaard_aan: false
+
+gaten:
+  - {id: bedrijf_zonder_technologie, tekst: Bedrijven zonder technologie in dezelfde gebeurtenis}
+  - {id: technologie_zonder_soort, tekst: Technologieën zonder soort in de domeinlens}
+  - {id: bedrijf_zonder_ontwikkeling, tekst: Bedrijven zonder ontwikkeling}
+  - {id: trl_ontbreekt, tekst: "Koppelingen bedrijf en technologie zonder TRL"}
+  - {id: organisatiesoort_onbekend, tekst: "Soort organisatie (bedrijf, overheid, kennisinstelling) onbekend. De rol in de gebeurtenis is de enige aanwijzing."}
+  - {id: mogelijk_zelfde_organisatie, tekst: "Mogelijk dezelfde organisatie onder een andere naam. Voorstel, niet samengevoegd.", label: voorstel}
+  - {id: ontwikkeling_zonder_deelopgave, tekst: "Ontwikkelingen zonder getoetste deelopgave. Zij tellen bij geen enkele opgave mee."}
+  - {id: deelopgave_zonder_ontwikkeling, tekst: "Deelopgaven waar nog geen ontwikkeling aan hangt"}
+  - {id: opgave_zonder_bewijs, tekst: "Opgaven zonder ontwikkeling via een deelopgave. Alleen de lens hangt er iets aan, zonder bewijs uit een bron."}
+
+# Iedere vraag start bij de gekozen opgave (focus "{keuze}") en volgt de relaties als keten: stap één de eerste relatie,
+# stap twee de tweede, enzovoort. Zo blijft het beeld bij de opgave en loopt het niet via een bedrijf naar andere opgaven.
+voorbeelden:
+  - titel: Wie werkt aan deze opgave?
+    vraag: Welke bedrijven hebben een signaal bij een ontwikkeling die deze opgave raakt?
+    uitleg: >-
+      In het midden staat de opgave, met haar deelopgaven uit de verandertheorie. Iedere ontwikkeling eromheen is op zo'n
+      deelopgave getoetst; de bedrijven aan de buitenkant hebben een signaal bij die ontwikkeling. Een gestippelde
+      ontwikkeling is nog een voorstel.
+    focus: "{keuze}"
+    keten: true
+    relaties: [deelopgave_opgave, ontwikkeling_deelopgave, bedrijf_ontwikkeling]
+    diepte: 3
+    gaten: [ontwikkeling_zonder_deelopgave, bedrijf_zonder_ontwikkeling]
+  - titel: Welke innovaties raken deze opgave?
+    vraag: Welke technologieën en innovaties hebben een signaal bij een ontwikkeling die deze opgave raakt?
+    uitleg: >-
+      Van de opgave via haar deelopgaven naar de ontwikkelingen, en van daar naar de innovaties die in een signaal van die
+      ontwikkeling staan. De laatste ring zijn de soorten technologie uit de domeinlens waar die innovaties onder vallen.
+    focus: "{keuze}"
+    keten: true
+    relaties: [deelopgave_opgave, ontwikkeling_deelopgave, technologie_ontwikkeling, technologie_soort]
+    diepte: 4
+    telt: technologie
+    gaten: [technologie_zonder_soort, deelopgave_zonder_ontwikkeling]
+  - titel: Wie financiert hier?
+    vraag: Welke investeerders financieren de bedrijven die aan deze opgave werken?
+    uitleg: >-
+      De bedrijven aan deze opgave, met de pijlen van hun investeerders. De pijl loopt van investeerder naar ontvanger
+      in een financieringsronde uit een signaalkaart. Een lichte lijn verbindt investeerders in dezelfde ronde.
+    focus: "{keuze}"
+    keten: true
+    relaties: [deelopgave_opgave, ontwikkeling_deelopgave, bedrijf_ontwikkeling, financiert, investeert_samen]
+    diepte: 5
+    gaten: [bedrijf_zonder_ontwikkeling]
+  - titel: Wat remt hen, en wat doet RVO al?
+    vraag: Welk knelpunt past bij de gebeurtenissen van deze bedrijven, en welk instrument noemt de kaart daarbij?
+    uitleg: >-
+      De soort gebeurtenis van een bedrijf (geld, vestiging, regels, lancering) wijst naar een kandidaat-knelpunt uit de
+      knelpuntenkaart. Van het knelpunt loopt een lijn naar het instrument dat de kaart erbij noemt. Dit is een voorstel:
+      één bedrijf is een waarneming, geen knelpunt.
+    focus: "{keuze}"
+    keten: true
+    relaties: [deelopgave_opgave, ontwikkeling_deelopgave, bedrijf_ontwikkeling, bedrijf_knelpunt, knelpunt_instrument]
+    diepte: 5
+    gaten: [opgave_zonder_bewijs]
+  - titel: Wat zegt de lens, zonder bewijs?
+    vraag: Welke soorten technologie koppelt de domeinlens aan deze opgave, en welke innovaties en bedrijven vallen daaronder?
+    uitleg: >-
+      Dit pad komt uit de kaarten, niet uit een bron. De domeinlens koppelt een soort technologie aan de opgave; een
+      innovatie valt onder de soort op een trefwoord; het bedrijf noemt de innovatie in een signaalkaart. Een trefwoord is
+      geen bewijs. Vergelijk met vraag 1 om te zien waar bewijs ontbreekt.
+    focus: "{keuze}"
+    keten: true
+    relaties: [soort_opgave, technologie_soort, bedrijf_technologie]
+    diepte: 3
+    gaten: [opgave_zonder_bewijs, technologie_zonder_soort, mogelijk_zelfde_organisatie, organisatiesoort_onbekend, trl_ontbreekt]
+
+# ---------------------------------------------------------------------- tweede graaf: nieuwkomers
+# Dezelfde proefpagina met ?graaf=nieuwkomers. Een nieuwkomer is een organisatie met haar eerste signaal in de gekozen periode.
+# Iedere relatie-id en ieder gat-id hieronder heeft een bouwer in src/radar_app/graph_nieuwkomers.py.
+nieuwkomers:
+  titel: Nieuwkomers
+  intro: >-
+    Wie is nieuw in de radar, en waar zit hij aan vast? Kies een vraag. De graaf toont dan alleen de nieuwkomers
+    en de koppelpunten die bij die vraag horen. Alleen lezen; er is geen modelaanroep.
+
+  # De soort die de pagina telt ("16 van 86 nieuwkomers in beeld").
+  hoofdsoort: nieuwkomer
+
+  soorten:
+    - {id: nieuwkomer, label: Nieuwkomer, meervoud: nieuwkomers, uitleg: "Organisatie met Nederlandse betrokkenheid waarvan het eerste signaal in de gekozen periode valt."}
+    - {id: bekende_speler, label: Bekende speler, meervoud: bekende spelers, uitleg: "Organisatie die al vóór de periode in de radar stond en in dezelfde gebeurtenis staat als een nieuwkomer."}
+    - {id: technologie, label: Technologie, meervoud: technologieën, uitleg: "Technologie zoals de signaalkaart haar noemt, in dezelfde gebeurtenis als de nieuwkomer."}
+    - {id: ontwikkeling, label: Ontwikkeling, meervoud: ontwikkelingen, uitleg: "Ontwikkeling met status akkoord of voorstel waar een signaal van de nieuwkomer bij hoort."}
+    - {id: deelopgave, label: Deelopgave, meervoud: deelopgaven, uitleg: "Deelopgave uit de transitiekaart die bij de ontwikkeling is getoetst (Jev stelt voor, de mens bevestigt)."}
+    - {id: groep, label: Groep, meervoud: groepen, uitleg: "Groep van nieuwkomers volgens de groepsregels in deze kaart. Afgeleid."}
+    - {id: knelpunt, label: Knelpunt, meervoud: knelpunten, uitleg: "Knelpunt uit de knelpuntenkaart. De koppeling loopt via de soort gebeurtenis en is een voorstel."}
+    - {id: instrument, label: Instrument, meervoud: instrumenten, uitleg: "Instrument dat de knelpuntenkaart bij het knelpunt noemt. Of de nieuwkomer het gebruikt, staat niet in de radar."}
+    - {id: bericht, label: Bericht, meervoud: berichten, uitleg: "Eén signaalkaart waarin drie of meer nieuwkomers tegelijk verschijnen."}
+
+  teksten:
+    voorbeelden: Kies een vraag
+    wat_je_ziet: Wat je ziet
+    bolletjes: Bolletjes
+    lijnen: Lijnen
+    gaten: Wat ontbreekt
+    alle_gaten: Alle gaten in de data
+    in_beeld: "{n} van {totaal} {wat} in beeld"
+    zoek: Zoek een naam
+    alles: Alles tonen
+    midden: Zet in het midden
+    terug: Terug naar de uitleg
+    klik: Klik op een bolletje voor de bron en de koppelpunten.
+    lijn_kop: Wat betekent deze lijn?
+    geen_signalen: "Geen signaal aan deze lijn. De bron geeft alleen het aantal."
+    niet_beschikbaar: Deze knoop staat niet in de huidige data.
+    leeg: Geen nieuwkomers bij deze vraag in deze periode. Kies een andere vraag of een langere periode.
+    periode: Nieuw sinds
+    dagen: dagen
+
+  # Periode in dagen; de eerste is de standaard.
+  periodes: [30, 60, 90]
+
+  # Groepsregels, in volgorde: de eerste regel die past, wint. Een regel past als iedere genoemde voorwaarde past
+  # (rollen, gebeurtenissen en via: minstens één treffer; ontwikkeling: minstens één ontwikkeling). Wie "of" wil, maakt twee
+  # regels. De laatste regel zonder voorwaarden vangt de rest. Rollen en gebeurtenissen zijn de waarden uit de signaalkaart;
+  # via is de sleutel van een bekende speler.
+  groepen:
+    - {id: ontwikkeling, label: Draagt een ontwikkeling, kleur: "#154273", ontwikkeling: true}
+    - {id: toezicht, label: Toezichthouder, kleur: "#a90061", rollen: [regulator]}
+    - {id: politiek, label: Politiek, kleur: "#d77aa8", via: [tweede-kamer-der-staten-generaal]}
+    - {id: geld, label: "Vestiging, geld of overname", kleur: "#2a8c6f", gebeurtenissen: [financing, facility_announcement, acquisition], rollen: [recipient, investor, owner, producer]}
+    - {id: kennis, label: Kennis en onderzoek, kleur: "#c77d1a", gebeurtenissen: [research]}
+    - {id: los, label: Nog los, kleur: "#7a8fa3"}
+
+  # Ruis: hoogstens `max_signalen` signalen, en bovendien uit een bericht met minstens `bericht_minimaal` nieuwkomers
+  # of zonder enig koppelpunt (technologie, ontwikkeling of bekende speler). Alleen een vraag met toon_ruis laat ruis zien.
+  ruis:
+    max_signalen: 1
+    bericht_minimaal: 5
+    tekst_bericht: "één signaal, uit een bericht met veel nieuwkomers"
+    tekst_los: "één signaal, geen enkel koppelpunt"
+
+  # Een bericht met minstens zoveel nieuwkomers wordt een knoop (soort bericht).
+  bericht_minimaal: 3
+
+  relaties:
+    - id: nieuwkomer_technologie
+      label: Nieuwkomer en technologie
+      lijntekst: noemt technologie
+      kleur: "#4bcee7"
+      uitleg: De nieuwkomer en de technologie staan in dezelfde gebeurtenis van een signaalkaart.
+      van: nieuwkomer
+      naar: technologie
+      herkomst: bron
+      standaard_aan: false
+    - id: nieuwkomer_ontwikkeling
+      label: Nieuwkomer en ontwikkeling
+      lijntekst: draagt ontwikkeling
+      kleur: "#2f7d4f"
+      uitleg: "Een signaal met de nieuwkomer hoort bij de ontwikkeling. Gestippeld in de knoop: de ontwikkeling is nog een voorstel."
+      van: nieuwkomer
+      naar: ontwikkeling
+      herkomst: bron
+      standaard_aan: true
+    - id: ontwikkeling_deelopgave
+      label: Ontwikkeling en deelopgave
+      lijntekst: raakt deelopgave
+      kleur: "#154273"
+      uitleg: "De ontwikkeling is getoetst op de transitiekaart. Het gewicht is de kans (0 tot 10). Jev stelt voor, de mens bevestigt."
+      van: ontwikkeling
+      naar: deelopgave
+      herkomst: bron
+      standaard_aan: true
+    - id: nieuwkomer_bekende_speler
+      label: Nieuwkomer en bekende speler
+      lijntekst: kwam binnen via
+      kleur: "#9fb1c1"
+      uitleg: "De nieuwkomer staat in dezelfde gebeurtenis als een organisatie die al vóór de periode in de radar stond. De lijn zegt niet wat ze samen doen."
+      van: nieuwkomer
+      naar: bekende_speler
+      herkomst: bron
+      standaard_aan: false
+    - id: nieuwkomer_groep
+      label: Nieuwkomer en groep
+      lijntekst: hoort bij groep
+      kleur: "#7a8fa3"
+      uitleg: "Afgeleid met de groepsregels in deze kaart: eerst de ontwikkeling, dan de rol, dan de gebeurtenis."
+      van: nieuwkomer
+      naar: groep
+      herkomst: afgeleid
+      standaard_aan: false
+    - id: nieuwkomer_knelpunt
+      label: Nieuwkomer en knelpunt
+      lijntekst: mogelijk geremd door
+      kleur: "#a90061"
+      uitleg: "Afgeleid, niet in de bron: de soort gebeurtenis van de nieuwkomer past bij het mechanisme van het knelpunt. Voorstel; één bedrijf is een waarneming."
+      van: nieuwkomer
+      naar: knelpunt
+      herkomst: afgeleid
+      standaard_aan: false
+    - id: knelpunt_instrument
+      label: Knelpunt en instrument
+      lijntekst: adresseert
+      kleur: "#d77aa8"
+      uitleg: De knelpuntenkaart noemt dit instrument bij het knelpunt.
+      van: knelpunt
+      naar: instrument
+      herkomst: kaart
+      standaard_aan: false
+    - id: nieuwkomer_bericht
+      label: Nieuwkomer en bericht
+      lijntekst: uit bericht
+      kleur: "#b7c4cf"
+      uitleg: "De nieuwkomer komt uit een bericht waarin drie of meer nieuwkomers tegelijk verschijnen, zoals een beursoverzicht of een interview."
+      van: nieuwkomer
+      naar: bericht
+      herkomst: bron
+      standaard_aan: false
+
+  gaten:
+    - {id: nieuwkomer_zonder_koppelpunt, tekst: "Nieuwkomers zonder technologie, ontwikkeling of bekende speler"}
+    - {id: nieuwkomer_zonder_deelopgave, tekst: "Nieuwkomers die niet tot een deelopgave te volgen zijn"}
+    - {id: ontwikkeling_nog_voorstel, tekst: "Ontwikkelingen van nieuwkomers die nog niet zijn beoordeeld. Kandidaat voor Onder de radar.", label: voorstel}
+    - {id: nieuwkomer_ruis, tekst: "Nieuwkomers die volgens de ruisregel ruis zijn. Standaard verborgen."}
+    - {id: knelpunt_zonder_instrument, tekst: "Kandidaat-knelpunten zonder instrument in de knelpuntenkaart", label: voorstel}
+
+  voorbeelden:
+    - titel: Wie is nieuw en raakt mijn opgave?
+      vraag: Welke nieuwkomers hangen aan een ontwikkeling, en welke deelopgave raakt die ontwikkeling?
+      voor: opgavemanager
+      uitleg: >-
+        Ieder blauw bolletje is een nieuwkomer. De lijn loopt naar de ontwikkeling waar een signaal van hem bij hoort,
+        en van daar naar de deelopgave die de ontwikkeling raakt. Een gestippelde ontwikkeling is nog een voorstel.
+      focus: null
+      relaties: [nieuwkomer_ontwikkeling, ontwikkeling_deelopgave]
+      diepte: 1
+      gaten: [nieuwkomer_zonder_deelopgave, ontwikkeling_nog_voorstel]
+    - titel: Via wie kwam hij binnen?
+      vraag: Met welke bekende speler staat de nieuwkomer in dezelfde gebeurtenis?
+      voor: beide
+      uitleg: >-
+        De lijn verbindt een nieuwkomer met een organisatie die al in de radar stond en in hetzelfde bericht voorkomt.
+        De lijn zegt niet wat zij samen doen; zij laat wel zien via welk netwerk de nieuwkomer binnenkwam.
+      focus: null
+      relaties: [nieuwkomer_bekende_speler]
+      diepte: 1
+      gaten: [nieuwkomer_zonder_koppelpunt]
+    - titel: Welke beweging dragen ze samen?
+      vraag: In welke groepen vallen de nieuwkomers volgens de groepsregels?
+      voor: beide
+      uitleg: >-
+        Code deelt de nieuwkomers in met vaste regels: eerst wie een ontwikkeling draagt, dan de rol (toezicht, politiek),
+        dan de gebeurtenis (geld, kennis). De groep Nog los is de rest. Een nieuwkomer hoort bij één groep.
+      focus: null
+      relaties: [nieuwkomer_groep, nieuwkomer_ontwikkeling]
+      diepte: 1
+      gaten: [nieuwkomer_zonder_koppelpunt]
+    - titel: Wat remt hen, en wat doet RVO al?
+      vraag: Welk knelpunt past bij de gebeurtenis van de nieuwkomer, en welk instrument noemt de kaart daarbij?
+      voor: opgavemanager
+      uitleg: >-
+        De soort gebeurtenis van de nieuwkomer (geld, vestiging, regels, lancering) wijst naar een kandidaat-knelpunt uit
+        de knelpuntenkaart. Van het knelpunt loopt een lijn naar het instrument dat de kaart erbij noemt.
+        Dit is een voorstel: één bedrijf is een waarneming, geen knelpunt.
+      focus: null
+      relaties: [nieuwkomer_knelpunt, knelpunt_instrument]
+      diepte: 1
+      gaten: [knelpunt_zonder_instrument]
+    - titel: Wat is ruis?
+      vraag: Welke nieuwkomers komen uit één bericht met veel namen, en wie heeft geen enkel koppelpunt?
+      voor: specialist
+      uitleg: >-
+        Lichte bolletjes zijn ruis: één signaal, uit een bericht met veel namen of zonder enig koppelpunt. Het bericht
+        staat als eigen knoop, met alle nieuwkomers eromheen. Bij de andere vragen is ruis verborgen.
+      focus: null
+      relaties: [nieuwkomer_bericht]
+      diepte: 1
+      toon_ruis: true
+      gaten: [nieuwkomer_ruis]

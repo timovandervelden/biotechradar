@@ -1,0 +1,29 @@
+# Ontdubbelen: welke signalen over hetzelfde nieuws gaan. Eén regel voor de hele radar.
+#
+# Lees via src/radar_app/kaartenset.py (pad "ontdubbelen"). De code in src/radar_app/ontdubbelen.py past de regel toe; geen AI.
+# Hetzelfde nieuws uit meer bronnen is één nieuwsfeit: één hoofdsignaal, de andere bronnen eronder. Tellen gaat per nieuwsfeit.
+# Regel: gepubliceerd binnen `dagen` van elkaar, en titel plus samenvatting delen genoeg woorden (`overlap`).
+# Noemen beide titels vóór de dubbele punt dezelfde organisatie, dan volstaat minder overlap (`overlap_met_organisatie`).
+# Overlap = gedeelde woorden gedeeld door alle woorden van beide signalen (Jaccard). Woorden korter dan `min_woordlengte`
+# en de stopwoorden tellen niet mee.
+
+kaart: ontdubbelen
+versie: "1.0-concept"
+peildatum: 2026-10-27
+review_status: concept
+herkomst: voorstel
+
+dagen: 3
+overlap: 0.25
+overlap_met_organisatie: 0.12
+min_woordlengte: 3
+
+# Scheiders tussen organisaties in het deel van de titel vóór de dubbele punt ("Oobli en Cosun Ingredients: ...").
+organisatie_scheiders: [",", " en ", " and ", " & "]
+# Het deel vóór de dubbele punt telt alleen als organisatie als de dubbele punt binnen zoveel tekens staat.
+organisatie_max_tekens: 80
+
+stopwoorden: [
+  aan, als, bij, dat, die, door, een, eerste, het, hun, met, naar, nieuw, nieuwe, ook, over, van, voor, wordt, zijn, zich,
+  and, are, but, first, for, from, has, have, its, new, not, the, their, this, to, was, will, with,
+]

@@ -1,0 +1,68 @@
+# Sjabloon voor de knelpuntenkaart van een nieuw domein (contextkaart-v1)
+#
+# Kopieer dit bestand naar kaarten/domeinen/<domein>/knelpuntenkaart.yaml en noem het in kaarten/kaartenset.yaml.
+# Contract: docs/contracts/nieuwe-pipeline/08-contextkaarten-en-codeboek.md. Controle: python3 scripts/check_contextkaarten.py --map kaarten/domeinen/<domein>.
+# Toegestane waarden (domein, mechanisme, niveau, fase) staan in src/radar_app/context_cards.py.
+# Ieder knelpunt hangt aan een letterlijke passage uit een bron. Onbekend is {value_state: UNKNOWN}, geen aanname.
+# herkomst per knelpunt: welk veld komt uit de bron (bron), uit een bestaande kaart (kaart) of is nieuw (voorstel_agent).
+
+kaart: knelpuntenkaart
+schema_versie: contextkaart-v1
+kaartversie: "0.1-concept"
+peildatum: <jjjj-mm-dd>
+status: concept
+eigenaar: {value_state: UNKNOWN, noot: "Eigenaar nog niet aangewezen."}
+bronnen:
+  - id: <bron-id>                 # kleine letters, cijfers en streepjes
+    titel: "<titel van de bron>"
+    uitgever: "<uitgever>"
+    datum: <jjjj-mm-dd>
+    soort: "<pdf, presentatie, webpagina of werkkaart>"
+    url: {value_state: UNKNOWN, noot: "<waar de bron staat, of waarom er geen url is>"}
+    noot: "<wat de bron wel en niet dekt>"
+
+regels:                           # algemene regels; gaan één keer per lens mee naar Jev en het taalmodel
+  - id: R1
+    tekst: "<regel>"
+    herkomst: voorstel_agent
+
+knelpunten:
+  - id: <code>                    # bijvoorbeeld een letter voor de soort plus een volgnummer
+    naam: "<het knelpunt in één zin>"
+    omschrijving: "<wat het knelpunt is en wat het afremt>"
+    domein: <waarde uit BOTTLENECK_DOMAINS>
+    matchbaar: true               # false zolang de bron ontbreekt; dan gaat het knelpunt niet naar een model
+    mechanisme: [<waarde uit MECHANISM_KINDS>]
+    niveau: [<NL, EU, regionaal of internationaal>]
+    getroffen_actoren: ["<wie last heeft>"]
+    belemmerde_activiteit: ["<wat niet of trager gebeurt>"]
+    getroffen_fase: [<verkennen, ontwikkelen of opschalen>]
+    herkenning: ["<woorden waaraan je het knelpunt in een bron herkent>"]
+    geen_bewijs: ["<wat lijkt te passen maar geen bewijs is>"]
+    ja_als: "<wanneer een bron dit knelpunt toont>"
+    nee_als: "<wanneer een bron dit knelpunt niet toont>"
+    grensgevallen:
+      - situatie: "<voorbeeld uit een bron>"
+        antwoord: ja
+        waarom: "<waarom>"
+    verergert_als: ["<signaal dat het knelpunt groter maakt>"]
+    verbetert_als: ["<signaal dat het knelpunt kleiner maakt>"]
+    instrumenten:
+      - naam: "<instrument dat het knelpunt kan adresseren>"
+        relatie: "<een te onderzoeken relatie, geen instrumentfit>"
+        in_set: false             # true als het instrument op de instrumentenkaart staat
+    transitie: [<ID uit de transitiekaart of de lens, bijv. SYS-02>]
+    mogelijke_rvo_rol: "<wat RVO kan doen, volgens de bron>"
+    bron:
+      document: <bron-id>
+      plek: "<pagina of slide>"
+      passage: "<letterlijke passage>"
+    peildatum: <jjjj-mm-dd>
+    onbekendheden: ["<wat nog niet bekend is>"]
+    herkomst:
+      bron: [bron]
+      kaart: []
+      voorstel_agent: [naam, omschrijving]
+    review:
+      status: concept
+      opmerking: "Nog niet door een specialist beoordeeld."

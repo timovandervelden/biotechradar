@@ -1,0 +1,10 @@
+[Unit]
+Description=Inname van alle actieve feeds en synchronisatie van de bronvoorraad van de Biotech Radar V5
+After=biotech-radar-v5a-new-pipeline.service
+Wants=biotech-radar-v5a-new-pipeline.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/biotech-radar-v5a-new
+EnvironmentFile=%h/.config/biotech-radar-v5a-new-pipeline.env
+ExecStart=%h/projects/biotech-radar-v5a-new/.venv/bin/python scripts/sync_source_inventory.py

@@ -1,0 +1,80 @@
+# Sjabloon voor de instrumentenkaart van een nieuw domein (contextkaart-v1)
+#
+# Kopieer dit bestand naar kaarten/domeinen/<domein>/instrumentenkaart.yaml en noem het in kaarten/kaartenset.yaml.
+# Contract: docs/contracts/nieuwe-pipeline/08-contextkaarten-en-codeboek.md. Controle: python3 scripts/check_contextkaarten.py --map kaarten/domeinen/<domein>.
+# Toegestane waarden (soort, aanvraagbaar, domein, steunvorm, activiteit, fase, ordegrootte, regio, status) staan in src/radar_app/context_cards.py.
+# Een instrument op deze kaart is context. Een koppeling met een signaal is een te onderzoeken relatie, geen instrumentfit of advies.
+# Ieder instrument staat ook in instrumentindex.yaml in deze map, met hetzelfde id.
+
+kaart: instrumentenkaart
+schema_versie: contextkaart-v1
+kaartversie: "0.1-concept"
+peildatum: <jjjj-mm-dd>
+status: concept
+eigenaar: {value_state: UNKNOWN, noot: "Eigenaar nog niet aangewezen."}
+bronnen:
+  - id: <bron-id>
+    titel: "<titel van de bron>"
+    uitgever: "<uitgever>"
+    datum: <jjjj-mm-dd>
+    soort: "<werkkaart, dataset of webpagina>"
+    url: {value_state: UNKNOWN, noot: "<waar de bron staat>"}
+
+regels:
+  - id: R1
+    tekst: "<regel>"
+    herkomst: voorstel_agent
+
+instrumenten:
+  - id: <LOKET-NAAM>              # bijvoorbeeld RVO-... of NGF-...
+    aliassen: []
+    naam: "<officiële naam>"
+    soort: <regeling of ngf_project>
+    aanvraagbaar: <ja, consortium, indirect of nee>
+    domein: [<waarde uit DOMAINS>]
+    programma: "<programma>"
+    beheerder: "<ministerie of beheerder>"
+    uitvoerder: "<uitvoerder>"
+    rvo_rol: "<wat RVO doet>"
+    aanvraagroute: "<hoe een bedrijf aanvraagt>"
+    doel: "<doel van het instrument>"
+    steunvorm: [<waarde uit SUPPORT_FORMS>]
+    activiteit: [<waarde uit ACTIVITIES>]
+    fase: [<verkennen, ontwikkelen of opschalen>]
+    doelgroep: ["<wie kan aanvragen>"]
+    ordegrootte: [<waarde uit ORDERS_OF_MAGNITUDE>]
+    budget: {value_state: UNKNOWN, noot: "<bedrag met peildatum, of waarom onbekend>"}
+    regio: [<NL, EU of buiten-EU>]
+    thema: [<thema>]
+    samenwerking_verplicht: nee
+    cofinanciering: {value_state: UNKNOWN}
+    voorwaarden:
+      - id: C1
+        as: <waarde uit CONDITION_AXES>
+        regel: <in, =, >=, <= of tekst>
+        waarde: [<waarde>]
+        tekst: "<de voorwaarde in één zin>"
+        gebruik: <voorselectie of verificatie>
+        bron: [<bron-id van het instrument>]
+    uitsluitingen: []
+    status: {waarde: <waarde uit INSTRUMENT_STATUS>, value_state: KNOWN}
+    status_geldig_op: <jjjj-mm-dd>
+    open_tot: {value_state: UNKNOWN}
+    openstelling: {value_state: UNKNOWN}
+    bronnen:
+      - id: <bron-id van het instrument>
+        soort: "<RVO-pagina of handleiding>"
+        titel: "<titel>"
+        url: "<https://...>"
+        datum: <jjjj-mm-dd>
+        gecontroleerd_op: <jjjj-mm-dd>
+        passages:
+          - {id: "<LOKET-NAAM>:passage-01", tekst: "<letterlijke passage>"}
+    onbekendheden: ["<wat nog niet bekend is>"]
+    herkomst:
+      bron: [naam, doel, status, bronnen]
+      kaart: []
+      voorstel_agent: [activiteit, thema, voorwaarden]
+    review:
+      status: concept
+      opmerking: "Nog niet door een instrumentspecialist beoordeeld."

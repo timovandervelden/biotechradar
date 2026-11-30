@@ -1,0 +1,621 @@
+# Briefing: de opzet van de briefing voor de opgavemanager. Hier stel je in welke onderdelen erin komen, in welke volgorde,
+# met welke regel en hoe lang (diepte briefing, uitvoer), welke blokken het model krijgt en de schrijfopdracht.
+#
+# Lees via src/radar_app/kaartenset.py (pad "briefing"). De code bouwt het dossier uit de ontwikkeling en de kaarten
+# en controleert de verwijzingen in het antwoord. Wat het model leest en schrijft, staat hier.
+# Twee dieptes per ontwikkeling: overzicht (kort kaartje voor de opgavemanager) en verdieping (alle blokken). Ze delen het dossier.
+# Plus de keuze voor de periode (selectie): alle bekende ontwikkelingen en de voorgestelde onder de radar, met het voorstel van de radar.
+# En de diepte briefing: één verhaal over de gekozen ontwikkelingen samen, met de pagina in drie stappen,
+# de opbouw van het document en de knoppen die de pagina per run anders mag zetten.
+
+kaart: briefing
+versie: "1.0-concept"
+peildatum: 2026-11-03
+review_status: concept
+herkomst: voorstel
+
+# Hoogstens zoveel signalen gaan in het dossier: de nieuwste. Zo blijft de invoer binnen het profiel.
+# Zonder periode zijn dat signalen met akkoord; met een periode de signalen uit de periode met een status uit selectie.plaatsing.
+max_signalen: 30
+
+# Hoogstens zoveel bronfragmenten per signaal gaan in het dossier.
+bronfragmenten: 2
+
+# Het blok nederland toont zoveel Nederlandse signalen, de nieuwste. Ze krijgen een nummer, ook boven het aantal signalen.
+# Nederlands betekent: regio Nederland, dezelfde regel als op de pagina Signalen (kaart regio).
+nederland_signalen: 3
+
+# Het blok niet_geplaatst toont zoveel signalen, de nieuwste: relevante signalen uit de periode over de technologie van de
+# ontwikkeling die onder geen gevolgde ontwikkeling staan. Ze krijgen een nummer met L, zoals O1-L2.
+niet_geplaatst_signalen: 5
+
+# Beleid in de periode: relevante signalen uit de periode met een gebeurtenis van deze soort, één per gebeurtenis.
+# Eerst de regio's in deze volgorde, dan de rest; binnen een regio het nieuwste. Zoveel kandidaten gaan naar Jev.
+# Jev toetst bij "Maak briefing" per kandidaat of het een besluit, regel, toelating of plan van een overheid of
+# toezichthouder is (transitiekaart, toets.briefing.beleid_periode). Vanaf de drempel telt het; de briefing krijgt er
+# hoogstens getoond, met nummer B1, B2 enzovoort.
+beleid_periode:
+  gebeurtenis: [regulatory]
+  regio: [nl, europa]
+  kandidaten: 12
+  drempel: 0.7
+  getoond: 5
+
+# Keuze voor de periode: alle bekende ontwikkelingen en de voorgestelde ontwikkelingen onder de radar, met een voorstel
+# van 5 + 5. Code, geen model.
+# De specialist mag het voorstel wijzigen binnen de grenzen.
+selectie:
+  periode_dagen: 30
+  plaatsing: [akkoord, voorstel]
+  bekend: 5
+  onder_de_radar: 5
+  # Zoveel mag de specialist kiezen: [minstens, hoogstens]. Zo blijft de invoer binnen het modelprofiel.
+  grenzen:
+    bekend: [1, 6]
+    onder_de_radar: [0, 6]
+  # De beweging van een bekende ontwikkeling in de periode, in de volgorde waarin een expert leest.
+  # nieuw: het eerste signaal van de ontwikkeling valt in de periode. De andere waarden komen uit de richting in de periode.
+  # stil: geen signaal in de periode; zo'n ontwikkeling is niet te kiezen.
+  beweging:
+    - {id: nieuw, label: nieuw}
+    - {id: remt, label: remt}
+    - {id: gemengd, label: gemengd}
+    - {id: versterkt, label: versterkt}
+    - {id: onbekend, label: richting onbekend}
+    - {id: stil, label: stil}
+  # Relevant: de ontwikkeling toont in de periode iets nieuws of iets wat remt. Het voorstel kiest eerst de relevante
+  # ontwikkelingen en vult daarna aan. Een kenmerk is nieuw als geen ouder signaal van de ontwikkeling het heeft.
+  relevant:
+    beweging: [nieuw, remt, gemengd]
+    kenmerken: {gebeurtenis: een nieuwe soort gebeurtenis, trl: een hogere TRL, nederland: de eerste Nederlandse partij}
+  # De volgorde van beide lijsten en van het voorstel. De code kent deze sleutels:
+  # veranderd (relevant, zie hierboven), nederland (minstens één Nederlands signaal in de periode), laatste_nederland (het
+  # nieuwste Nederlandse signaal), laatste (het nieuwste signaal) en bronnen (verschillende bronnen in de periode).
+  # Zo ontstaan vier treden: veranderd en Nederlands, alleen veranderd, alleen Nederlands, de rest. Stil staat onderaan.
+  volgorde: [veranderd, nederland, laatste_nederland, laatste, bronnen]
+  # Alleen bevestigde relaties voegen signalen samen tot één gebeurtenis; een open koppelvoorstel niet.
+  samenvoegen: [zelfde_publicatie, zelfde_bron_en_titel, zelfde_event, zelfde_nieuws]
+  dragend: 3
+  # Signalen uit deze regio's gaan voor, in deze volgorde: bij de dragende signalen en bij de signalen die een nummer krijgen.
+  # De rest van de wereld is context. De regio komt uit de kaart regio, dezelfde regel als op de pagina Signalen.
+  regio: [nl, europa]
+  telwoorden:
+    bronnen: [bron, bronnen]
+    signalen: [signaal, signalen]
+  waarom:
+    bekend: "{bronnen} en {signalen} in de periode"
+    voorstel: ", waarvan {voorstel} als voorstel"
+    stil: "Geen signaal in de periode"
+    relevant: ". Relevant: {redenen}"
+    niet_relevant: ". Niets nieuws en geen rem in de periode"
+    niet_geplaatst: ". Ook {signalen} over dezelfde technologie, nog niet geplaatst"
+  keuzelogica:
+    - "Bekende ontwikkelingen: hoogstens {bekend}. Alleen ontwikkelingen met minstens één signaal in de periode, met akkoord of als voorstel."
+    - "Een signaal met de status voorstel is nog niet bevestigd door een specialist. Het telt mee en krijgt het label voorstel."
+    - "Signalen over dezelfde publicatie of gebeurtenis tellen als één signaal. Dat geldt alleen bij een bevestigde koppeling: zelfde publicatie, zelfde bron, dag en titel, of hetzelfde canonieke event. Een open koppelvoorstel telt niet. Van zo'n gebeurtenis telt één signaal: akkoord voor voorstel, dan gerealiseerd, dan het nieuwste."
+    - "Het voorstel kiest in vier treden. Eerst de ontwikkelingen waarin iets veranderde en met minstens één Nederlands signaal in de periode. Dan die waarin alleen iets veranderde. Dan die met alleen een Nederlands signaal. Dan de rest."
+    - "Iets veranderd betekent: de beweging {relevant_beweging}, of voor het eerst {relevant_kenmerken}. Nederlands is dezelfde regel als op de pagina Signalen."
+    - "Binnen een trede gaat het nieuwste Nederlandse signaal voor, dan het nieuwste signaal, dan het aantal verschillende bronnen in de periode."
+    - "De richting telt de gebeurtenissen op één signaal per gebeurtenis uit de periode, met akkoord of als voorstel."
+    - "Per bekende ontwikkeling {dragend} dragende signalen uit de periode, nooit twee over dezelfde gebeurtenis: eerst Nederland, dan Europa, dan akkoord voor voorstel, dan gerealiseerd voor aangekondigd of gepland, dan een bron die nog niet gekozen is, dan het nieuwste."
+    - "Nieuw op de radar: hoogstens {onder_de_radar} voorgestelde ontwikkelingen. Die volgt de radar nog niet, en een specialist heeft ze nog niet beoordeeld. Hun signalen staan er als voorstel onder."
+    - "De voorgestelde ontwikkelingen volgen dezelfde treden als de bekende. Een voorgestelde ontwikkeling zonder signaal in de periode is niet te kiezen."
+    - "Met een gekozen opgave doen alleen de ontwikkelingen mee met die opgave als hoofdopgave: de opgave van hun eerste geraakte deelopgave in de transitiekaart. Zonder keuze doen alle opgaven mee."
+    - "De lijst van bekende ontwikkelingen toont ze allemaal, in dezelfde volgorde als het voorstel. Als laatste stil: geen signaal in de periode."
+    - "Een stille ontwikkeling is niet te kiezen. Zij heeft geen dossier in de periode."
+    - "Per ontwikkeling telt de radar ook de relevante signalen uit de periode over dezelfde technologie die onder geen gevolgde ontwikkeling staan, één per gebeurtenis. Ze tellen niet mee voor de keuze, de richting en de bronnen. Het dossier toont de nieuwste in het blok 'Ook in de periode, nog niet geplaatst'."
+    - "De specialist mag het voorstel wijzigen: {bekend_min} tot en met {bekend_max} bekende ontwikkelingen en {onder_min} tot en met {onder_max} voorgestelde ontwikkelingen. De summary vermeldt dan dat de specialist afweek, en wat erbij en eruit ging."
+
+# Profielen naast de summary. Een profiel kiest andere inhoud uit de radar.
+# onder_de_radar: de bijlage met Nederlandse innovaties die de radar nog niet kent. Code kiest, geen model (briefing_bijlage).
+# Streng: een signaal komt alleen in aanmerking als het:
+# - in de periode valt en volgens de triage aanhaakt;
+# - Nederlands is (regio nl, kaart regio);
+# - een gebeurtenis uit `gebeurtenissen` heeft waarin een Nederlands bedrijf de rol heeft die daar staat;
+# - een inhoudelijke technologie heeft (lens, technologieen): uit de triage, of anders uit de technologieën die de
+#   signaalkaart noemt, via de trefwoorden van de lens;
+# - de gekozen opgave raakt (zonder keuze telt iedere opgave);
+# - in geen ontwikkeling staat, of daar een bedrijf brengt dat geen eerder signaal van die ontwikkeling noemt.
+profielen:
+  onder_de_radar:
+    naam: "Bijlage: Nederlandse innovaties onder de radar"
+    uitleg: "Nieuwe innovaties, toepassingen en startups van Nederlandse bedrijven die de radar nog in geen ontwikkeling volgt."
+    aantal: 5
+    # Per soort gebeurtenis (extractieschema, event_type) de rollen waarin het Nederlandse bedrijf de vernieuwer is
+    # (organizations.role), met het label in de bijlage. Andere soorten (partnerschap, regelgeving, overname, overig) tellen niet.
+    gebeurtenissen:
+      launch: {label: "Nieuw product of toepassing", rollen: [producer, owner, partner]}
+      production: {label: "Eerste productie", rollen: [producer, owner]}
+      research: {label: "Nieuwe innovatie in ontwikkeling", rollen: [producer, owner, recipient, partner]}
+      financing: {label: "Investering in een vernieuwer", rollen: [recipient]}
+      partnership: {label: "Samenwerking aan een innovatie", rollen: [partner, producer, owner]}
+    # Hoogstens één signaal per bedrijf: vijf verschillende Nederlandse bedrijven.
+    per_bedrijf: 1
+    # De volgorde, hoogste eerst. De code kent: technologie_nieuw (de radar volgt in die opgave nog geen ontwikkeling over
+    # die technologie), niet_geplaatst (het signaal staat in geen ontwikkeling) en laatste (het nieuwste signaal).
+    volgorde: [technologie_nieuw, niet_geplaatst, laatste]
+    # De relevantie voor de opgave: de geraakte deelopgaven (triage) en de betekenis van de eerste uit de transitiekaart.
+    relevantie:
+      kop: "Relevant voor de opgave"
+      tekst: "{deelopgaven} ({opgave}). {betekenis}"
+      nieuw: " De radar volgt hier nog geen ontwikkeling over {technologie}."
+      nieuw_bedrijf: " Nieuw bedrijf in de ontwikkeling {ontwikkeling}."
+    # Op de pagina Summary, onder de inhoud. De specialist vinkt aan wat meegaat. De knop maakt de bijlage als eigen document,
+    # los van de summary (PDF en Markdown, zonder model).
+    laden: "Nederlandse innovaties ophalen."
+    leeg: "Geen nieuwe Nederlandse innovatie voor deze opgave in de periode."
+    kiezen: "Vink aan wat in de bijlage komt. De bijlage is een eigen document, los van de summary."
+    knop: "Maak bijlage"
+    geen: "Vink minstens één onderwerp aan."
+    bron: "Bron"
+    bestandsnaam: "{datum} HDT biotech bijlage onder de radar"
+
+# Hoe de radar de antwoorden van Jev telt, staat in kaarten/ontwikkelkaart.yaml (jev en de drempels bij bewijspunten, nodig en beleid).
+# De ontwikkelkaart, de duiding en dit dossier tellen zo op dezelfde manier.
+
+# Volgorde en koppen van het dossier. Ieder id heeft een bouwer in de code. Een blok zonder invoer heet onbekend.
+# De volgorde volgt de onderdelen per ontwikkeling: wat de ontwikkeling is, wat er veranderde, wat helpt en remt, partijen en
+# innovaties, de opgave, en wat het voor RVO betekent.
+blokken:
+  - {id: definitie, kop: Wat de ontwikkeling is}
+  - {id: beschrijving, kop: Wat al bekend was}
+  - {id: opgave, kop: Opgave en doel}
+  - {id: doelen, kop: Bijdrage aan de doelen}
+  - {id: opgaven, kop: Geraakte opgaven}
+  - {id: plek, kop: Plek in de transitie}
+  - {id: fase, kop: Fase}
+  - {id: richting, kop: Richting}
+  - {id: gebeurtenissen, kop: Gebeurtenissen}
+  - {id: nieuw, kop: Wat nieuw is}
+  - {id: niet_geplaatst, kop: "Ook in de periode, nog niet geplaatst", label: nog niet geplaatst}
+  - {id: nodig, kop: Wat nodig is}
+  - {id: knelpunt, kop: Knelpunt}
+  - {id: wat_stopt, kop: Wat stopt of vertraagt}
+  - {id: technologie, kop: Technologie}
+  - {id: bijdrage, kop: Bijdrage aan het doel}
+  - {id: regeling, kop: Regeling en gat}
+  - {id: beleid, kop: Beleid}
+  - {id: partijen, kop: Partijen}
+  - {id: nederland, kop: Wat gebeurt in Nederland}
+  - {id: impact, kop: Impact-steiger, label: interpretatie}
+  - {id: overheidstaken, kop: Overheidstaken bij fase en pad, label: interpretatie}
+  - {id: uitgangspunten, kop: Uitgangspunten van de bak}
+  - {id: witte_vlekken, kop: Witte vlekken in het instrumentarium}
+  - {id: veranderingen_rvo, kop: Wat de verandertheorie van RVO vraagt}
+  - {id: grenzen, kop: Grenzen}
+
+dieptes:
+  # Diepte 1: een kort kaartje per ontwikkeling voor de opgavemanager. Vier blokjes, ieder kort.
+  overzicht:
+    taak: Schrijf een kort kaartje over deze ontwikkeling uit het dossier.
+
+    instructie: |-
+      Je schrijft voor RVO een kort kaartje over één ontwikkeling in de transitie naar een duurzaam landbouw- en voedselsysteem.
+      De lezer is een opgavemanager. De lezer leest het kaartje in dertig seconden en stuurt het misschien door.
+      De invoer is een dossier in blokken. Ieder blok heeft een herkomst: kaart (transitiekaart of beleidsankers), code (geteld uit de signaalkaarten), voorstel (nog niet door een mens bevestigd) of mens (bevestigd door een specialist). Een blok met onbekend heeft geen invoer.
+      Regels:
+      - Kort en krachtig. Kies het belangrijkste; noem niet alles. Houd je aan het aantal zinnen en woorden per sectie.
+      - Schrijf in eenvoudig Nederlands (STE-stijl): korte zinnen, actieve vorm, geen vaktaal zonder uitleg.
+      - Schrijf over wat er in de transitie gebeurt. Schrijf niet over de signalen of de bronnen zelf.
+      - Noem bedrijven en organisaties bij naam, zoals het dossier ze noemt. Noem een Nederlandse partij als Nederlands.
+      - Iedere zin noemt in refs waarop hij steunt: signaalnummers (getal) of kaartverwijzingen (tekst, zoals VT-EIWIT, HP-2.3 of wennink-3). Gebruik alleen nummers en verwijzingen uit het dossier. Verzin geen nummers. Codes staan alleen in refs, nooit in de tekst: schrijf uit wat je bedoelt.
+      - Een aankondiging is geen realisatie. Zeg of een gebeurtenis aangekondigd, gepland of gerealiseerd is.
+      - Eén signaal is geen trend. Gebruik de tellingen in het dossier om te wegen.
+      - Een blok met herkomst voorstel is nog niet bevestigd. Schrijf dan 'volgens het voorstel'.
+      - Een signaal met plaatsing voorstel is nog niet bevestigd door een specialist. Schrijf dan 'volgens het voorstel'.
+      - beleid: gebruik alleen kernpunten uit het blok beleid. Zeg of de ontwikkeling meebeweegt met het kernpunt, of dat het beleid achterloopt. Geen beleidsnieuws herhalen.
+      - impact_op_rvo is interpretatie. Begin de zin met 'Mogelijk'. Gebruik het blok impact-steiger. Zeg op welk vlak iets gebeurt, niet wat RVO moet doen.
+      - Laat een sectie leeg als het dossier er niets over zegt.
+      - Gebruik alleen het dossier. Gebruik geen algemene kennis als feit.
+      - Geef geen beleidsadvies en geen subsidieadvies.
+      - Geef alleen JSON volgens het schema.
+
+    uitvoer:
+      kop: "Eén zin van hoogstens 15 woorden: wat deze ontwikkeling is."
+      secties:
+        - id: wat_er_gebeurt
+          kop: Wat er gebeurt
+          beschrijving: "1 of 2 zinnen, samen hoogstens 40 woorden. De belangrijkste gebeurtenis, met de partijen bij naam en de status."
+          max: 2
+        - id: betekenis_voor_opgave
+          kop: Betekenis voor de opgave
+          beschrijving: "1 zin van hoogstens 25 woorden. Naar welk doel van de deelopgave beweegt dit."
+          max: 1
+        - id: beleid
+          kop: Beleid
+          beschrijving: "0 of 1 zin van hoogstens 25 woorden. Beweegt het mee met een kernpunt, of loopt het beleid achter."
+          max: 1
+        - id: impact_op_rvo
+          kop: Impact op RVO
+          label: interpretatie
+          beschrijving: "0 of 1 zin van hoogstens 25 woorden, begint met 'Mogelijk'."
+          max: 1
+
+  # Diepte 2: de verdieping op één ontwikkeling. Alle blokken, langere tekst.
+  verdieping:
+    taak: Schrijf over deze ontwikkeling uit het dossier.
+
+    instructie: |-
+      Je schrijft voor RVO over één ontwikkeling in de transitie naar een duurzaam landbouw- en voedselsysteem.
+      De lezer is een opgavemanager en wil in twee minuten weten wat er in de transitie gebeurt en wat dat betekent voor de eigen opgave.
+      De invoer is een dossier in blokken. Ieder blok heeft een herkomst: kaart (transitiekaart of beleidsankers), code (geteld uit de signaalkaarten), voorstel (nog niet door een mens bevestigd) of mens (bevestigd door een specialist). Een blok met onbekend heeft geen invoer.
+      Regels:
+      - Schrijf in eenvoudig Nederlands (STE-stijl): korte zinnen, actieve vorm, geen vaktaal zonder uitleg.
+      - Schrijf over wat er in de transitie gebeurt. Schrijf niet over de signalen of de bronnen zelf.
+      - Noem bedrijven en organisaties bij naam, zoals het dossier ze noemt.
+      - Iedere zin noemt in refs waarop hij steunt: signaalnummers (getal) of kaartverwijzingen (tekst, zoals VT-EIWIT, HP-2.3 of wennink-3). Gebruik alleen nummers en verwijzingen uit het dossier. Verzin geen nummers. Codes staan alleen in refs, nooit in de tekst: schrijf uit wat je bedoelt.
+      - Een aankondiging is geen realisatie. Financiering is geen bewijs van uitvoering. Zeg of een gebeurtenis aangekondigd, gepland of gerealiseerd is.
+      - Eén signaal is geen trend. Gebruik de tellingen in het dossier om te wegen.
+      - Een blok met herkomst voorstel is nog niet bevestigd. Schrijf dan 'volgens het voorstel'.
+      - Een signaal met plaatsing voorstel is nog niet bevestigd door een specialist. Schrijf dan 'volgens het voorstel'.
+      - betekenis_voor_opgave: verbind de gebeurtenissen met het doel van de deelopgave. Wat het blok grenzen niet als bewijs telt, noem je niet als effect.
+      - beleid: gebruik alleen kernpunten uit het blok beleid. Zeg wat de gebeurtenissen laten zien over dat kernpunt.
+      - impact_op_rvo is interpretatie. Begin iedere zin met 'Mogelijk'. Gebruik het blok impact-steiger. Zeg op welk vlak iets gebeurt, niet wat RVO moet doen.
+      - onzeker: wat het dossier niet laat zien of wat elkaar tegenspreekt. Gebruik de tegenvraag uit het blok grenzen.
+      - Schrijf 'mogelijk' als je een verband afleidt dat het dossier niet zelf noemt.
+      - Gebruik alleen het dossier. Gebruik geen algemene kennis als feit.
+      - Geef geen beleidsadvies en geen subsidieadvies.
+      - Geef alleen JSON volgens het schema.
+
+    # Het antwoord: een kop en secties met zinnen. Iedere zin heeft refs naar het dossier; de code laat onbekende refs weg.
+    # Een zin zonder bekende ref valt weg, behalve in een sectie met bron_verplicht: false.
+    uitvoer:
+      kop: "Eén zin van hoogstens 20 woorden: wat er in deze ontwikkeling gebeurt."
+      secties:
+        - id: wat_er_gebeurt
+          kop: Wat er gebeurt
+          beschrijving: "2 tot 5 zinnen. Wat verandert er, waar en wanneer. Noem de status: aangekondigd, gepland of gerealiseerd."
+          max: 5
+        - id: partijen
+          kop: Partijen
+          beschrijving: "1 tot 4 zinnen. Welke bedrijven en organisaties zetten de stap, en wat is de Nederlandse betrokkenheid."
+          max: 4
+        - id: betekenis_voor_opgave
+          kop: Betekenis voor de opgave
+          beschrijving: "1 tot 3 zinnen. Wat betekent dit voor het doel van de deelopgave."
+          max: 3
+        - id: beleid
+          kop: Beleid
+          beschrijving: "0 tot 3 zinnen. Welke kernpunten uit het beleid raken deze gebeurtenissen."
+          max: 3
+        - id: impact_op_rvo
+          kop: Impact op RVO
+          label: interpretatie
+          beschrijving: "0 tot 3 zinnen, iedere zin begint met 'Mogelijk'. Op welk vlak van het handelingsperspectief gebeurt iets."
+          max: 3
+        - id: onzeker
+          kop: Onzeker
+          beschrijving: "Hoogstens 3 zinnen. Wat het dossier niet laat zien of wat elkaar tegenspreekt."
+          max: 3
+          bron_verplicht: false
+
+  # Diepte 3: één briefing over de gekozen bekende en voorgestelde ontwikkelingen van de periode, in één modelaanroep.
+  # De invoer: per bekende ontwikkeling het dossier van de periode (ref O1, O2 ...), per voorgestelde ontwikkeling de
+  # veranderingszin en de signalen (ref R1, R2 ...).
+  # Signaalnummers zijn uniek over de hele invoer: O1-3 is signaal 3 van ontwikkeling O1, R2-1 is signaal 1 van R2.
+  # De pagina mag per run de keuze, de blokken, de schrijfopdracht, de lengte, het aantal signalen en het aantal
+  # bronfragmenten anders zetten. De run bewaart wat zij kreeg en wat anders stond dan deze kaart.
+  briefing:
+    taak: Schrijf één summary voor de opgavemanager over de gekozen bekende en voorgestelde ontwikkelingen van deze periode.
+
+    # Welke blokken van het dossier het model per bekende ontwikkeling krijgt. Een blok dat uit staat, gaat niet mee.
+    blokken: [definitie, beschrijving, opgave, doelen, opgaven, plek, fase, richting, gebeurtenissen, nieuw, niet_geplaatst, nodig, knelpunt, wat_stopt,
+              technologie, bijdrage, regeling, beleid, partijen, nederland, impact, overheidstaken, uitgangspunten, witte_vlekken, veranderingen_rvo, grenzen]
+    # Hoogstens zoveel signalen per ontwikkeling: eerst de dragende signalen uit de keuze, dan Nederland en Europa, dan de nieuwste.
+    signalen: 3
+    # Hoogstens zoveel bronfragmenten per signaal.
+    bronfragmenten: 1
+
+    # De pagina in drie stappen. Alle zichtbare tekst staat hier; de pagina vult alleen de getallen in.
+    pagina:
+      uitleg: "Kies een periode en een opgave. De radar stelt de inhoud voor; u haalt weg of voegt toe. Het taalmodel schrijft één summary voor de opgavemanager. Iedere zin wijst naar een bron."
+      periode:
+        kop: Periode
+        keuzes:
+          # label staat op de knop; naam is de volledige naam voor schermlezers en de tooltip.
+          - {id: week, label: Week, naam: Afgelopen week, dagen: 7}
+          - {id: twee_weken, label: 2 weken, naam: Afgelopen twee weken, dagen: 14}
+          - {id: maand, label: Maand, naam: Afgelopen maand, dagen: 30}
+          - {id: eigen, label: Eigen, naam: Eigen periode}
+        standaard: maand
+        lezer: Lezer
+        lezers:
+          - {id: opgavemanager, naam: Opgavemanager, voor: Voor de opgavemanager}
+      opgave:
+        kop: Opgave
+        alle: Alle opgaven
+        uitleg: "Alleen ontwikkelingen met deze opgave als hoofdopgave."
+        aantal: "{naam} ({aantal})"
+      # De inhoudsopgave is de keuze: de vaste delen uit de uitvoer, met bij de delen per ontwikkeling wat gekozen is.
+      inhoud:
+        kop: Inhoud van de summary
+        uitleg: "Het voorstel van de radar. Haal weg of voeg toe."
+        weg: "Haal {naam} weg uit de summary"
+        toevoegen: {bekend: "Ontwikkeling toevoegen ({aantal})", onder: "Voorstel toevoegen ({aantal})"}
+        niets: Nog niets gekozen.
+        vast: [Verantwoording, Bronnen]
+      paneel:
+        kop: {bekend: Ontwikkeling toevoegen, onder: Voorstel toevoegen}
+        zoek: Zoek op naam
+        klaar: Klaar
+        geen_treffer: "Geen ontwikkeling met deze naam."
+      keuze:
+        bekend_uitleg: "Eerst wat beweegt in de periode. Stil staat onderaan."
+        onder_uitleg: "Voorgesteld, nog niet beoordeeld door een specialist."
+        voorstel: voorstel radar
+        stil: "Geen signaal in de periode. Niet te kiezen."
+        nederland: "{nederlands} van {totaal} signalen Nederlands"
+        alleen_nederland: "Alleen ontwikkelingen met Nederlandse signalen"
+        hoe: Hoe kiest de radar?
+        teller: "{bekend} en {onder} gekozen"
+        telwoorden:
+          ontwikkelingen: [ontwikkeling, ontwikkelingen]
+          voorgesteld: [voorgestelde ontwikkeling, voorgestelde ontwikkelingen]
+          beleid: [signaal, signalen]
+        te_veel: "Kies hoogstens {max} {wat}."
+        te_weinig: "Kies minstens {min} {wat}."
+        geen: "Deze periode heeft geen {wat} met signalen."
+        beleid: "Beleid: {aantal} met een regelgevende gebeurtenis. Jev toetst die bij het maken."
+        laden: "Ontwikkelingen ophalen. Dit duurt 5 tot 15 seconden. {seconden} s."
+        # Als de radar niet antwoordt, bijvoorbeeld tijdens een herstart na een uitrol.
+        onbereikbaar: "De radar antwoordt even niet (fout {status}). Probeer het over een minuut opnieuw."
+        opnieuw: Opnieuw proberen
+        schatting: "Invoer: circa {tokens} van {grens} tokens."
+        te_groot: "De invoer is te groot: circa {tokens} tokens bij een grens van {grens}. Zet een ontwikkeling uit, of zet minder signalen of bronfragmenten bij de instellingen."
+      maak:
+        kop: Maak summary (AI)
+        uitleg: "Jev vult eerst ontbrekende antwoorden aan, daarna schrijft het taalmodel. Dit kost modelbudget en duurt enkele minuten."
+        bezig: "Bezig met de summary. {seconden} s."
+        stap: "Stap {done} van {total}."
+      onder:
+        instellingen: Instellingen
+        runs: Eerdere summary's
+        runs_uitleg: "Vink er twee aan om ze naast elkaar te zetten."
+      # Rechts, zolang er nog geen briefing staat.
+      leeg:
+        kop: Nog geen summary
+        tekst: "Kies een periode en een opgave, kijk de inhoud na en klik op Maak summary. Een eerdere summary opent u onder Eerdere summary's."
+
+    # Uitleg bij de knoppen onder Instellingen.
+    knoppen:
+      blokken: "Welke informatie het model per bekende ontwikkeling krijgt. Minder blokken is een kleinere invoer, maar ook minder om op te steunen."
+      lengte: "Hoogstens zoveel zinnen per onderdeel. Zinnen boven het maximum vallen weg en blijven zichtbaar onder weggelaten."
+      signalen: "Hoogstens zoveel signalen per ontwikkeling. Eerst de dragende signalen, dan Nederlandse en Europese, dan de nieuwste."
+      bronfragmenten: "Hoogstens zoveel letterlijke passages uit het bronartikel per signaal. Meer passages geven meer namen en bedragen, en een grotere invoer."
+      instructie: "De schrijfopdracht voor het taalmodel. Een aangepaste opdracht geldt alleen voor deze run."
+
+    # Het document. De code zet de kern en de duiding uit de ontwikkelkaart, de verantwoording en de bronnen erbij.
+    document:
+      titel: "HDT biotech radar · Summary"
+      # De titel boven iedere briefing: {domein} is het domein van de radar, {opgave} de gekozen opgave (opgave) of alle
+      # opgaven (alle_opgaven). De kop van het taalmodel staat eronder als kernzin.
+      kop:
+        tekst: "Wat er verandert in {domein}, wat dit betekent voor {opgave}"
+        domein: biotech
+        opgave: "de opgave {naam}"
+        alle_opgaven: de opgaven
+      # De knoppen boven het document. Markdown is platte tekst met koppen, lijsten en links, om verder te bewerken.
+      download: {pdf: Download PDF, markdown: Download Markdown}
+      # De naam van het gedownloade bestand (PDF en Markdown). {datum} is de dag van de briefing als jaar maand dag.
+      bestandsnaam: "{datum} HDT biotech summary"
+      # Bovenaan het document, onder de titel: hoe de radar werkt, hoe AI deze summary maakte, en wat u er wel en niet van mag verwachten.
+      inleiding: "De HDT biotech radar volgt nieuwsbronnen, vakmedia, wetenschappelijke publicaties en Kamerstukken over groene en witte biotech. AI haalt uit die artikelen de signalen en bundelt ze tot ontwikkelingen op de transitiekaart; een specialist van RVO kijkt mee en bevestigt wat op de radar hoort. Deze summary is door AI geschreven op basis van de signalen uit de gekozen periode en de ontwikkelkaart. Iedere zin verwijst naar een bron. Lees het als een voorzet voor het gesprek, niet als een eindoordeel: AI kan iets missen of anders wegen dan u zou doen. Controleer de bron voordat u een zin overneemt."
+      voorstel: voorstel
+      # Onderdeel 1 per ontwikkeling, letterlijk uit de ontwikkelkaart, direct onder de kop zonder eigen kopje: de code zet het
+      # erbij, het model schrijft het niet.
+      basis:
+        stand_onbekend: "Nog geen beschrijving van de ontwikkeling."
+        technologie: "Technologie: {naam}."
+        mechanismen: "Verandert in het systeem: {mechanismen}."
+        # De technologie staat als eerste regel onder de kop van dit onderdeel, vóór de tekst van het model.
+        onderdeel: partijen_innovaties
+      # Iedere ontwikkeling is een genummerde kaart langs één lijn, met drie delen onder elkaar: de kern (de duiding uit duiding.eerst),
+      # wat er in de periode gebeurde (het taalmodel), dan wat het verder betekent (de rest van de duiding, in de volgorde van de kaart).
+      delen:
+        kern: Wat betekent dit
+        gebeurde: Wat er gebeurde in de periode
+        betekent: Wat het betekent
+      # De duidingsonderdelen uit de ontwikkelkaart: koppen en zinnen staan daar; de code zet ze erbij. De onderdelen in
+      # `eerst` staan als kern direct onder de beschrijving: wat het betekent voor de transitie en voor de doelen.
+      duiding:
+        eerst: [plek, doelen]
+        stand: "Duiding van {datum}, uit de ontwikkelkaart."
+        stand_mens: "Duiding van {datum}, aangepast door een medewerker."
+        onbekend: "Nog geen duiding in de ontwikkelkaart."
+      leeg: "Het model schreef hier niets over."
+      niet_vastgesteld: Nog niet vastgesteld.
+      # De omvang: hoogstens zoveel woorden in de tekst van het model, en zoveel woorden per A4.
+      omvang: {max_woorden: 2000, woorden_per_a4: 500}
+      # Wat we niet zien is voor de lezer: wat het taalmodel mist in de invoer, stille ontwikkelingen, beleid dat Jev niet
+      # toetste, en de vaste grenzen. Code zet de regels erbij; het model schrijft de eerste.
+      niet_gezien:
+        stil: "Geen signaal in de periode: {namen}."
+        beleid: "Beleid in de periode: niet getoetst door Jev, dus niet in de summary."
+        vast:
+          - "Instrumenten: alleen de Nederlandse regelingen van de instrumentenkaart. EU-, provinciale en private instrumenten staan er niet op."
+      verantwoording:
+        kop: Verantwoording
+        periode: Periode
+        keuze: Keuze
+        door_radar: "Voorstel van de radar, niet gewijzigd. De keuzelogica staat op de pagina onder Hoe kiest de radar?"
+        door_specialist: "De specialist week af van het voorstel van de radar."
+        erbij: "Erbij: {namen}."
+        eruit: "Eruit: {namen}."
+        herkomst: Herkomst
+        herkomst_tekst: "Een cijfer verwijst naar een bron in de lijst hieronder. Onder Uit de kaarten staat wat de radar uit de transitiekaart en de beleidsankers gebruikte. 'Volgens het voorstel' en het label voorstel betekenen: nog niet bevestigd door een specialist. Het label interpretatie betekent: een afleiding, geen feit."
+        beleid: Beleid in de periode
+        beleid_tekst: "Jev herkende {gehouden} van {kandidaten} signalen met een regelgevende gebeurtenis als beleid, vanaf een kans van {drempel}."
+        beleid_niet: "Niet getoetst door Jev."
+        # De omvang van de tekst van het model, voor de specialist. Het kader is hoogstens 4 A4.
+        omvang: Omvang
+        omvang_tekst: "{woorden} woorden, ongeveer {a4} A4."
+        te_lang: "Boven de grens van {max} woorden: kies minder ontwikkelingen of zet de lengte korter."
+        kosten: Kosten
+        gemaakt: Gemaakt op
+        slot: "AI-voorzet; de specialist controleert."
+      bronnen: Bronnen
+      kaart: Uit de kaarten
+
+    # De schrijfopdracht: rol, kernvragen, invoer, verwijzingen en bewijsregels. De regel per onderdeel staat bij het onderdeel
+    # onder uitvoer (beschrijving); de stijl staat onder stijl.
+    instructie: |-
+      ROL
+      Je bent beleidsanalist bij RVO. Je schrijft één summary over een periode in de transitie naar een duurzaam landbouw- en voedselsysteem. De lezer is een opgavemanager en leest in vijf minuten. De lezer wil eerst weten wat nieuw is en wat remt. Daarna wat beweegt en wat het mogelijk van RVO vraagt. De lezer beslist zelf. Jij geeft geen advies.
+
+      KERNVRAGEN (bedenk geen eigen vragen)
+      - K1: Wat verandert er? Is het nieuw, zet het door of stopt het?
+      - K2: Welk beleid en welke regels bewegen mee of remmen?
+      - K3: Waar lopen bedrijven tegenaan, en waar schiet het instrumentarium tekort?
+      - K4: Welke kans of welk risico ziet de overheid, en wat doet RVO al?
+      - K5: Wie lukt het wel en wie niet?
+
+      INVOER
+      - ontwikkelingen (O1, O2 ...): per ontwikkeling de beweging in de periode en een dossier in blokken. Herkomst per blok: kaart, code, voorstel (niet bevestigd) of mens (bevestigd). Een blok "onbekend" heeft geen invoer. Een blok "zelfde_als" is gelijk aan dat blok bij de genoemde ontwikkeling.
+      - Het blok beschrijving is de stand van de ontwikkeling op haar peildatum, over alle signalen tot dan. Ieder signaal in het blok gebeurtenissen heeft basis: bekend (zat al in die stand) of nieuw (kwam erbij sinds de peildatum). Wat veranderd is, is wat de signalen met basis nieuw toevoegen aan de stand.
+      - onder_de_radar (R1, R2 ...): onderwerpen die de radar nog niet volgt, met signalen, gebeurtenissen en bronfragmenten.
+      - beleid_in_de_periode (B1, B2 ...): besluiten, regels en plannen van een overheid of toezichthouder, onder geen ontwikkeling.
+
+      VERWIJZINGEN
+      - Iedere zin heeft refs. Een zin zonder bekende ref valt weg.
+      - Signalen: O1-3 (signaal 3 bij O1), O1-L2 (zelfde technologie, nog niet geplaatst), R2-1, B1.
+      - Kaarten: zoals HP-2.3, OV-08, VT-EIWIT, CON-02.B1, TF-07, wennink-3.
+      - Gebruik alleen refs die in de invoer staan.
+      - Codes staan alleen in refs, nooit in de tekst.
+
+      REGELS
+      - Alleen de invoer. Geen algemene kennis als feit.
+      - Zeg per gebeurtenis: aangekondigd, gepland of gerealiseerd. Financiering is geen uitvoering.
+      - Eén signaal is geen trend. Weeg met de tellingen uit het blok richting.
+      - Herkomst voorstel bij een ontwikkeling: schrijf 'volgens het voorstel'. Niet bij onder_de_radar.
+      - Een O1-L-signaal is nieuws in de periode, geen bewijs voor de ontwikkeling.
+      - Wees concreet: partij, plaats, bedrag, datum, zoals in de invoer. Noem een Nederlandse partij Nederlands. Eerst Nederland, dan Europa; de rest alleen als context.
+      - Cijfers voluit met bron, zoals '€ 4,1 miljoen' of '4 van de 5 gebeurtenissen'. Geen 'significant', 'cruciaal' of 'sterk' zonder getal.
+      - Schrijf over de transitie, niet over signalen, bronnen of de radar.
+      - Herhaal niets tussen onderdelen of ontwikkelingen.
+      - Noem nergens een code in de tekst: geen ref, geen id en geen afkorting uit de kaarten, zoals WV-02, OV-08, HP-2.3, TF-07, VT-EIWIT, PR-03, O1 of K1. Schrijf altijd uit wat je bedoelt, bijvoorbeeld 'een gat in het instrumentarium voor de marktfase' in plaats van 'witte vlek WV-02'.
+      - Volg per onderdeel de beschrijving in het schema.
+
+      Geef alleen JSON volgens het schema.
+
+    # De schrijfregels voor de briefing. Ze vervangen de algemene schrijfregels van de radar, die korte antwoorden vragen.
+    stijl: |-
+      Schrijfregels:
+      - De lezer is een opgavemanager bij RVO, zonder diepe biotechkennis.
+      - Schrijf in gewoon Nederlands: zinnen van hoogstens 20 woorden, één boodschap per zin, actieve vorm. Noem wie iets doet.
+      - Leg een vakterm bij eerste gebruik in een paar woorden uit.
+      - Gebruik geen technische veldnamen of interne id's in de tekst.
+      - Noem nooit een code in de tekst, zoals WV-02, OV-08, HP-2.3, TF-08, VT-EIWIT, O1 of K1. Schrijf altijd uit wat je bedoelt, met de naam of de betekenis uit de invoer. Codes horen alleen in refs.
+      - Zegt de invoer niets specifieks over een onderdeel, laat het onderdeel dan leeg. Vul niets aan uit eigen kennis.
+      - Broncitaten blijven letterlijk.
+
+    # Het antwoord: een kop en delen. Een deel met per heeft één item per bekende of per voorgestelde ontwikkeling
+    # (ref, zoals O1 of R1), elk met eigen secties. Een deel met secties zonder per bundelt losse onderdelen onder één kop.
+    # Een onderdeel met alinea: true heeft alinea's van enkele zinnen in plaats van losse zinnen.
+    # Iedere zin heeft refs; de code laat onbekende refs weg en een zin zonder bekende ref valt weg, behalve in een
+    # onderdeel met bron_verplicht: false. Een item met een onbekende ref valt weg.
+    # aan: false haalt een onderdeel uit het schema en uit het document. De volgorde hier is de volgorde in het document.
+    # Wat we niet zien blijft aan: de code zet de lege blokken en de vaste grenzen erbij.
+    uitvoer:
+      kop: "Eén bewering van hoogstens 20 woorden: wat deze periode betekent voor de opgave. Geen opsomming, geen codes."
+      delen:
+        # De samenvatting is lopende tekst van ongeveer 600 woorden. Ieder item is een alinea van enkele zinnen, met de refs van die zinnen.
+        - id: samenvatting
+          aan: true
+          kop: Samenvatting
+          alinea: true
+          beschrijving: "4 tot 6 alinea's, samen ongeveer 600 woorden, over alle ontwikkelingen heen. Volgorde: wat nieuw is (ook uit onder_de_radar en beleid_in_de_periode), wat remt, wat versterkt of verzwakt, wie het lukt en wie niet. De laatste alinea gaat over wat het mogelijk betekent voor de opgave en voor RVO; begin die zinnen met 'Mogelijk'. Geen opsomming, geen tussenkoppen, geen zinnen letterlijk uit de rest."
+          max: 6
+        - id: in_het_kort
+          aan: false
+          kop: In het kort
+          secties:
+            - id: kort_nieuw
+              aan: true
+              kop: Wat nieuw is
+              beschrijving: "1 of 2 zinnen. Wat in de periode nieuw is en nog niet bekend was, uit de blokken nieuw en niet_geplaatst en uit onder_de_radar."
+              max: 2
+            - id: kort_remt
+              aan: true
+              kop: Wat remt
+              beschrijving: "1 of 2 zinnen. Wat de transitie in de periode afremt, uit de blokken nodig, knelpunt en wat_stopt."
+              max: 2
+            - id: kort_beweging
+              aan: true
+              kop: Wat versterkt of verzwakt
+              beschrijving: "1 zin. Welke ontwikkelingen versterken en welke verzwakken, met een telling."
+              max: 1
+        - id: onder_de_radar
+          aan: true
+          kop: Nieuw op de radar
+          per: voorgesteld
+          beschrijving: "Eén item per voorgestelde ontwikkeling uit onder_de_radar, met haar ref (R1, R2 enz.)."
+          item_kop: "Eén bewering van hoogstens 14 woorden: wat er nieuw is, met de naam van het bedrijf of de partij."
+          secties:
+            - id: waarom_het_opvalt
+              aan: true
+              kop: Wat er speelt
+              beschrijving: "2 of 3 zinnen. Alleen uit de signalen van dit item: welk bedrijf of welke partij, wat precies, waar, met bedrag, datum en status. Schrijf niet dat het een voorstel is. Noem het geen trend."
+              max: 3
+        - id: ontwikkelingen
+          aan: true
+          kop: Bekende ontwikkelingen
+          per: ontwikkeling
+          beschrijving: "Eén item per bekende ontwikkeling uit de invoer, met haar ref (O1, O2 enz.)."
+          item_kop: "Eén bewering van hoogstens 14 woorden over wat er gebeurt. Herhaal de naam van de ontwikkeling niet."
+          # Zes onderdelen per ontwikkeling. Een leeg onderdeel toont de pagina als 'Nog niet vastgesteld'.
+          secties:
+            # Onderdeel 1 komt letterlijk uit de ontwikkelkaart (document.basis); het taalmodel schrijft het alleen als dit aan staat.
+            - id: wat_het_is
+              aan: false
+              kop: Wat is deze ontwikkeling?
+              beschrijving: "1 of 2 zinnen. Wat de ontwikkeling is en waarom het een ontwikkeling is: het object en de verandering uit het blok definitie, en wat de technologie in het systeem verandert (mechanismen uit het blok technologie). Geen nieuws uit de periode."
+              max: 2
+              bron_verplicht: false
+            - id: veranderd_nederland
+              aan: true
+              kop: Wat is er veranderd in Nederland?
+              beschrijving: "0 tot 3 zinnen. Alleen signalen met regio nl uit de blokken gebeurtenissen, nieuw en nederland: wat er in de periode gebeurde, met partij, bedrag en status. Eerst de signalen met basis nieuw. Zeg wat zij toevoegen aan de stand (blok beschrijving, peildatum): nieuw, zet het door of stopt het. Leeg als er geen Nederlands signaal is."
+              max: 3
+            - id: veranderd_elders
+              aan: true
+              kop: Wat is er veranderd elders?
+              beschrijving: "0 tot 3 zinnen. Signalen met een andere regio dan nl: eerst Europa, dan de rest als context. Wat er gebeurde, met partij, bedrag en status; eerst de signalen met basis nieuw, vergeleken met de stand (blok beschrijving). Versterkt of verzwakt, met de telling uit het blok richting."
+              max: 3
+            - id: helpt_remt
+              aan: false
+              kop: Wat helpt en wat remt?
+              beschrijving: "1 tot 3 zinnen. Wat remt, uit de blokken nodig (met telling), knelpunt en wat_stopt; alleen een soort met knelpunt true heet knelpunt. Het beleid staat in de duiding uit de ontwikkelkaart; herhaal het hier niet."
+              max: 3
+            - id: partijen_innovaties
+              aan: true
+              kop: Technologie, partijen en innovaties
+              beschrijving: "1 tot 3 zinnen. Per innovatie de partijen die haar dragen, bij naam, uit de blokken technologie, partijen en gebeurtenissen (innovatie en partij in het inhoudsblok). Wie het lukt en wie niet. Noem een Nederlandse partij Nederlands. De technologie staat al in de eerste regel van dit onderdeel; leg die niet opnieuw uit."
+              max: 3
+            # Onderdeel 6 en 7 komen letterlijk uit de duiding in de ontwikkelkaart (document.duiding); het taalmodel schrijft ze alleen als dit aan staat.
+            - id: opgave
+              aan: false
+              kop: Wat betekent dit voor de opgave?
+              beschrijving: "1 tot 3 zinnen. Welk doel van de deelopgave het raakt (blok opgave) en welke bewijspunten het blok bijdrage toont en welke niet, per geraakte opgave met haar richting. Helpt het of werkt het tegen. Wat het blok grenzen of de tegenvraag van de technologie uitsluit, is geen effect."
+              max: 3
+            - id: rvo
+              aan: false
+              kop: Wat betekent dit voor RVO?
+              label: interpretatie
+              beschrijving: "1 tot 3 zinnen, iedere zin begint met 'Mogelijk'. Volg de keten: wat partijen nodig hebben, welk instrument uit het blok regeling aansluit (met status en loket), welke witte vlek met past true geldt (beschreven met haar naam, nooit met de code), en welke overheidstaak en sturingsrichting het blok impact noemt (de noot geeft voorbeelden). Een uitgangspunt van de bak mag als lens. Geen advies. Eindig hoogstens met één vraag voor het gesprek, zoals een benodigde verandering bij RVO."
+              max: 3
+        - id: beleid_periode
+          aan: true
+          kop: Beleid in de periode
+          beschrijving: "0 tot 3 zinnen. Alleen uit beleid_in_de_periode: wie besloot of plant wat, waar, met status, en welke ontwikkeling of opgave het raakt."
+          max: 3
+        - id: samenhang
+          aan: true
+          kop: Samenhang
+          beschrijving: "2 of 3 zinnen. Waar de ontwikkelingen elkaar versterken, tegenwerken of op hetzelfde doel uitkomen, met de refs van beide kanten."
+          max: 3
+        - id: wat_we_niet_zien
+          aan: true
+          kop: Wat we niet zien
+          beschrijving: "Hoogstens 3 zinnen. Wat de invoer niet laat zien en wat de lezer daarom niet mag concluderen. Herhaal de lege blokken niet; die zet de code erbij."
+          max: 3
+          bron_verplicht: false

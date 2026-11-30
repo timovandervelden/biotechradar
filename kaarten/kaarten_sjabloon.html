@@ -1,0 +1,230 @@
+<title>Kaarten van de radar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Eén licht thema op wit (verzoek productontwerper). Lintblauw als hoofdkleur, lichtblauw als vlak, violet voor badges. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --vlak: #e8f4fb; --vlak2: #f4f8fb; --lijn: #d6e2ea;
+  --tekst: #14212e; --zacht: #52606e; --lint: #154273; --sky: #4bcee7; --violet: #a90061; --violet-bg: #f9e4ef;
+  --ke: #1d6fa5; --lv: #2f7d4a; --ec: #8a5a00;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--tekst); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; }
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; }
+p { margin: 0; }
+.kop { border-bottom: 4px solid var(--lint); }
+.kop .wrap { padding-block: 26px 18px; display: grid; gap: 6px; }
+.kop .eb { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--zacht); font-weight: 700; }
+.kop h1 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; color: var(--lint); }
+.kop p { color: var(--zacht); max-width: 72ch; }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); border-bottom: 1px solid var(--lijn); z-index: 3; }
+nav .wrap { display: flex; gap: 4px; overflow-x: auto; }
+nav a { color: var(--zacht); text-decoration: none; font-weight: 600; font-size: 14px; padding: 11px 12px; white-space: nowrap; border-bottom: 3px solid transparent; }
+nav a:hover, nav a:focus-visible { color: var(--lint); border-bottom-color: var(--sky); outline: none; }
+main .wrap { display: grid; gap: 44px; padding-block: 30px 70px; }
+section { min-width: 0; display: grid; gap: 16px; scroll-margin-top: 60px; }
+h2 { font-size: 22px; font-weight: 800; color: var(--lint); }
+.sub { color: var(--zacht); font-size: 14px; max-width: 78ch; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.badge { display: inline-block; white-space: normal; max-width: 100%; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--violet-bg); color: var(--violet); white-space: nowrap; }
+.code { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--vlak); color: var(--lint); white-space: nowrap; }
+
+/* Hiërarchie */
+.ladder { display: grid; gap: 0; max-width: 820px; }
+.trede { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--lijn); position: relative; }
+.trede .niv { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--lint); padding-top: 2px; }
+.trede b { display: block; }
+.trede span { color: var(--zacht); font-size: 14px; }
+.trede.radar { background: var(--vlak); border-radius: 6px; border-bottom: 0; padding-inline: 10px; margin-top: 8px; }
+
+/* Transities */
+.trans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .trans { grid-template-columns: minmax(0, 1fr); } }
+.tr { border: 1px solid var(--lijn); border-top: 5px solid var(--kl); border-radius: 6px; display: grid; align-content: start; }
+.tr > header { padding: 12px 14px; display: grid; gap: 3px; border-bottom: 1px solid var(--lijn); }
+.tr > header .id { font-family: var(--mono); font-weight: 600; color: var(--kl); font-size: 13px; }
+.tr > header h3 { font-size: 16px; }
+.tr > header span { font-size: 13px; color: var(--zacht); }
+.opg { padding: 10px 14px; border-bottom: 1px solid var(--lijn); display: grid; gap: 5px; }
+.opg:last-child { border-bottom: 0; }
+.opg .t { display: flex; gap: 8px; align-items: baseline; }
+.opg .t .mono { color: var(--kl); font-weight: 600; min-width: 42px; }
+.opg .t b { font-size: 14px; }
+.opg .rol { font-size: 12px; color: var(--zacht); }
+.opg.biotech { background: var(--vlak2); }
+.subs { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 50px; }
+.sth { font-size: 12px; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--lijn); background: var(--bg); }
+.sth.eiwit { border-color: var(--violet); color: var(--violet); }
+details.regels { padding-left: 50px; font-size: 13px; }
+details.regels summary { cursor: pointer; color: var(--lint); font-weight: 600; }
+details.regels dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; margin: 6px 0 0; }
+details.regels dt { color: var(--zacht); } details.regels dd { margin: 0; }
+.legenda { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--zacht); align-items: center; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; background: var(--vlak2); border: 1px solid var(--lijn); }
+
+/* Lens */
+.lens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 520px) { .trede { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+@media (max-width: 820px) { .lens { grid-template-columns: minmax(0, 1fr); } }
+.blok { border: 1px solid var(--lijn); border-radius: 6px; padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.blok h3 { font-size: 15px; }
+.blok ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.blok li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; }
+.blok ol.lijst { list-style: decimal; padding-left: 1.2em; }
+.blok ol.lijst li { display: list-item; }
+.blok li.kort { grid-template-columns: 52px minmax(0, 1fr); }
+.blok .om { font-size: 12.5px; color: var(--zacht); }
+.blok.breed { grid-column: 1 / -1; }
+.xbox { overflow-x: auto; }
+.xbox svg { display: block; width: 100%; min-width: 600px; height: auto; }
+svg text { font-family: var(--body); }
+
+/* Lensmatrix */
+.mx { max-width: 100%; overflow-x: auto; border: 1px solid var(--lijn); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--lijn); padding: 6px 7px; text-align: center; }
+thead th { font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--vlak2); writing-mode: vertical-rl; padding: 8px 4px; white-space: nowrap; }
+thead th.rij, td.rij { writing-mode: horizontal-tb; transform: none; text-align: left; position: sticky; left: 0; background: var(--bg); min-width: 230px; font-family: var(--body); font-size: 13px; }
+thead th.rij { background: var(--vlak2); vertical-align: bottom; }
+thead th.ke { color: var(--ke); } thead th.lv { color: var(--lv); } thead th.ec { color: var(--ec); }
+td.dot span { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--lint); }
+td.leeg { background: #fbfcfd; }
+tr.open td.rij { color: var(--violet); }
+.kl { font-size: 11px; color: var(--zacht); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+.tf { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .tf { grid-template-columns: minmax(0, 1fr); } }
+.tfk > * { min-width: 0; overflow-wrap: anywhere; }
+.tfk { min-width: 0; overflow: hidden; border: 1px solid var(--lijn); border-radius: 6px; padding: 11px 12px; display: grid; gap: 6px; font-size: 13.5px; align-content: start; }
+.tfk .r { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.tfk .tv { color: var(--zacht); font-size: 13px; }
+
+/* Toets en open */
+.stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--lijn); border-radius: 6px; overflow: hidden; }
+.stap { padding: 12px; border-right: 1px solid var(--lijn); display: grid; gap: 4px; align-content: start; font-size: 13.5px; }
+.stap:last-child { border-right: 0; }
+.stap .mono { color: var(--violet); font-weight: 600; }
+.lijst { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; max-width: 80ch; }
+.noot { background: var(--vlak); border-left: 4px solid var(--lint); padding: 12px 14px; border-radius: 0 6px 6px 0; font-size: 14px; display: grid; gap: 6px; max-width: 900px; }
+</style>
+
+<header class="kop"><div class="wrap">
+  <span class="eb">RVO Radar · kaarten · concept</span>
+  <h1>Kaarten van de radar</h1>
+  <p id="intro"></p>
+</div></header>
+<nav aria-label="Onderdelen"><div class="wrap">
+  <a href="#hierarchie">Hiërarchie</a><a href="#opgaven">Transities en opgaven</a><a href="#lens">Lens uit de verandertheorie</a><a href="#biotech">Biotechlens</a><a href="#toets">Toets</a><a href="#nieuw">Nieuwe lens</a><a href="#open">Open punten</a>
+</div></nav>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+const D = /*DATA*/null;
+const K = D.kaart, L = D.lenzen[0];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KL = { KE: "var(--ke)", LV: "var(--lv)", EC: "var(--ec)" };
+const opgaven = K.transities.flatMap(t => t.opgaven.map(o => ({ ...o, tr: t.id })));
+const lensOpg = new Set(L.technologieen.flatMap(t => t.opgaven));
+document.getElementById("intro").textContent = `Transitiekaart ${K.versie}, peildatum ${K.peildatum}. ${K.transities.length} transities, ${opgaven.length} opgaven, ${D.lenzen.length} domeinlens. Gemaakt uit de YAML-bestanden in de map kaarten.`;
+
+function hierarchie() {
+  return `<section id="hierarchie"><h2>Hiërarchie: zo probeert RVO de doelen te bereiken</h2>
+  <p class="sub">Van doel tot ondernemer. Rollen, geen namen. De radar haakt in op het niveau opgave.</p>
+  <div class="ladder">${K.hierarchie.map(h => `<div class="trede${h.niveau === "opgave" ? " radar" : ""}"><span class="niv">${esc(h.niveau)}</span><div><b>${esc(h.wie)}</b><span>${esc(h.wat)}</span>${h.niveau === "opgave" ? `<br><span class="badge">hier haakt de radar in: bakje = opgave</span>` : ""}</div></div>`).join("")}</div>
+  <p class="sub">Daarnaast: ${esc(K.naast_kader)}</p></section>`;
+}
+
+function opgavenView() {
+  const tr = t => `<article class="tr" style="--kl:${KL[t.id]}"><header><span class="id">${t.id}</span><h3>${esc(t.naam)}</h3><span>${esc(t.eigenaar)} · ${t.opgaven.length} opgaven</span>${t.visie ? `<span>Visie: ${esc(t.visie)}</span>` : ""}</header>
+    ${t.opgaven.map(o => `<div class="opg${lensOpg.has(o.id) ? " biotech" : ""}">
+      <div class="t"><span class="mono">${o.id}</span><b>${esc(o.naam)}</b></div>
+      <div class="subs"><span class="rol">${esc(o.eigenaar)}</span></div>
+      ${(o.subthemas || []).length ? `<div class="subs">${o.subthemas.map(s => `<span class="sth${s.id === "VT-EIWIT" ? " eiwit" : ""}" title="${esc((s.doel || "") + (s.noot ? " · " + s.noot : ""))}">${esc(s.naam)}</span>`).join("")}</div>` : ""}
+      ${o.ja_als ? `<details class="regels"><summary>Wanneer hoort een signaal hier?</summary><dl><dt>Ja als</dt><dd>${esc(o.ja_als)}</dd><dt>Nee als</dt><dd>${esc(o.nee_als)}</dd></dl></details>` : ""}
+    </div>`).join("")}</article>`;
+  return `<section id="opgaven"><h2>Transities en opgaven: de bakjes</h2>
+  <p class="sub">De opgaven zoals RVO ze sinds 2025 hanteert. Onder een opgave staan subthema's uit de verandertheorie. Eiwittransitie is een subthema, geen opgave.</p>
+  <div class="legenda"><span><i class="sw"></i>raakt de biotechlens</span><span><span class="sth eiwit">Eiwittransitie</span> subthema, geen opgave</span><span>Beweeg over een subthema voor het doel.</span></div>
+  <div class="trans">${K.transities.map(tr).join("")}</div>
+  <div class="noot"><b>Controle nodig</b><p>${esc(K.controle)}</p></div></section>`;
+}
+
+function xcurve() {
+  const W = 760, H = 250, L0 = 40, R = 20, T = 30, B = 50, X = t => L0 + t * (W - L0 - R), Y = v => T + (1 - v) * (H - T - B);
+  const n = t => 1 / (1 + Math.exp(-9 * (t - .5))), r = t => .84 + .06 * Math.sin(Math.min(t, .35) / .35 * Math.PI / 2) - .82 / (1 + Math.exp(-10 * (t - .62)));
+  const path = f => Array.from({ length: 101 }, (_, i) => (i ? "L" : "M") + X(i / 100).toFixed(1) + " " + Y(f(i / 100)).toFixed(1)).join(" ");
+  const P = [.1, .32, .52, .72, .92];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="X-curve met fasen van opbouw en afbouw"><line x1="${L0}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#d6e2ea"/>`;
+  s += `<path d="${path(r)}" fill="none" stroke="#8d9aa7" stroke-width="3" stroke-dasharray="7 5"/><path d="${path(n)}" fill="none" stroke="#154273" stroke-width="3"/>`;
+  s += `<text x="${X(.02)}" y="${Y(.9) - 8}" font-size="13" font-weight="700" fill="#52606e">Regime: afbouw</text><text x="${X(.78)}" y="${Y(.97) - 8}" font-size="13" font-weight="700" fill="#154273">Niche: opbouw</text>`;
+  P.forEach((t, i) => { s += `<circle cx="${X(t)}" cy="${Y(n(t))}" r="4" fill="#154273"/><text x="${X(t)}" y="${H - B + 18}" font-size="12" text-anchor="middle" fill="#14212e">${K.fasen.niche[i]}</text><text x="${X(t)}" y="${H - B + 34}" font-size="12" text-anchor="middle" font-style="italic" fill="#52606e">${K.fasen.regime[i]}</text>`; });
+  return s + "</svg>";
+}
+function lensView() {
+  const li = (obj, f) => Object.entries(obj).map(([k, v]) => `<li><span class="code">${k}</span><span>${f(v)}</span></li>`).join("");
+  return `<section id="lens"><h2>Lens uit de verandertheorie</h2>
+  <p class="sub">Geldt voor alle opgaven. Hiermee duidt de radar een signaal: welk pad, welke fase, wat remt, welke overheidstaak past. Bron: samenvatting verandertheorie. Voor de andere transities is het een werkhypothese.</p>
+  <div class="lens">
+    <div class="blok breed"><h3>Fasen (X-curve)</h3><div class="xbox">${xcurve()}</div></div>
+    <div class="blok"><h3>Paden</h3><ul>${li(K.paden, esc)}</ul></div>
+    <div class="blok"><h3>Systeemfactoren</h3><ul>${li(K.systeemfactoren, v => `<b>${esc(v.naam)}</b>${v.omvat ? `<br><span class="om">${v.omvat.map(esc).join(" · ")}</span>` : ""}`)}</ul></div>
+    <div class="blok"><h3>Overheidstaken en passende fase</h3><ul>${li(K.overheidstaken, v => `<b>${esc(v.naam)}</b><br><span class="om">${v.past_bij.map(esc).join(" · ")}</span>`)}</ul></div>
+    <div class="blok"><h3>Witte vlekken in het RVO-portfolio</h3><ul>${li(K.witte_vlekken, esc)}</ul></div>
+    <div class="blok"><h3>Principes</h3><ul>${li(K.principes, esc)}</ul></div>
+    <div class="blok"><h3>Context</h3><p>${K.context.map(esc).join(" · ")}</p></div>
+  </div></section>`;
+}
+
+function biotechView() {
+  const cols = opgaven.filter(o => lensOpg.has(o.id));
+  const row = t => `<tr class="${t.scope === "open" ? "open" : ""}"><td class="rij"><span class="mono">${t.id}</span> ${esc(t.naam)}<span class="kl">${esc(t.kleur)}</span>${t.scope === "open" ? ` <span class="badge">scope open</span>` : ""}</td>${cols.map(c => t.opgaven.includes(c.id) ? `<td class="dot" title="${esc(t.naam)} → ${esc(c.naam)}"><span></span></td>` : `<td class="leeg"></td>`).join("")}</tr>`;
+  return `<section id="biotech"><h2>Biotechlens</h2>
+  <p class="sub">Koppelt een technologie via een mechanisme aan mogelijke opgaven. Een punt betekent: mogelijke route, geen richting en geen bewijs. Signalen zonder route blijven zichtbaar op de technologie-as.</p>
+  <div class="lens">
+    <div class="blok"><h3>Scope</h3><ul>
+      <li class="kort"><span class="code">binnen</span><span>${L.scope.binnen.map(esc).join(" · ")}</span></li>
+      <li class="kort"><span class="code">buiten</span><span>${L.scope.buiten.map(esc).join(" · ")}</span></li>
+      <li class="kort"><span class="code">open</span><span>${L.scope.open.map(esc).join(" · ")}</span></li></ul>
+      <p class="om">Primaire transities: ${L.primaire_transities.join(", ")}. Klimaat alleen via KE-01 en KE-07.</p></div>
+    <div class="blok"><h3>Mechanismen</h3><ul>${Object.entries(L.mechanismen).map(([k, v]) => `<li><span class="code">${k}</span><span>${esc(v)}</span></li>`).join("")}</ul></div>
+  </div>
+  <h3 style="font-size:16px">Technologie × opgave</h3>
+  <div class="mx"><table><thead><tr><th class="rij">Technologie</th>${cols.map(c => `<th class="${c.tr.toLowerCase()}" title="${esc(c.naam)}">${c.id} ${esc(c.naam.length > 26 ? c.naam.slice(0, 25) + "…" : c.naam)}</th>`).join("")}</tr></thead>
+  <tbody>${L.technologieen.map(row).join("")}</tbody></table></div>
+  <div class="tf">${L.technologieen.map(t => `<div class="tfk"><div class="r"><span class="mono">${t.id}</span><b>${esc(t.naam)}</b></div><div class="r">${(t.bm || []).map(b => `<span class="code" title="${esc(L.mechanismen[b])}">${b}</span>`).join("")}${t.opgaven.map(o => `<span class="code" style="background:#fff;border:1px solid var(--lijn)">${o}</span>`).join("")}</div><p class="tv">${esc(t.tegenvraag)}</p>${t.noot ? `<span class="badge">${esc(t.noot)}</span>` : ""}</div>`).join("")}</div>
+  </section>`;
+}
+
+function toetsView() {
+  return `<section id="toets"><h2>Toets per signaal</h2>
+  <p class="sub">Een AI-voorzet per stap, met bronpassage. Een mens beoordeelt.</p>
+  <div class="stappen">${Object.entries(K.toets).map(([k, v]) => `<div class="stap"><span class="mono">${k}</span><span>${esc(v)}</span></div>`).join("")}</div>
+  <div class="lens"><div class="blok"><h3>Soort verandering (triage)</h3><ul>${K.toets.triage.soortvraag.opties.map(o => `<li><span class="code">${o.id}</span><span><b>${esc(o.naam)}</b>: ${esc(o.tekst)}</span></li>`).join("")}</ul></div>
+  <div class="blok"><h3>Regels</h3><ol class="lijst">${K.regels.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div></div></section>`;
+}
+
+function nieuwView() {
+  return `<section id="nieuw"><h2>Een nieuwe lens toevoegen</h2>
+  <p class="sub">Voorbeeld: regeneratieve landbouw. De transitiekaart blijft gelijk; alleen het lensbestand is nieuw.</p>
+  <div class="stappen">
+    <div class="stap"><span class="mono">1</span><b>Kopieer</b><span>domeinen/_sjabloon/ naar domeinen/regeneratieve-landbouw/</span></div>
+    <div class="stap"><span class="mono">2</span><b>Scope</b><span>Wat hoort erbij en wat niet, met besluit en datum.</span></div>
+    <div class="stap"><span class="mono">3</span><b>Mechanismen</b><span>Hoe raakt het domein een opgave?</span></div>
+    <div class="stap"><span class="mono">4</span><b>Technologieën of praktijken</b><span>Per item: mechanisme, opgaven, tegenvraag, trefwoorden.</span></div>
+    <div class="stap"><span class="mono">5</span><b>Bouw</b><span>python3 kaarten/maak_html.py</span></div>
+  </div></section>`;
+}
+
+function openView() {
+  return `<section id="open"><h2>Open punten</h2><ol class="lijst">
+    <li>RVO noemt 20 opgaven; deze kaart telt er ${opgaven.length}. De pdf's van RVO waren in de bouwomgeving niet bereikbaar.</li>
+    <li>Biobased (TF-13): in of buiten scope?</li>
+    <li>Indeling van subthema's, vooral dierwaardigheid en true pricing onder LV-04.</li>
+    <li>Herkenningsregels ontbreken nog bij ${opgaven.filter(o => !o.ja_als).length} opgaven.</li>
+    <li>De radar-app kent deze codes nog niet.</li>
+  </ol><p class="sub">Alle koppelingen en herkenningsregels zijn voorstel van een agent. Een specialist moet ze beoordelen.</p></section>`;
+}
+
+document.getElementById("app").innerHTML = hierarchie() + opgavenView() + lensView() + biotechView() + toetsView() + nieuwView() + openView();
+</script>

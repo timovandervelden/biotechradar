@@ -1,0 +1,29 @@
+"""Koppelvlakken van de kern. De kern praat alleen via deze poorten met opslag en modellen.
+
+Dit zijn Protocols voor typing en documentatie; ResearchStore en de transports voldoen eraan zonder
+erven. Een test levert een eigen implementatie.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Callable, Protocol
+
+# Een modeltransport krijgt een bevroren invoer (dict) en geeft het antwoord van het model terug.
+ModelTransport = Callable[[dict[str, Any]], Any]
+
+# Een Jev-transport krijgt {"model", "state", "questions"} en geeft antwoorden per vraag-id terug.
+JevTransport = Callable[[dict[str, Any]], Any]
+
+
+class OntwikkelingStore(Protocol):
+    """Wat de kern van de opslag nodig heeft. Smal gehouden; nieuwe functies hier toevoegen."""
+
+    def current_placements(self, *args: Any, **kwargs: Any) -> Any: ...
+    def save_placements(self, *args: Any, **kwargs: Any) -> Any: ...
+    def placement_history(self, *args: Any, **kwargs: Any) -> Any: ...
+    def list_placement_runs(self, *args: Any, **kwargs: Any) -> Any: ...
+    def list_baselines(self, *args: Any, **kwargs: Any) -> Any: ...
+    def save_baseline(self, *args: Any, **kwargs: Any) -> Any: ...
+    def decide_baseline(self, *args: Any, **kwargs: Any) -> Any: ...
+    def start_ai_run(self, *args: Any, **kwargs: Any) -> Any: ...
+    def finish_ai_run(self, *args: Any, **kwargs: Any) -> Any: ...

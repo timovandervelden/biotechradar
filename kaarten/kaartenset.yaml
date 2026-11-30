@@ -1,0 +1,33 @@
+# Kaartenset van de transitieradar: de ene plek waar de backend naar verwijst.
+#
+# Lees de kaarten via src/radar_app/kaartenset.py (load_kaartenset). Die controleert ook de verwijzingen tussen de kaarten.
+# Verwijs niet rechtstreeks naar de bestanden; als een kaart verhuist, verandert alleen dit bestand.
+# Wat per domein verschilt, staat in kaarten/domeinen/<domein>/. Een nieuw domein begint met een kopie van kaarten/domeinen/_sjabloon/.
+# De transitiekaart is leidend (zie kaarten/README.md). Overzicht: docs/research/2026-10-07-kaarten-overzicht.md.
+
+kaartenset: transitieradar
+versie: "1.0-concept"
+peildatum: 2026-10-07
+review_status: concept
+
+kaarten:
+  transitiekaart: kaarten/transitiekaart.yaml                          # leidend: lagen, begrippen, transities, opgaven, deelopgaven, lens uit de verandertheorie, toets
+  lenzen:
+    biotech: kaarten/domeinen/biotech/lens.yaml                        # domeinlens: technologieën (TF), innovaties (IN), mechanismen (BM) en thema's (TH)
+  knelpuntenkaart: kaarten/domeinen/biotech/knelpuntenkaart.yaml       # knelpunten KO, KG, KW; de specialist koppelt ze aan een ontwikkeling
+  instrumentenkaart: kaarten/domeinen/biotech/instrumentenkaart.yaml   # RVO-regelingen en NGF-projecten met voorwaarden
+  instrumentindex: kaarten/domeinen/biotech/instrumentindex.yaml       # voorfilter: instrumentenkaart gekoppeld aan fase, technologie en knelpunt
+  beleidsankers: kaarten/domeinen/biotech/beleidsankers.yaml           # kernpunten uit Wennink, kabinetsvisie, uitvoeringsagenda en EU-beleid; letterlijke passages; stand per EU-regel; rol per kernpunt en dossier per knelpunt voor de pagina Beleid (beleid)
+  scopevragen: kaarten/domeinen/biotech/scopevragen.yaml               # domeinvraag en criteria voor het Jev-scopeoordeel bij inname (source_scope_jev)
+  briefing: kaarten/briefing.yaml                                      # briefing voor de opgavemanager: onderdelen, volgorde, lengte, blokken, schrijfopdracht en stijl (briefing_lab)
+  beschrijving: kaarten/beschrijving.yaml                              # beschrijving en duiding van een ontwikkeling: opdracht, delen, focus Nederland eerst (ontwikkelingen/beschrijving, duiding_tekst)
+  ontwikkelkaart: kaarten/ontwikkelkaart.yaml                         # kaart van één ontwikkeling: blokken, koppen, uitleg, het oordeel zet het door en de drempels voor Jev die ook de duiding en de briefing lezen (ontwikkelingen/dossier, kaart.js, briefing_lab)
+  regio: kaarten/regio.yaml                                            # regio van een signaal (nl, europa, wereld): woorden, landen, bekende Nederlandse organisaties, focus Nederland eerst en de stand Nederland of Internationaal (regio)
+  inhoud: kaarten/inhoud.yaml                                          # inhoud van een signaal: lopende samenvatting, innovatie, probleem en waarde, partij, fase, wat nodig is, met bewijs per alinea; ruisregels; feitenblad van de signaalkaart (signaal_inhoud, feitenblad)
+  ontdubbelen: kaarten/ontdubbelen.yaml                                # zelfde nieuws uit meer bronnen: dagen, woordoverlap en stopwoorden (ontdubbelen)
+  graph_lab: kaarten/graph_lab.yaml                                    # proefpagina Graph-lab: soorten knopen, relaties, gaten en voorbeeldvragen (graph_lab)
+
+instellingen:
+  bronnen: kaarten/domeinen/biotech/bronnen.json                      # feeds en zoektermen voor de inname (source_register)
+  modelprofielen: kaarten/modelprofielen.yaml                         # kant-en-klare modelprofielen voor de duiding (Beheer, model_presets)
+  scope: kaarten/domeinen/biotech/scope.json                          # trefwoordregels voor de scope, overgenomen uit V3 (scope_engine)

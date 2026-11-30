@@ -1,0 +1,34 @@
+# Sjabloon voor de beleidsankers van een nieuw domein
+#
+# Kopieer dit bestand naar kaarten/domeinen/<domein>/beleidsankers.yaml en noem het in kaarten/kaartenset.yaml.
+# Een anker is een beleidsdocument. Een kernpunt is een letterlijke passage met pagina; kop en let_op zijn afgeleid.
+# De startpagina toont per document de kernpunten. load_kaartenset controleert de opgave-ID's.
+
+kaart: beleidsankers
+domein: <domein>
+versie: '0.1'
+peildatum: '<jjjj-mm-dd>'
+review_status: concept
+herkomst: voorstel
+gebruik: <waarvoor de ankers dienen, bijvoorbeeld toetsmechanisme en kapstok>
+regels:
+- passage is letterlijk uit de bron (bronfeit)
+- kop en let_op zijn afgeleid (afgeleide_relatie); geen beleidsconclusie of advies
+- opgaven verwijzen naar de ids in kaarten/transitiekaart.yaml
+afkortingen:
+- afkorting: <AFK>
+  betekenis: <voluit>
+  herkomst: <waar de afkorting vandaan komt>
+ankers:
+- id: <anker-id>
+  titel: '<titel van het document>'
+  datum: '<jjjj-mm-dd>'
+  soort: <advies, visie of agenda>
+  url: <https://...>
+  kernpunten:
+  - kop: <kop in eigen woorden>
+    passage: <letterlijke passage uit het document>
+    pagina: 1
+    opgaven:
+    - <opgave-ID>
+    let_op: <welke signalen je volgt>
